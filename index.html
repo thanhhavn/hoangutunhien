@@ -36,20 +36,28 @@
 .navDropToggle{border:0;background:transparent;color:#33475b;font:inherit;font-size:14px;display:flex;align-items:center;gap:7px;padding:12px 0}
 .navDropToggle:hover,.navDropToggle[aria-expanded="true"]{color:var(--red)}
 .chevron{font-size:17px;transition:transform .2s}.navDropToggle[aria-expanded="true"] .chevron{transform:rotate(180deg)}
-.courseMegaMenu{display:none;position:absolute;top:calc(100% + 15px);left:50%;transform:translateX(-50%);width:min(780px,calc(100vw - 40px));background:white;border:1px solid #e2e8ee;border-radius:16px;box-shadow:0 24px 70px rgba(9,31,51,.20);padding:16px;grid-template-columns:220px 1fr;gap:14px;z-index:40}
+.courseMegaMenu{display:none;position:absolute;top:calc(100% + 15px);left:50%;transform:translateX(-50%);width:min(980px,calc(100vw - 40px));background:white;border:1px solid #e2e8ee;border-radius:16px;box-shadow:0 24px 70px rgba(9,31,51,.20);padding:16px;grid-template-columns:310px minmax(0,1fr);gap:14px;z-index:40}
 .courseMegaMenu.open{display:grid}
 .megaIntro{border-radius:12px;padding:22px 18px;background:linear-gradient(150deg,#102a43,#1b4c68);color:white;display:flex;flex-direction:column;align-items:flex-start;gap:13px;min-height:100%}
 .megaEyebrow{font-size:10px;letter-spacing:1.5px;color:var(--gold);font-weight:850}
 .megaIntro strong{font-size:23px;line-height:1.22;letter-spacing:-.4px}
 .megaNote{font-size:12px;color:#d3e0e9;line-height:1.5}
+.megaIntro{width:100%;min-width:0;min-height:0;height:fit-content;align-self:center;align-items:stretch;justify-content:flex-start;padding:20px 19px 18px;gap:10px;overflow:hidden}
+.megaIntro>*{max-width:100%;min-width:0;overflow-wrap:break-word}
+.megaIntro .megaHeadline{display:block;width:100%;font-size:21px;line-height:1.22;letter-spacing:-.5px;white-space:normal;overflow-wrap:anywhere;margin:0}
+.megaDescription{display:block;width:100%;font-size:11.5px;line-height:1.48;color:#e0e9f0;margin:1px 0 0;white-space:normal;overflow-wrap:break-word;word-break:normal}
+.megaMethod{display:block;width:100%;margin-top:3px;padding-top:9px;border-top:1px solid rgba(255,255,255,.2);font-size:9.5px;line-height:1.35;letter-spacing:.15px;color:#f2c45f;font-weight:800;white-space:normal;overflow-wrap:break-word}
 .megaGroups{display:grid;gap:5px;align-content:start}
 .megaGroup{border:1px solid transparent;border-radius:10px;overflow:hidden}
 .megaGroup.expanded{background:#f7f9fb;border-color:#e6ebf0}
-.megaParent{width:100%;display:grid;grid-template-columns:38px 1fr 18px;align-items:center;gap:10px;text-align:left;padding:10px 9px;background:transparent;border:0;color:var(--navy)}
+.megaParent{width:100%;display:grid;grid-template-columns:38px minmax(0,1fr) 18px;align-items:center;gap:10px;text-align:left;padding:10px 9px;background:transparent;border:0;color:var(--navy)}
+.megaParent>span:nth-child(2){min-width:0;display:block}
+.megaParent small{max-width:100%;white-space:normal;overflow-wrap:break-word;word-break:normal;line-height:1.45}
+.megaParent strong{white-space:normal;overflow-wrap:break-word}
 .megaParent:hover{background:#f7f9fb}
 .megaIcon{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:#f7eeee;color:var(--red);font-size:18px}
 .megaParent strong{display:block;font-size:13px;line-height:1.3}
-.megaParent small{display:block;color:#748292;font-size:11px;margin-top:3px;font-weight:500}
+.megaParent small{display:block;color:#748292;font-size:10.5px;line-height:1.35;margin-top:3px;font-weight:500}
 .megaArrow{font-size:17px;color:var(--red);text-align:center;transition:transform .2s}
 .megaGroup.expanded .megaArrow{transform:rotate(45deg)}
 .megaChildren{display:none;padding:0 10px 9px 57px;gap:3px}
@@ -57,11 +65,11 @@
 .megaChildren button{border:0;background:transparent;text-align:left;padding:7px 9px;border-radius:6px;color:#526476;font-size:12px;line-height:1.35}
 .megaChildren button:hover{background:white;color:var(--red)}
 .megaAll{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e8edf1;padding:13px 5px 2px;color:var(--red);font-size:13px;font-weight:800}
-@media(max-width:900px){.courseMegaMenu{left:auto;right:-80px;transform:none;width:min(700px,calc(100vw - 35px))}}
+@media(max-width:900px){.courseMegaMenu{left:auto;right:-80px;transform:none;width:min(700px,calc(100vw - 35px))}.megaParent{grid-template-columns:34px minmax(0,1fr) 18px}.megaParent small{font-size:10.5px}}
 @media(max-width:680px){
  .navDropdown{display:block;width:100%}.navDropToggle{width:100%;justify-content:space-between;padding:8px 0;font-size:14px}
  .courseMegaMenu{position:static;transform:none;width:100%;margin:8px 0 5px;padding:10px;grid-template-columns:1fr;gap:8px;box-shadow:none;border-radius:11px;max-height:60vh;overflow:auto}
- .megaIntro{min-height:0;padding:15px;gap:7px}.megaIntro strong{font-size:20px}.megaNote{font-size:11px}
+ .megaIntro{width:100%;height:auto;min-height:0;padding:17px;gap:9px;align-items:stretch}.megaIntro .megaHeadline{font-size:20px;line-height:1.2}.megaDescription{font-size:11.5px;line-height:1.45}.megaMethod{font-size:10.5px;line-height:1.35;margin-top:2px;padding-top:8px}
  .megaGroups{gap:3px}.megaParent{padding:9px 6px}.megaChildren{padding-left:49px}
  .megaAll{padding-top:11px}
 }
@@ -243,17 +251,17 @@
       <div class="navDropdown" id="courseNavDropdown">
         <button class="navDropToggle" id="courseNavToggle" type="button" aria-expanded="false" aria-controls="courseMegaMenu"><span class="courseLabel">Khóa học</span><span class="chevron" aria-hidden="true">⌄</span></button>
         <div class="courseMegaMenu" id="courseMegaMenu">
-          <div class="megaIntro"><span class="megaEyebrow">CHƯƠNG TRÌNH ĐÀO TẠO</span><strong>Chọn đúng lộ trình,<br>học đúng mục tiêu.</strong><span class="megaNote">Mở từng nhóm để xem các khóa học chuyên biệt.</span></div>
+          <div class="megaIntro"><span class="megaEyebrow">CHƯƠNG TRÌNH ĐÀO TẠO</span><strong class="megaHeadline">Chọn đúng lộ trình, học đúng mục tiêu.</strong><p class="megaDescription">Dù bạn mới bắt đầu hay đã học tiếng Trung nhưng kiến thức chưa vững, thiếu thực hành, Hoa Ngữ Tự Nhiên sẽ thiết kế lộ trình phù hợp với trình độ và mục tiêu của bạn. Từng bước củng cố kiến thức, hoàn thiện kỹ năng và nâng cao năng lực giao tiếp, từ nền tảng đến thành thạo.</p><strong class="megaMethod">GIẢM LÝ THUYẾT – TĂNG THỰC HÀNH</strong></div>
           <div class="megaGroups">
             <div class="megaGroup">
-              <button class="megaParent" type="button" aria-expanded="false"><span class="megaIcon">口</span><span><strong>Giao tiếp đời sống</strong><small>Giao tiếp hằng ngày & đi lại</small></span><span class="megaArrow">＋</span></button>
+              <button class="megaParent" type="button" aria-expanded="false"><span class="megaIcon">🏠</span><span><strong>Giao tiếp đời sống hằng ngày</strong><small>Dành cho người muốn giao tiếp tự nhiên trong sinh hoạt và các tình huống xã hội.</small></span><span class="megaArrow">＋</span></button>
               <div class="megaChildren">
                 <button data-open-course="daily">Giao tiếp đời sống hằng ngày</button>
                 <button data-open-course="travel">Cấp tốc du lịch & xuất ngoại</button>
               </div>
             </div>
             <div class="megaGroup">
-              <button class="megaParent" type="button" aria-expanded="false"><span class="megaIcon">▤</span><span><strong>Giao tiếp công việc</strong><small>Văn phòng, kinh doanh, ngành nghề</small></span><span class="megaArrow">＋</span></button>
+              <button class="megaParent" type="button" aria-expanded="false"><span class="megaIcon">💼</span><span><strong>Giao tiếp trong công việc</strong><small>Dành cho nhân viên, người kinh doanh và doanh nghiệp cần sử dụng tiếng Trung trong công việc.</small></span><span class="megaArrow">＋</span></button>
               <div class="megaChildren">
                 <button data-open-course="work">Giao tiếp trong công việc</button>
                 <button data-open-course="business">Kinh doanh & chủ doanh nghiệp</button>
@@ -264,19 +272,19 @@
               </div>
             </div>
             <div class="megaGroup">
-              <button class="megaParent" type="button" aria-expanded="false"><span class="megaIcon">✦</span><span><strong>Tiếng Trung nâng cao</strong><small>Diễn đạt tự nhiên, chuyên sâu</small></span><span class="megaArrow">＋</span></button>
+              <button class="megaParent" type="button" aria-expanded="false"><span class="megaIcon">🗣️</span><span><strong>Giao tiếp nâng cao</strong><small>Dành cho người đã có nền tảng, muốn nói lưu loát và diễn đạt chuyên sâu.</small></span><span class="megaArrow">＋</span></button>
               <div class="megaChildren">
                 <button data-open-course="advanced">Tiếng Trung nâng cao</button>
               </div>
             </div>
             <div class="megaGroup">
-              <button class="megaParent" type="button" aria-expanded="false"><span class="megaIcon">文</span><span><strong>HSK & các kỳ thi</strong><small>Lộ trình theo cấp độ và mục tiêu thi</small></span><span class="megaArrow">＋</span></button>
+              <button class="megaParent" type="button" aria-expanded="false"><span class="megaIcon">🎓</span><span><strong>Giao tiếp HSK & HSKK</strong><small>Dành cho học sinh, sinh viên và người cần chứng chỉ tiếng Trung.</small></span><span class="megaArrow">＋</span></button>
               <div class="megaChildren">
                 <button data-open-course="hsk">Giao tiếp kết hợp luyện thi HSK</button>
               </div>
             </div>
             <div class="megaGroup">
-              <button class="megaParent" type="button" aria-expanded="false"><span class="megaIcon">☆</span><span><strong>Tiếng Trung trẻ em</strong><small>Học qua trò chơi và tình huống</small></span><span class="megaArrow">＋</span></button>
+              <button class="megaParent" type="button" aria-expanded="false"><span class="megaIcon">🧒</span><span><strong>Tiếng Trung trẻ em</strong><small>Dành cho trẻ từ 6–15 tuổi muốn làm quen và phát triển năng lực tiếng Trung.</small></span><span class="megaArrow">＋</span></button>
               <div class="megaChildren">
                 <button data-open-course="kids">Tiếng Trung giao tiếp cho trẻ em</button>
               </div>
@@ -392,12 +400,12 @@ const languageCopy = {
     topContact:"Liên hệ / Contact", navHome:"Trang chủ", navAbout:"Giới thiệu",
     navMethod:"Phương pháp", navFaq:"Câu hỏi thường gặp", navContact:"Liên hệ",
     navCta:"Chọn khóa học", courseMenu:"Khóa học", menuEyebrow:"CHƯƠNG TRÌNH ĐÀO TẠO",
-    menuTitle:"Chọn đúng lộ trình,<br>học đúng mục tiêu.", menuNote:"Mở từng nhóm để xem các khóa học chuyên biệt.",
-    menuDaily:"Giao tiếp đời sống", menuDailySub:"Giao tiếp hằng ngày & đi lại",
-    menuWork:"Giao tiếp công việc", menuWorkSub:"Văn phòng, kinh doanh, ngành nghề",
-    menuAdvanced:"Tiếng Trung nâng cao", menuAdvancedSub:"Diễn đạt tự nhiên, chuyên sâu",
-    menuHsk:"HSK & các kỳ thi", menuHskSub:"Lộ trình theo cấp độ và mục tiêu thi",
-    menuKids:"Tiếng Trung trẻ em", menuKidsSub:"Học qua trò chơi và tình huống",
+    menuTitle:"Chọn đúng lộ trình, học đúng mục tiêu.", menuDescription:"Dù bạn mới bắt đầu hay đã học tiếng Trung nhưng kiến thức chưa vững, thiếu thực hành, Hoa Ngữ Tự Nhiên sẽ thiết kế lộ trình phù hợp với trình độ và mục tiêu của bạn. Từng bước củng cố kiến thức, hoàn thiện kỹ năng và nâng cao năng lực giao tiếp, từ nền tảng đến thành thạo.", menuMethod:"GIẢM LÝ THUYẾT – TĂNG THỰC HÀNH",
+    menuDaily:"Giao tiếp đời sống hằng ngày", menuDailySub:"Dành cho người muốn giao tiếp tự nhiên trong sinh hoạt và các tình huống xã hội.",
+    menuWork:"Giao tiếp trong công việc", menuWorkSub:"Dành cho nhân viên, người kinh doanh và doanh nghiệp cần sử dụng tiếng Trung trong công việc.",
+    menuAdvanced:"Giao tiếp nâng cao", menuAdvancedSub:"Dành cho người đã có nền tảng, muốn nói lưu loát và diễn đạt chuyên sâu.",
+    menuHsk:"Giao tiếp HSK & HSKK", menuHskSub:"Dành cho học sinh, sinh viên và người cần chứng chỉ tiếng Trung.",
+    menuKids:"Tiếng Trung trẻ em", menuKidsSub:"Dành cho trẻ từ 6–15 tuổi muốn làm quen và phát triển năng lực tiếng Trung.",
     menuAll:"Xem toàn bộ chương trình", heroEyebrow:"HỌC LÀ ĐỂ NÓI – LUYỆN ĐỂ DÙNG",
     heroTitle:"Học Tiếng Trung", heroTitleAccent:"Thực Tế & Hiệu Quả",
     heroText:"Chương trình đào tạo chú trọng giao tiếp thực tế, ứng dụng trong đời sống, công việc và kinh doanh – giúp bạn nói tiếng Trung tự tin, tự nhiên và sử dụng hiệu quả.",
@@ -419,8 +427,8 @@ const languageCopy = {
     aboutFeature3:"Ngôn ngữ theo ngành nghề", aboutFeature4:"Có mục tiêu và lộ trình",
     coursesEyebrow:"Chương trình đào tạo", coursesTitle:"Chọn khóa học phù hợp với mục tiêu của bạn",
     coursesIntro:"5 nhóm khóa học chính, kết hợp các chuyên đề thực hành theo nhu cầu. Nhấn “Xem chi tiết & đăng ký” để xem mục tiêu, nội dung, đối tượng và thời lượng dự kiến.",
-    filterAll:"Tất cả khóa học", filterDaily:"Giao tiếp đời sống", filterWork:"Công việc & kinh doanh",
-    filterAdvanced:"Nâng cao", filterHsk:"HSK & kỳ thi", filterKids:"Trẻ em",
+    filterAll:"Tất cả khóa học", filterDaily:"Giao tiếp đời sống hằng ngày", filterWork:"Giao tiếp trong công việc",
+    filterAdvanced:"Giao tiếp nâng cao", filterHsk:"HSK & HSKK", filterKids:"Trẻ em",
     specialtyEyebrow:"Chuyên đề thực tế", specialtyTitle:"Tiếng Trung theo tình huống và ngành nghề",
     specialtyIntro:"Các chuyên đề có thể được tích hợp vào khóa chính hoặc thiết kế thành lộ trình riêng theo nhu cầu học viên.",
     methodEyebrow:"Phương pháp học", methodTitle:"Ít học vẹt hơn. Thực hành nhiều hơn.",
@@ -465,13 +473,13 @@ const languageCopy = {
   en: {
     topContact:"Contact us", navHome:"Home", navAbout:"About", navMethod:"Our Approach",
     navFaq:"FAQs", navContact:"Contact", navCta:"Find a Course", courseMenu:"Courses",
-    menuEyebrow:"CHINESE LANGUAGE PROGRAMMES", menuTitle:"Choose your path.<br>Learn with purpose.",
-    menuNote:"Open a category to explore its specialist courses.",
-    menuDaily:"Everyday Chinese", menuDailySub:"Daily conversations & getting around",
-    menuWork:"Chinese for Work", menuWorkSub:"Office, business and industry-specific use",
-    menuAdvanced:"Advanced Chinese", menuAdvancedSub:"Speak with greater range and nuance",
-    menuHsk:"HSK & Exam Preparation", menuHskSub:"Level-based learning with clear exam goals",
-    menuKids:"Chinese for Children", menuKidsSub:"Learn through games and real-life themes",
+    menuEyebrow:"CHINESE LANGUAGE PROGRAMMES", menuTitle:"Choose the right path,<br>set the right goal.",
+    menuDescription:"Whether you are just starting out or have studied Chinese but feel your knowledge needs strengthening and more practice, Natural Chinese will design a learning path suited to your level and goals. Step by step, build a stronger foundation, develop your skills and improve your communication ability—from the basics to confident use.", menuMethod:"LESS THEORY – MORE PRACTICE",
+    menuDaily:"Everyday Chinese Communication", menuDailySub:"For learners who want to communicate naturally in daily life and social situations.",
+    menuWork:"Workplace Communication", menuWorkSub:"For employees, business owners and companies that use Chinese at work.",
+    menuAdvanced:"Advanced Communication", menuAdvancedSub:"For learners with a foundation who want to speak fluently and express complex ideas.",
+    menuHsk:"HSK & HSKK Communication", menuHskSub:"For school and university students and anyone preparing for a Chinese proficiency certificate.",
+    menuKids:"Chinese for Children", menuKidsSub:"For children aged 6–15 who want to discover Chinese and develop their language skills.",
     menuAll:"Explore all courses", heroEyebrow:"LEARN TO SPEAK – PRACTISE TO USE",
     heroTitle:"Learn Chinese", heroTitleAccent:"Practically & Effectively",
     heroText:"Practical Chinese programmes for everyday life, work and business — helping you speak with confidence, sound natural and use Chinese effectively.",
@@ -494,8 +502,8 @@ const languageCopy = {
     aboutFeature3:"Language for your industry", aboutFeature4:"Clear goals and a learning path",
     coursesEyebrow:"OUR COURSES", coursesTitle:"Find the right course for your goals",
     coursesIntro:"Explore five core learning areas, with practical specialist modules available to suit your needs. Select “Course Details & Enquire” to see the objectives, content, intended learners and estimated duration.",
-    filterAll:"All Courses", filterDaily:"Everyday Chinese", filterWork:"Work & Business",
-    filterAdvanced:"Advanced", filterHsk:"HSK & Exams", filterKids:"Children",
+    filterAll:"All Courses", filterDaily:"Everyday Chinese Communication", filterWork:"Workplace Communication",
+    filterAdvanced:"Advanced Communication", filterHsk:"HSK & HSKK", filterKids:"Children",
     specialtyEyebrow:"PRACTICAL SPECIALIST MODULES",
     specialtyTitle:"Chinese for real situations and specific industries",
     specialtyIntro:"These modules can be included in a core course or developed into a tailored learning path.",
@@ -570,7 +578,7 @@ function applyLanguage(lang){
   document.querySelectorAll(".brandname").forEach(el=>{el.innerHTML=currentLanguage==="en"?"AUTHENTIC CHINESE<small>正宗华语</small>":"TIẾNG TRUNG CHÍNH GỐC<small>正宗华语</small>";});
   const topSlogan=document.querySelector('[data-i18n="topSlogan"]');if(topSlogan)topSlogan.textContent=currentLanguage==="en"?"Learn practically · Speak naturally · Use Chinese with confidence":"Học thực tế · Nói tự nhiên · Dùng tự tin";
   const simple = {
-    ".topTools a":"topContact", ".navcta [data-i18n]":"navCta", "#courseNavToggle .courseLabel":"courseMenu", ".megaEyebrow":"menuEyebrow", ".megaNote":"menuNote",
+    ".topTools a":"topContact", ".navcta [data-i18n]":"navCta", "#courseNavToggle .courseLabel":"courseMenu", ".megaEyebrow":"menuEyebrow", ".megaDescription":"menuDescription", ".megaMethod":"menuMethod",
     ".megaAll":"menuAll", ".hero .eyebrow":"heroEyebrow", ".heroPanel h3":"heroPanelTitle",
     ".heroPanel p":"heroPanelText", ".aboutVisual .stamp":"aboutStamp", ".aboutVisual p":"aboutVisualText",
     ".aboutText .eyebrow":"aboutEyebrow", ".aboutText h2":"aboutTitle",
@@ -593,7 +601,7 @@ function applyLanguage(lang){
   ["menuDailySub","menuWorkSub","menuAdvancedSub","menuHskSub","menuKidsSub"].forEach((k,i)=>{
     const small=parents[i]?.querySelector("small");if(small)small.textContent=copy(k);
   });
-  setHTML(".megaIntro strong","menuTitle");
+  setHTML(".megaIntro .megaHeadline","menuTitle");
   const childLabels = currentLanguage==="en" ?
     ["Everyday Chinese Communication","Fast-Track Travel Chinese","Workplace Chinese","Chinese for Business Owners","Sourcing & Chinese Suppliers","Chinese for Retail, Restaurants & Service","Chinese for Factories & Manufacturing","Fast-Track Chinese for Study Abroad","Advanced Chinese","Chinese Communication with HSK Preparation","Chinese for Children"] :
     ["Giao tiếp đời sống hằng ngày","Cấp tốc du lịch & xuất ngoại","Giao tiếp trong công việc","Kinh doanh & chủ doanh nghiệp","Mua hàng & nhà cung cấp Trung Quốc","Cửa hàng, nhà hàng & dịch vụ","Công xưởng & sản xuất","Cấp tốc chuẩn bị du học","Tiếng Trung nâng cao","Giao tiếp kết hợp luyện thi HSK","Tiếng Trung giao tiếp cho trẻ em"];
