@@ -348,6 +348,36 @@
 @media(max-width:680px){.aboutPage{padding-bottom:42px}.aboutHero{padding:40px 0 35px}.aboutHero:after{font-size:150px;right:-12%;top:0}.aboutArticle{padding-top:22px}.aboutOpening{padding:20px 19px}.aboutArticle p{font-size:14px;line-height:1.78}.aboutSection{grid-template-columns:34px minmax(0,1fr);gap:11px;padding:25px 0}.aboutSectionIcon{width:32px;height:32px;border-radius:9px;font-size:16px}.aboutSection h2,.aboutClosing h2{font-size:21px}.aboutProgramGrid{grid-template-columns:1fr;gap:9px}.aboutProgram{padding:14px}.aboutClosing{padding:23px 20px;margin-top:25px}.aboutFinalLine{font-size:14px}}
 
 </style>
+
+<style id="about-page-isolation">
+/* Khi mở menu Giới thiệu: chỉ giữ banner + bài viết Giới thiệu + footer. */
+body.about-only main > section:not(#about) { display: none !important; }
+body.about-only #about { display: block !important; }
+body.about-only footer.footer { display: block !important; }
+</style>
+
+<style id="header-navigation-final-fixes">
+/* Compact vertical spacing between the logo/contact row and navigation */
+@media (min-width:761px){
+  .headerTopInner{min-height:116px;}
+  .mainLogo{max-height:108px;}
+  .navinner{min-height:62px;}
+  .navinner .navrow{min-height:62px;}
+}
+@media (min-width:761px) and (max-width:1050px){
+  .headerTopInner{min-height:104px;}
+  .mainLogo{max-height:96px;}
+  .navinner,.navinner .navrow{min-height:60px;}
+}
+
+
+/* Course dropdown label and downward arrow styled to match the user's reference */
+.navinner .navDropToggle{color:#2f6b3d !important;display:inline-flex;align-items:center;gap:10px;cursor:pointer;}
+.navinner .navDropToggle:hover,.navinner .navDropToggle[aria-expanded="true"]{color:#b51220 !important;}
+.navinner .navDropToggle .chevron{display:inline-block;color:#2f6b3d !important;font-size:22px;line-height:1;transform:translateY(-1px);transition:transform .2s ease;}
+.navinner .navDropToggle[aria-expanded="true"] .chevron{transform:rotate(180deg) translateY(1px);}
+@media(max-width:760px){.navinner .navDropToggle{color:#2f6b3d !important}.navinner .navDropToggle .chevron{color:#2f6b3d !important;font-size:21px}}
+</style>
 </head>
 <body>
 <div class="topline"><div class="container"><span class="topTools"><span class="langSwitch" aria-label="Choose language"><svg class="langGlobe" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path d="M5 24h38M24 5c6 6 9 12 9 19s-3 13-9 19c-6-6-9-12-9-19s3-13 9-19ZM9.5 14h29M9.5 34h29"/></svg><button type="button" class="langBtn active" data-lang="vi">VI</button><span class="langDivider">|</span><button type="button" class="langBtn" data-lang="en">EN</button></span></span></div></div>
@@ -1066,25 +1096,17 @@ document.addEventListener('click', (event) => {
 })();
 
 </script>
+
+<script id="about-page-isolation-script">
+(function(){
+  function syncAboutPage(){
+    var isAbout = (window.location.hash || '').toLowerCase() === '#about';
+    document.body.classList.toggle('about-only', isAbout);
+  }
+  window.addEventListener('hashchange', syncAboutPage);
+  window.addEventListener('DOMContentLoaded', syncAboutPage);
+  syncAboutPage();
+})();
+</script>
 </body>
 </html>
-/* Compact vertical spacing between the logo/contact row and navigation */
-@media (min-width:761px){
-  .headerTopInner{min-height:116px;}
-  .mainLogo{max-height:108px;}
-  .navinner{min-height:62px;}
-  .navinner .navrow{min-height:62px;}
-}
-@media (min-width:761px) and (max-width:1050px){
-  .headerTopInner{min-height:104px;}
-  .mainLogo{max-height:96px;}
-  .navinner,.navinner .navrow{min-height:60px;}
-}
-
-
-/* Course dropdown label and downward arrow styled to match the user's reference */
-.navinner .navDropToggle{color:#2f6b3d !important;display:inline-flex;align-items:center;gap:10px;cursor:pointer;}
-.navinner .navDropToggle:hover,.navinner .navDropToggle[aria-expanded="true"]{color:#b51220 !important;}
-.navinner .navDropToggle .chevron{display:inline-block;color:#2f6b3d !important;font-size:22px;line-height:1;transform:translateY(-1px);transition:transform .2s ease;}
-.navinner .navDropToggle[aria-expanded="true"] .chevron{transform:rotate(180deg) translateY(1px);}
-@media(max-width:760px){.navinner .navDropToggle{color:#2f6b3d !important}.navinner .navDropToggle .chevron{color:#2f6b3d !important;font-size:21px}}
