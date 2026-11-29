@@ -315,6 +315,38 @@
  .courseCarouselControls{margin-top:12px}
 }
 
+
+/* About page: editorial layout, readable hierarchy and brand-matched colors */
+.aboutPage{background:#fbfaf3;padding-bottom:72px;color:#26392d}
+.aboutHero{background:linear-gradient(125deg,rgba(18,61,43,.98),rgba(36,86,58,.94));color:#fff;padding:58px 0 52px;position:relative;overflow:hidden}
+.aboutHero:after{content:"正宗";position:absolute;right:7%;top:-42px;font:230px/1 Georgia,serif;color:rgba(255,255,255,.055);pointer-events:none}
+.aboutHeroInner{position:relative;z-index:1;max-width:980px}
+.aboutKicker{display:inline-block;color:#e8b943;font-size:11px;font-weight:850;letter-spacing:2px;margin-bottom:14px}
+.aboutHero h1{font-size:clamp(29px,4vw,46px);line-height:1.15;letter-spacing:-.6px;margin:0 0 16px;color:#fff}
+.aboutHero h1 span{color:#f1c75f}
+.aboutLead{max-width:800px;font-size:clamp(16px,1.8vw,20px);line-height:1.65;color:#f0f5ef;margin:0}
+.aboutArticle{max-width:1000px;padding-top:42px}
+.aboutOpening{background:#fff;border:1px solid #e5eadf;border-left:4px solid #2f6b3d;border-radius:14px;padding:26px 30px;box-shadow:0 8px 28px rgba(23,61,43,.055)}
+.aboutArticle p{font-size:15px;line-height:1.85;color:#58675b;margin:0 0 13px}
+.aboutArticle p:last-child{margin-bottom:0}
+.aboutEmphasis{font-weight:750;color:#24563a!important}
+.aboutSection{display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px;padding:34px 4px;border-bottom:1px solid #e1e8dc}
+.aboutSectionIcon{width:40px;height:40px;border-radius:12px;background:#eaf2e7;color:#2f6b3d;display:grid;place-items:center;font-size:20px;font-weight:800}
+.aboutSection h2,.aboutClosing h2{font-size:clamp(22px,2.6vw,29px);line-height:1.3;color:#173d2b;margin:2px 0 14px;letter-spacing:-.35px}
+.aboutProgramGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.aboutProgram{background:#fff;border:1px solid #e2e9dd;border-radius:11px;padding:16px 18px;transition:.2s}
+.aboutProgram:hover{border-color:#b8cfb2;box-shadow:0 8px 20px rgba(23,61,43,.07);transform:translateY(-2px)}
+.aboutProgram h3{font-size:15px;color:#24563a;line-height:1.4;margin:0 0 6px}
+.aboutProgram p{font-size:13px;line-height:1.65;margin:0}
+.aboutCheckList{list-style:none;padding:0;margin:14px 0 17px;display:grid;gap:9px}
+.aboutCheckList li{position:relative;padding-left:27px;color:#46594b;font-size:14px;line-height:1.65}
+.aboutCheckList li:before{content:"✓";position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#e6f0e2;color:#2f6b3d;font-size:12px;font-weight:900}
+.aboutClosing{margin-top:34px;padding:30px 32px;border-radius:16px;background:linear-gradient(135deg,#173d2b,#24563a);color:#fff;box-shadow:0 14px 34px rgba(23,61,43,.14)}
+.aboutClosing h2{color:#fff;margin-bottom:13px}
+.aboutClosing p{color:#e4eee4}
+.aboutFinalLine{border-top:1px solid rgba(255,255,255,.22);margin-top:19px;padding-top:18px;color:#f2ca64;font-size:15px;font-weight:800;line-height:1.7}
+@media(max-width:680px){.aboutPage{padding-bottom:42px}.aboutHero{padding:40px 0 35px}.aboutHero:after{font-size:150px;right:-12%;top:0}.aboutArticle{padding-top:22px}.aboutOpening{padding:20px 19px}.aboutArticle p{font-size:14px;line-height:1.78}.aboutSection{grid-template-columns:34px minmax(0,1fr);gap:11px;padding:25px 0}.aboutSectionIcon{width:32px;height:32px;border-radius:9px;font-size:16px}.aboutSection h2,.aboutClosing h2{font-size:21px}.aboutProgramGrid{grid-template-columns:1fr;gap:9px}.aboutProgram{padding:14px}.aboutClosing{padding:23px 20px;margin-top:25px}.aboutFinalLine{font-size:14px}}
+
 </style>
 </head>
 <body>
@@ -406,7 +438,7 @@
   <div class="courseCarousel" aria-label="5 nhóm khóa học Hoa Ngữ Tự Nhiên">
    <article class="courseSlide active" data-slide="0" style="--slide-image:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1500&q=85')">
     <div class="courseSlideCopy">
-     <div class="courseSlideEyebrow">GIAO TIẾP ĐỜI SỐNG HẰNG NGÀY</div>
+     <div class="courseSlideEyebrow">01 / GIAO TIẾP ĐỜI SỐNG HẰNG NGÀY</div>
      <h3>Muốn nói tiếng Trung tự nhiên trong cuộc sống?</h3>
      <p class="courseSlideLead">Dành cho người muốn sử dụng tiếng Trung trong những tình huống gần gũi mỗi ngày.</p>
      <div class="coursePainPoints">
@@ -420,7 +452,7 @@
    </article>
    <article class="courseSlide" data-slide="1" style="--slide-image:url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1500&q=85')">
     <div class="courseSlideCopy">
-     <div class="courseSlideEyebrow">GIAO TIẾP TRONG CÔNG VIỆC</div>
+     <div class="courseSlideEyebrow">02 / GIAO TIẾP TRONG CÔNG VIỆC</div>
      <h3>Cần tiếng Trung để làm việc và phát triển sự nghiệp?</h3>
      <p class="courseSlideLead">Luyện cách trao đổi rõ ràng, lịch sự và đúng ngữ cảnh trong môi trường chuyên nghiệp.</p>
      <div class="coursePainPoints">
@@ -434,7 +466,7 @@
    </article>
    <article class="courseSlide" data-slide="2" style="--slide-image:url('https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1500&q=85')">
     <div class="courseSlideCopy">
-     <div class="courseSlideEyebrow">GIAO TIẾP NÂNG CAO</div>
+     <div class="courseSlideEyebrow">03 / GIAO TIẾP NÂNG CAO</div>
      <h3>Đã có nền tảng nhưng vẫn chưa thể diễn đạt trôi chảy?</h3>
      <p class="courseSlideLead">Phát triển khả năng diễn đạt linh hoạt, kể chuyện, trình bày và trao đổi những chủ đề chuyên sâu.</p>
      <div class="coursePainPoints">
@@ -448,7 +480,7 @@
    </article>
    <article class="courseSlide" data-slide="3" style="--slide-image:url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1500&q=85')">
     <div class="courseSlideCopy">
-     <div class="courseSlideEyebrow">GIAO TIẾP HSK & HSKK</div>
+     <div class="courseSlideEyebrow">04 / GIAO TIẾP HSK & HSKK</div>
      <h3>Cần chứng chỉ nhưng cũng muốn sử dụng được tiếng Trung?</h3>
      <p class="courseSlideLead">Kết hợp củng cố kiến thức, luyện kỹ năng làm bài và thực hành giao tiếp theo mục tiêu.</p>
      <div class="coursePainPoints">
@@ -462,7 +494,7 @@
    </article>
    <article class="courseSlide" data-slide="4" style="--slide-image:url('https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1500&q=85')">
     <div class="courseSlideCopy">
-     <div class="courseSlideEyebrow">TIẾNG TRUNG TRẺ EM</div>
+     <div class="courseSlideEyebrow">05 / TIẾNG TRUNG TRẺ EM</div>
      <h3>Cho trẻ làm quen tiếng Trung một cách tự nhiên và vui vẻ.</h3>
      <p class="courseSlideLead">Hoạt động trực quan, tương tác và phù hợp với từng độ tuổi để xây nền tảng nghe – nói.</p>
      <div class="coursePainPoints">
@@ -498,10 +530,66 @@
 
 
 
-<section class="section" id="about"><div class="container aboutGrid">
-  <div class="aboutVisual"><span class="stamp">正宗华语 · LEARN BY DOING</span><h3>Học điều bạn cần.<br>Nói điều bạn muốn.</h3><p>Từ lần đầu chào hỏi đến cuộc họp, thương lượng mua bán hay giao tiếp trong công xưởng — học tiếng Trung gắn liền với tình huống bạn thật sự gặp.</p><div class="quote">“为说而学，为用而练”<br><small>Học để nói – Luyện để dùng.</small></div></div>
-  <div class="aboutText"><div class="eyebrow">Về chúng tôi</div><h2>Tiếng Trung thực tế, không khô khan sách vở.</h2><p>Tiếng Trung Chính Gốc hướng đến việc giúp học viên sử dụng tiếng Trung tự tin trong đời sống và công việc. Thay vì chỉ ghi nhớ từ vựng, người học được luyện nghe, nói, phản xạ và thực hành theo tình huống cụ thể.</p><p>Đội ngũ giảng dạy định hướng phát âm chuẩn bản xứ, cách diễn đạt tự nhiên và kinh nghiệm giảng dạy lâu năm. Lộ trình được điều chỉnh theo trình độ, mục tiêu và lĩnh vực của từng học viên.</p><div class="featureList"><div class="feature"><span>✓</span> Luyện nói ngay từ đầu</div><div class="feature"><span>✓</span> Tình huống đời thật</div><div class="feature"><span>✓</span> Ngôn ngữ theo ngành nghề</div><div class="feature"><span>✓</span> Có mục tiêu và lộ trình</div></div></div>
-</div></section>
+<section class="aboutPage" id="about">
+  <div class="aboutHero">
+    <div class="container aboutHeroInner">
+      <span class="aboutKicker">HOA NGỮ TỰ NHIÊN · NATURAL CHINESE</span>
+      <h1 data-about="title" data-vi-original="GIỚI THIỆU&lt;br&gt;&lt;span&gt;GIA SƯ HOA NGỮ TỰ NHIÊN&lt;/span&gt;">GIỚI THIỆU<br><span>GIA SƯ HOA NGỮ TỰ NHIÊN</span></h1>
+      <p class="aboutLead" data-about="lead" data-vi-original="Học tiếng Trung để giao tiếp thực sự – Không chỉ học kiến thức, mà còn biết cách vận dụng trong cuộc sống.">Học tiếng Trung để giao tiếp thực sự – Không chỉ học kiến thức, mà còn biết cách vận dụng trong cuộc sống.</p>
+    </div>
+  </div>
+  <div class="container aboutArticle">
+    <div class="aboutOpening">
+      <p data-about="intro1" data-vi-original="Trung Tâm Gia Sư Hoa Ngữ Tự Nhiên được thành lập với định hướng đào tạo tiếng Trung thực tiễn, giúp học viên từng bước xây dựng khả năng nghe, nói và giao tiếp tự nhiên trong đời sống, công việc và kinh doanh.">Trung Tâm Gia Sư Hoa Ngữ Tự Nhiên được thành lập với định hướng đào tạo tiếng Trung thực tiễn, giúp học viên từng bước xây dựng khả năng nghe, nói và giao tiếp tự nhiên trong đời sống, công việc và kinh doanh.</p>
+      <p data-about="intro2" data-vi-original="Chúng tôi hiểu rằng, biết nhiều từ vựng hay nắm vững ngữ pháp chưa đồng nghĩa với việc có thể giao tiếp tốt. Không ít người đã học tiếng Trung trong thời gian dài nhưng vẫn gặp khó khăn khi diễn đạt ý tưởng, phản xạ chậm hoặc lúng túng khi đối thoại với người bản xứ.">Chúng tôi hiểu rằng, biết nhiều từ vựng hay nắm vững ngữ pháp chưa đồng nghĩa với việc có thể giao tiếp tốt. Không ít người đã học tiếng Trung trong thời gian dài nhưng vẫn gặp khó khăn khi diễn đạt ý tưởng, phản xạ chậm hoặc lúng túng khi đối thoại với người bản xứ.</p>
+      <p class="aboutEmphasis" data-about="intro3" data-vi-original="Đó cũng chính là những trở ngại mà Hoa Ngữ Tự Nhiên hướng đến giải quyết.">Đó cũng chính là những trở ngại mà Hoa Ngữ Tự Nhiên hướng đến giải quyết.</p>
+    </div>
+    <div class="aboutSection">
+      <div class="aboutSectionIcon">✦</div><div>
+        <h2 data-about="methodTitle" data-vi-original="Phương pháp đào tạo lấy giao tiếp thực tế làm trọng tâm">Phương pháp đào tạo lấy giao tiếp thực tế làm trọng tâm</h2>
+        <p data-about="method1" data-vi-original="Với đội ngũ giảng viên người Hoa chính gốc, có hơn 20 năm kinh nghiệm giảng dạy, trung tâm chú trọng xây dựng môi trường học tập tương tác, thực hành và ứng dụng cao.">Với đội ngũ giảng viên người Hoa chính gốc, có hơn 20 năm kinh nghiệm giảng dạy, trung tâm chú trọng xây dựng môi trường học tập tương tác, thực hành và ứng dụng cao.</p>
+        <p data-about="method2" data-vi-original="Thay vì chỉ tập trung vào việc ghi nhớ từ vựng và cấu trúc câu, học viên được hướng dẫn cách sử dụng tiếng Trung thông qua những tình huống giao tiếp thực tế, luyện nghe, luyện nói, đặt câu hỏi, trả lời và diễn đạt suy nghĩ theo từng chủ đề.">Thay vì chỉ tập trung vào việc ghi nhớ từ vựng và cấu trúc câu, học viên được hướng dẫn cách sử dụng tiếng Trung thông qua những tình huống giao tiếp thực tế, luyện nghe, luyện nói, đặt câu hỏi, trả lời và diễn đạt suy nghĩ theo từng chủ đề.</p>
+        <p data-about="method3" data-vi-original="Nội dung học được thiết kế sát với nhu cầu sử dụng ngôn ngữ, từ những cuộc trò chuyện thường ngày, giao tiếp xã hội đến trao đổi trong công việc, thương mại và kinh doanh.">Nội dung học được thiết kế sát với nhu cầu sử dụng ngôn ngữ, từ những cuộc trò chuyện thường ngày, giao tiếp xã hội đến trao đổi trong công việc, thương mại và kinh doanh.</p>
+        <p data-about="method4" data-vi-original="Bên cạnh ngôn ngữ, học viên còn được tiếp cận với cách diễn đạt, sắc thái giao tiếp, văn hóa và tư duy của người Trung Quốc. Qua đó, không chỉ nói đúng mà còn biết cách nói phù hợp với từng hoàn cảnh.">Bên cạnh ngôn ngữ, học viên còn được tiếp cận với cách diễn đạt, sắc thái giao tiếp, văn hóa và tư duy của người Trung Quốc. Qua đó, không chỉ nói đúng mà còn biết cách nói phù hợp với từng hoàn cảnh.</p>
+      </div>
+    </div>
+    <div class="aboutSection aboutPrograms">
+      <div class="aboutSectionIcon">▤</div><div>
+        <h2 data-about="programTitle" data-vi-original="Chương trình đào tạo đa dạng, phù hợp với từng mục tiêu">Chương trình đào tạo đa dạng, phù hợp với từng mục tiêu</h2>
+        <p data-about="programIntro" data-vi-original="Hoa Ngữ Tự Nhiên xây dựng các chương trình học dành cho nhiều độ tuổi, trình độ và nhu cầu sử dụng tiếng Trung khác nhau:">Hoa Ngữ Tự Nhiên xây dựng các chương trình học dành cho nhiều độ tuổi, trình độ và nhu cầu sử dụng tiếng Trung khác nhau:</p>
+        <div class="aboutProgramGrid">
+          <article class="aboutProgram"><h3 data-about="p1t" data-vi-original="Tiếng Trung giao tiếp đời sống">Tiếng Trung giao tiếp đời sống</h3><p data-about="p1" data-vi-original="Giao tiếp trong sinh hoạt, mua sắm, ăn uống, kết bạn và các tình huống xã hội hằng ngày.">Giao tiếp trong sinh hoạt, mua sắm, ăn uống, kết bạn và các tình huống xã hội hằng ngày.</p></article>
+          <article class="aboutProgram"><h3 data-about="p2t" data-vi-original="Tiếng Trung giao tiếp công việc">Tiếng Trung giao tiếp công việc</h3><p data-about="p2" data-vi-original="Trao đổi với đồng nghiệp, đối tác, khách hàng và xử lý các tình huống tại nơi làm việc.">Trao đổi với đồng nghiệp, đối tác, khách hàng và xử lý các tình huống tại nơi làm việc.</p></article>
+          <article class="aboutProgram"><h3 data-about="p3t" data-vi-original="Tiếng Trung kinh doanh – thương mại">Tiếng Trung kinh doanh – thương mại</h3><p data-about="p3" data-vi-original="Phục vụ hoạt động mua bán, đàm phán, giao dịch, xuất nhập khẩu và hợp tác kinh doanh.">Phục vụ hoạt động mua bán, đàm phán, giao dịch, xuất nhập khẩu và hợp tác kinh doanh.</p></article>
+          <article class="aboutProgram"><h3 data-about="p4t" data-vi-original="Tiếng Trung du lịch và giao lưu văn hóa">Tiếng Trung du lịch và giao lưu văn hóa</h3><p data-about="p4" data-vi-original="Tự tin giao tiếp, du lịch, tìm hiểu văn hóa và kết nối với người bản xứ.">Tự tin giao tiếp, du lịch, tìm hiểu văn hóa và kết nối với người bản xứ.</p></article>
+          <article class="aboutProgram"><h3 data-about="p5t" data-vi-original="Đào tạo phiên dịch viên tiếng Trung">Đào tạo phiên dịch viên tiếng Trung</h3><p data-about="p5" data-vi-original="Phát triển kỹ năng nghe hiểu, chuyển ngữ, diễn đạt và xử lý tình huống phiên dịch thực tế.">Phát triển kỹ năng nghe hiểu, chuyển ngữ, diễn đạt và xử lý tình huống phiên dịch thực tế.</p></article>
+          <article class="aboutProgram"><h3 data-about="p6t" data-vi-original="Tiếng Trung dành cho trẻ em">Tiếng Trung dành cho trẻ em</h3><p data-about="p6" data-vi-original="Xây dựng nền tảng ngôn ngữ, phát triển khả năng nghe nói và tạo hứng thú học tập.">Xây dựng nền tảng ngôn ngữ, phát triển khả năng nghe nói và tạo hứng thú học tập.</p></article>
+          <article class="aboutProgram"><h3 data-about="p7t" data-vi-original="Tiếng Trung dành cho người nước ngoài">Tiếng Trung dành cho người nước ngoài</h3><p data-about="p7" data-vi-original="Các chương trình học được thiết kế phù hợp với ngôn ngữ nền tảng, trình độ và mục tiêu của từng học viên.">Các chương trình học được thiết kế phù hợp với ngôn ngữ nền tảng, trình độ và mục tiêu của từng học viên.</p></article>
+        </div>
+      </div>
+    </div>
+    <div class="aboutSection">
+      <div class="aboutSectionIcon">⌖</div><div>
+        <h2 data-about="formatTitle" data-vi-original="Hình thức học linh hoạt – Lộ trình phù hợp từng học viên">Hình thức học linh hoạt – Lộ trình phù hợp từng học viên</h2>
+        <p data-about="formatIntro" data-vi-original="Trung tâm cung cấp nhiều hình thức học để học viên chủ động lựa chọn:">Trung tâm cung cấp nhiều hình thức học để học viên chủ động lựa chọn:</p>
+        <ul class="aboutCheckList">
+          <li data-about="f1" data-vi-original="Học trực tiếp tại trung tâm ở Quận 9, TP. Hồ Chí Minh.">Học trực tiếp tại trung tâm ở Quận 9, TP. Hồ Chí Minh.</li>
+          <li data-about="f2" data-vi-original="Học tiếng Trung online với giảng viên.">Học tiếng Trung online với giảng viên.</li>
+          <li data-about="f3" data-vi-original="Lớp học 1 kèm 1 theo nhu cầu cá nhân.">Lớp học 1 kèm 1 theo nhu cầu cá nhân.</li>
+          <li data-about="f4" data-vi-original="Lớp nhóm nhỏ với môi trường tương tác và thực hành.">Lớp nhóm nhỏ với môi trường tương tác và thực hành.</li>
+        </ul>
+        <p data-about="formatEnd" data-vi-original="Mỗi học viên có xuất phát điểm, khả năng tiếp thu và mục tiêu khác nhau. Vì vậy, trung tâm chú trọng xác định trình độ, nhu cầu sử dụng và xây dựng lộ trình học phù hợp, giúp học viên tiến bộ từng bước và ứng dụng được những gì đã học.">Mỗi học viên có xuất phát điểm, khả năng tiếp thu và mục tiêu khác nhau. Vì vậy, trung tâm chú trọng xác định trình độ, nhu cầu sử dụng và xây dựng lộ trình học phù hợp, giúp học viên tiến bộ từng bước và ứng dụng được những gì đã học.</p>
+      </div>
+    </div>
+    <div class="aboutClosing">
+      <span class="aboutKicker">LEARN · PRACTICE · CONNECT</span>
+      <h2 data-about="closingTitle" data-vi-original="Đồng hành cùng bạn trên hành trình sử dụng tiếng Trung thành thạo">Đồng hành cùng bạn trên hành trình sử dụng tiếng Trung thành thạo</h2>
+      <p data-about="closing1" data-vi-original="Tại Hoa Ngữ Tự Nhiên, chúng tôi không đặt mục tiêu chỉ giúp học viên hoàn thành một khóa học hay ghi nhớ một lượng kiến thức nhất định. Điều quan trọng hơn là giúp mỗi người hình thành năng lực sử dụng tiếng Trung một cách chủ động, tự tin và hiệu quả.">Tại Hoa Ngữ Tự Nhiên, chúng tôi không đặt mục tiêu chỉ giúp học viên hoàn thành một khóa học hay ghi nhớ một lượng kiến thức nhất định. Điều quan trọng hơn là giúp mỗi người hình thành năng lực sử dụng tiếng Trung một cách chủ động, tự tin và hiệu quả.</p>
+      <p data-about="closing2" data-vi-original="Dù bạn là người mới bắt đầu, người đã học tiếng Trung nhưng chưa thể giao tiếp, người đi làm cần sử dụng tiếng Trung trong công việc hay người kinh doanh muốn mở rộng quan hệ với đối tác Trung Quốc, chúng tôi luôn hướng đến một mục tiêu chung: giúp bạn học đúng phương pháp, luyện tập đúng nhu cầu và sử dụng tiếng Trung trong những tình huống thực tế.">Dù bạn là người mới bắt đầu, người đã học tiếng Trung nhưng chưa thể giao tiếp, người đi làm cần sử dụng tiếng Trung trong công việc hay người kinh doanh muốn mở rộng quan hệ với đối tác Trung Quốc, chúng tôi luôn hướng đến một mục tiêu chung: giúp bạn học đúng phương pháp, luyện tập đúng nhu cầu và sử dụng tiếng Trung trong những tình huống thực tế.</p>
+      <div class="aboutFinalLine" data-about="final" data-vi-original="HOA NGỮ TỰ NHIÊN – Học để giao tiếp, luyện tập để sử dụng, tự tin kết nối và mở rộng cơ hội trong học tập, công việc và cuộc sống.">HOA NGỮ TỰ NHIÊN – Học để giao tiếp, luyện tập để sử dụng, tự tin kết nối và mở rộng cơ hội trong học tập, công việc và cuộc sống.</div>
+    </div>
+  </div>
+</section>
 <section class="section soft" id="courses"><div class="container">
   <div class="sectionHead"><div class="eyebrow">Chương trình đào tạo</div><h2>Chọn khóa học phù hợp với mục tiêu của bạn</h2><p>5 nhóm khóa học chính, kết hợp các chuyên đề thực hành theo nhu cầu. Nhấn “Xem chi tiết & đăng ký” để xem mục tiêu, nội dung, đối tượng và thời lượng dự kiến.</p></div>
   <div class="courseTabs" id="courseTabs"><button class="tab active" data-filter="all">Tất cả khóa học</button><button class="tab" data-filter="daily">Giao tiếp đời sống</button><button class="tab" data-filter="work">Công việc & kinh doanh</button><button class="tab" data-filter="advanced">Nâng cao</button><button class="tab" data-filter="hsk">HSK & kỳ thi</button><button class="tab" data-filter="kids">Trẻ em</button></div>
@@ -826,6 +914,34 @@ function applyLanguage(lang){
   const selects=document.querySelectorAll("#level option");const levelEN=["Beginner","Basic","Intermediate","Advanced","Not sure yet"];const levelVI=["Mới bắt đầu","Biết cơ bản","Trung cấp","Nâng cao","Chưa xác định"];selects.forEach((o,i)=>o.textContent=(currentLanguage==="en"?levelEN:levelVI)[i]||o.textContent);
   const formatOptions=document.querySelectorAll("#format option");const formatEN=["Online 1-to-1","In person","Small group","I’d like advice"];const formatVI=["Online 1-1","Offline","Nhóm nhỏ","Cần tư vấn"];formatOptions.forEach((o,i)=>o.textContent=(currentLanguage==="en"?formatEN:formatVI)[i]||o.textContent);
   setText("#detailFee","feeText");
+  const aboutEN={
+    title:"ABOUT US<br><span>NATURAL CHINESE TUTORING CENTER</span>",
+    lead:"Learn Chinese to communicate in real life — not just to acquire knowledge, but to know how to use it every day.",
+    intro1:"Natural Chinese Tutoring Center was established with a practical approach to Chinese language education, helping learners gradually build listening, speaking and natural communication skills for daily life, work and business.",
+    intro2:"We understand that knowing many words or mastering grammar does not necessarily mean being able to communicate well. Many people study Chinese for years but still struggle to express ideas, respond quickly or feel confident when speaking with native speakers.",
+    intro3:"These are exactly the challenges Natural Chinese aims to help learners overcome.",
+    methodTitle:"A teaching approach centered on real communication",
+    method1:"With a team of native Chinese-speaking teachers and more than 20 years of teaching experience, the center focuses on creating an interactive, practice-rich and highly applicable learning environment.",
+    method2:"Rather than focusing only on memorizing vocabulary and sentence structures, learners are guided to use Chinese in realistic communication scenarios through listening, speaking, asking and answering questions, and expressing ideas by topic.",
+    method3:"Lessons are designed around practical language needs, from everyday conversations and social interactions to communication at work, in trade and in business.",
+    method4:"Beyond language, learners also explore natural expressions, communication nuances, Chinese culture and ways of thinking. The goal is not only to speak correctly, but also appropriately in each situation.",
+    programTitle:"Diverse programs tailored to different goals",programIntro:"Natural Chinese offers learning programs for different ages, proficiency levels and Chinese-language needs:",
+    p1t:"Everyday Chinese communication",p1:"Communicate in daily routines, shopping, dining, making friends and common social situations.",
+    p2t:"Chinese for the workplace",p2:"Communicate with colleagues, business partners and customers, and handle situations at work.",
+    p3t:"Business and commercial Chinese",p3:"Support sales, negotiation, transactions, import and export, and business cooperation.",
+    p4t:"Chinese for travel and cultural exchange",p4:"Communicate with confidence while traveling, exploring culture and connecting with native speakers.",
+    p5t:"Chinese interpreter training",p5:"Develop listening comprehension, interpreting, delivery and practical interpreting skills.",
+    p6t:"Chinese for children",p6:"Build language foundations, develop listening and speaking skills, and make learning enjoyable.",
+    p7t:"Chinese for international learners",p7:"Programs tailored to each learner’s native language, proficiency level and learning goals.",
+    formatTitle:"Flexible learning formats — a path tailored to each learner",formatIntro:"Learners can choose from several study formats:",
+    f1:"In-person classes at the center in District 9, Ho Chi Minh City, Vietnam.",f2:"Online Chinese lessons with a teacher.",f3:"One-to-one lessons tailored to individual needs.",f4:"Small-group classes with interaction and practical activities.",
+    formatEnd:"Every learner has a different starting point, learning pace and goal. We therefore assess each learner’s level and needs before building a suitable learning path, helping them make steady progress and apply what they have learned.",
+    closingTitle:"Supporting you on your journey to confident Chinese communication",
+    closing1:"At Natural Chinese, our goal is not simply to help learners complete a course or memorize a set amount of information. What matters more is helping each person develop the ability to use Chinese independently, confidently and effectively.",
+    closing2:"Whether you are a beginner, have studied Chinese but still find conversation difficult, need Chinese for your job, or want to expand your business relationships with Chinese partners, we share one goal: helping you learn with the right method, practise what you need and use Chinese in real-life situations.",
+    final:"NATURAL CHINESE — Learn to communicate, practise to put it into use, connect with confidence and open up opportunities in education, work and life."
+  };
+  document.querySelectorAll("[data-about]").forEach(el=>{const key=el.dataset.about;if(currentLanguage==="en"&&aboutEN[key])el.innerHTML=aboutEN[key];else if(currentLanguage==="vi")el.innerHTML=el.dataset.viOriginal||el.innerHTML;});
   renderCourses(document.querySelector(".tab.active")?.dataset.filter||"all");
   if(selectedCourse)openCourse(selectedCourse.id);
 }
