@@ -446,6 +446,30 @@ body.course-only #course-menu-content .slider-shell{margin-top:0;border-top-left
 @media(max-width:760px){.courseMenuPage .slide .content{background:#f0f4eb;}}
 </style>
 </style>
+
+<style id="course-menu-sage-panel-final">
+/* Nền riêng cho nửa thông tin bên phải banner khóa học */
+.courseMenuPage .slides .slide .content{
+  background:linear-gradient(145deg,#edf3e9 0%,#e6efe2 100%) !important;
+  border-left:1px solid #dce8d6;
+  box-shadow:inset 5px 0 18px rgba(36,86,58,.035);
+}
+.courseMenuPage .slides .slide .pain{
+  background:rgba(255,255,255,.78) !important;
+  border-color:#d8e4d2 !important;
+}
+.courseMenuPage .slides .slide .pain:hover,
+.courseMenuPage .slides .slide .pain:focus-visible{
+  background:#fffaf0 !important;
+  border-color:#d8b85e !important;
+}
+@media(max-width:760px){
+  .courseMenuPage .slides .slide .content{
+    background:linear-gradient(180deg,#edf3e9 0%,#e6efe2 100%) !important;
+    border-left:0; border-top:1px solid #dce8d6;
+  }
+}
+</style>
 </head>
 <body>
 <div class="topline">
