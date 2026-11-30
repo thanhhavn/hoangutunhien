@@ -406,23 +406,46 @@ body.about-only footer.footer { display: block !important; }
 <style id="course-menu-page-isolation">
 body.course-only main > section:not(#course-menu-content):not(#courses){display:none!important;}
 body.course-only #course-menu-content,body.course-only #courses,body.course-only footer.footer{display:block!important;}
-body.course-only #course-menu-content{padding:0;margin:0;}
+body.course-only #course-menu-content{padding:0;margin:0;background:#fff;}
+body.course-only #course-menu-content>.wrap{padding-top:0;margin-top:0;}
+body.course-only #course-menu-content .slider-shell{margin-top:0;border-top-left-radius:0;border-top-right-radius:0;}
 </style>
 
 
 <style id="utility-bar-white-match-navigation">
-/* Thanh tìm kiếm và nút ngôn ngữ màu xám nhạt để nổi bật trên nền trắng */
+/* Thanh tìm kiếm và chọn ngôn ngữ cùng nền trắng với thanh menu */
 .topline{background:#fff!important;color:#173d2b!important;border-bottom:1px solid #e4eadf!important;}
 .topline .container{color:#173d2b!important;}
-.siteSearch{background:#f1f3f1!important;border:1px solid #e1e6e1!important;box-shadow:inset 0 1px 2px rgba(23,61,43,.035);}
+.siteSearch{background:#fff!important;border:1px solid #dce5dc!important;box-shadow:0 1px 3px rgba(23,61,43,.04);}
 .siteSearch input{color:#20352a!important;}
 .siteSearch input::placeholder{color:#788579!important;opacity:1;}
 .siteSearch>button{color:#24563a!important;}
-.languageCurrent{background:#f1f3f1!important;border:1px solid #e1e6e1!important;color:#24563a!important;}
+.languageCurrent{background:#fff!important;border:1px solid #dce5dc!important;color:#24563a!important;}
 .languageOptions{background:#fff!important;}
 @media(max-width:760px){.topline{background:#fff!important;}}
 </style>
 
+
+<style id="course-banner-final-adjustments">
+/* Course menu: remove heading/counter row and place previous/next arrows at banner sides */
+.courseMenuPage{padding-top:0!important}
+.courseMenuPage .wrap{padding-top:0!important}
+.courseMenuPage .slider-shell{margin-top:0!important;overflow:visible!important}
+.courseMenuPage .slider-top{display:none!important}
+.courseMenuPage .banner-side-controls{position:absolute;inset:50% -18px auto -18px;transform:translateY(-50%);z-index:8;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.courseMenuPage .banner-side-controls .round{pointer-events:auto;width:42px;height:42px;border:1px solid rgba(16,43,80,.18);background:rgba(255,255,255,.94);color:#102b50;font-size:25px;line-height:1;box-shadow:0 4px 14px rgba(16,43,80,.18)}
+.courseMenuPage .banner-side-controls .round:hover{background:#102b50;color:#fff}
+.courseMenuPage .course-kicker{display:none!important}
+@media(max-width:760px){.courseMenuPage .banner-side-controls{inset:50% -7px auto -7px}.courseMenuPage .banner-side-controls .round{width:34px;height:34px;font-size:21px}}
+
+<style id="course-content-panel-sage-tone">
+/* A soft sage panel distinguishes course details from the white page background. */
+.courseMenuPage .slide .content{background:#f0f4eb;}
+.courseMenuPage .slide .pain{background:rgba(255,255,255,.82);border-color:#dfe8d8;}
+.courseMenuPage .slide .pain:hover,.courseMenuPage .slide .pain:focus-visible{background:#fffaf0;border-color:#d5b45e;}
+@media(max-width:760px){.courseMenuPage .slide .content{background:#f0f4eb;}}
+</style>
+</style>
 </head>
 <body>
 <div class="topline">
@@ -790,28 +813,20 @@ body.course-only #course-menu-content{padding:0;margin:0;}
 </style>
 <section id="course-menu-content" class="courseMenuPage" aria-label="Chương trình khóa học">
 <div class="wrap">
-<header class="intro">
-<span class="eyebrow">Hoa Ngữ Tự Nhiên · Natural Chinese</span>
-<h1>Chọn khóa học phù hợp với mục tiêu của bạn</h1>
-<p>Mỗi khó khăn là một điểm bắt đầu. Hãy chọn tình huống gần với bạn nhất để khám phá khóa học và lộ trình phù hợp.</p>
-</header>
 <section aria-label="Khám phá các khóa học tiếng Trung" class="slider-shell">
-<div class="slider-top">
-<strong>KHÁM PHÁ CHƯƠNG TRÌNH ĐÀO TẠO</strong>
-<div class="slider-controls">
-<span id="slideCount">01 / 05</span>
+<div class="slider-controls banner-side-controls" aria-label="Điều hướng banner">
+<span id="slideCount" hidden>01 / 05</span>
 <button aria-label="Banner trước" class="round" id="prev">‹</button>
 <button aria-label="Banner tiếp theo" class="round" id="next">›</button>
-</div>
 </div>
 <div class="slides">
 <article class="slide active" data-course="life">
 <div class="photo">
 <img alt="Khung cảnh nhà hàng đời thường" loading="eager" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/>
-<div class="photo-caption"><small>01 · TIẾNG TRUNG TRONG CUỘC SỐNG</small><h2>Muốn nói, nhưng không biết bắt đầu từ đâu?</h2></div>
+<div class="photo-caption"><small>TIẾNG TRUNG TRONG CUỘC SỐNG</small><h2>Muốn nói, nhưng không biết bắt đầu từ đâu?</h2></div>
 </div>
 <div class="content">
-<div class="course-kicker">Khóa học 01</div><h3>Giao tiếp đời sống hằng ngày</h3>
+<h3>Giao tiếp đời sống hằng ngày</h3>
 <p class="lead">Dành cho người muốn sử dụng tiếng Trung tự nhiên trong sinh hoạt, du lịch và các tình huống xã hội.</p>
 <div class="pain-title">BẠN CÓ ĐANG GẶP NHỮNG KHÓ KHĂN NÀY?</div>
 <div class="pains">
@@ -826,10 +841,10 @@ body.course-only #course-menu-content{padding:0;margin:0;}
 <article class="slide" data-course="work">
 <div class="photo">
 <img alt="Nhóm đồng nghiệp trao đổi trong môi trường công sở" loading="lazy" src="https://images.unsplash.com/photo-1521737711867-e3b97375b1b?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/>
-<div class="photo-caption"><small>02 · TIẾNG TRUNG TRONG CÔNG VIỆC</small><h2>Có cơ hội làm việc, nhưng ngại giao tiếp?</h2></div>
+<div class="photo-caption"><small>TIẾNG TRUNG TRONG CÔNG VIỆC</small><h2>Có cơ hội làm việc, nhưng ngại giao tiếp?</h2></div>
 </div>
 <div class="content">
-<div class="course-kicker">Khóa học 02</div><h3>Giao tiếp trong công việc</h3>
+<h3>Giao tiếp trong công việc</h3>
 <p class="lead">Dành cho người cần tiếng Trung để phối hợp công việc, trao đổi với khách hàng, nhà cung cấp và đối tác.</p>
 <div class="pain-title">BẠN CÓ ĐANG GẶP NHỮNG KHÓ KHĂN NÀY?</div>
 <div class="pains">
@@ -844,10 +859,10 @@ body.course-only #course-menu-content{padding:0;margin:0;}
 <article class="slide" data-course="advanced">
 <div class="photo">
 <img alt="Nhóm bạn trò chuyện và giao lưu" loading="lazy" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/>
-<div class="photo-caption"><small>03 · PHÁT TRIỂN NĂNG LỰC DIỄN ĐẠT</small><h2>Hiểu được, nhưng vẫn chưa thể nói như mình muốn?</h2></div>
+<div class="photo-caption"><small>PHÁT TRIỂN NĂNG LỰC DIỄN ĐẠT</small><h2>Hiểu được, nhưng vẫn chưa thể nói như mình muốn?</h2></div>
 </div>
 <div class="content">
-<div class="course-kicker">Khóa học 03</div><h3>Giao tiếp nâng cao</h3>
+<h3>Giao tiếp nâng cao</h3>
 <p class="lead">Dành cho người đã có nền tảng và muốn diễn đạt tự nhiên, linh hoạt, sâu sắc hơn trong nhiều chủ đề.</p>
 <div class="pain-title">BẠN CÓ ĐANG GẶP NHỮNG KHÓ KHĂN NÀY?</div>
 <div class="pains">
@@ -862,10 +877,10 @@ body.course-only #course-menu-content{padding:0;margin:0;}
 <article class="slide" data-course="hsk">
 <div class="photo">
 <img alt="Người học đang ôn tập và ghi chép" loading="lazy" src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/>
-<div class="photo-caption"><small>04 · MỤC TIÊU HỌC TẬP &amp; CHỨNG CHỈ</small><h2>Học nhiều nhưng chưa tự tin với kỳ thi?</h2></div>
+<div class="photo-caption"><small>MỤC TIÊU HỌC TẬP &amp; CHỨNG CHỈ</small><h2>Học nhiều nhưng chưa tự tin với kỳ thi?</h2></div>
 </div>
 <div class="content">
-<div class="course-kicker">Khóa học 04</div><h3>Giao tiếp HSK &amp; HSKK</h3>
+<h3>Giao tiếp HSK &amp; HSKK</h3>
 <p class="lead">Dành cho người cần hệ thống kiến thức, luyện kỹ năng và chuẩn bị cho mục tiêu chứng chỉ tiếng Trung.</p>
 <div class="pain-title">BẠN CÓ ĐANG GẶP NHỮNG KHÓ KHĂN NÀY?</div>
 <div class="pains">
@@ -880,10 +895,10 @@ body.course-only #course-menu-content{padding:0;margin:0;}
 <article class="slide" data-course="kids">
 <div class="photo">
 <img alt="Trẻ em tham gia hoạt động học tập" loading="lazy" src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/>
-<div class="photo-caption"><small>05 · KHƠI GỢI NIỀM YÊU THÍCH NGÔN NGỮ</small><h2>Muốn con học tiếng Trung một cách tự nhiên?</h2></div>
+<div class="photo-caption"><small>KHƠI GỢI NIỀM YÊU THÍCH NGÔN NGỮ</small><h2>Muốn con học tiếng Trung một cách tự nhiên?</h2></div>
 </div>
 <div class="content">
-<div class="course-kicker">Khóa học 05</div><h3>Tiếng Trung trẻ em</h3>
+<h3>Tiếng Trung trẻ em</h3>
 <p class="lead">Dành cho trẻ từ 6–15 tuổi, phát triển nền tảng ngôn ngữ qua hoạt động trực quan và tương tác phù hợp lứa tuổi.</p>
 <div class="pain-title">PHỤ HUYNH ĐANG QUAN TÂM ĐIỀU GÌ?</div>
 <div class="pains">
@@ -900,8 +915,6 @@ body.course-only #course-menu-content{padding:0;margin:0;}
 <div aria-label="Chọn banner" class="dots" id="dots">
 <button aria-label="Banner 1" class="dot active"></button><button aria-label="Banner 2" class="dot"></button><button aria-label="Banner 3" class="dot"></button><button aria-label="Banner 4" class="dot"></button><button aria-label="Banner 5" class="dot"></button>
 </div>
-<div class="bottom-note">GIẢM LÝ THUYẾT <b>–</b> TĂNG THỰC HÀNH</div>
-<p class="disclaimer">Hình ảnh minh họa là ảnh chụp người thật từ Unsplash; có thể thay bằng ảnh thật của giáo viên và học viên trung tâm để tăng độ tin cậy.</p>
 </div>
 <div aria-labelledby="modalTitle" aria-modal="true" class="modal-backdrop" id="modalBackdrop" role="dialog">
 <div class="modal">
