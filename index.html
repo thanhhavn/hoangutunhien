@@ -347,6 +347,30 @@
 .aboutFinalLine{border-top:1px solid rgba(255,255,255,.22);margin-top:19px;padding-top:18px;color:#f2ca64;font-size:15px;font-weight:800;line-height:1.7}
 @media(max-width:680px){.aboutPage{padding-bottom:42px}.aboutHero{padding:40px 0 35px}.aboutHero:after{font-size:150px;right:-12%;top:0}.aboutArticle{padding-top:22px}.aboutOpening{padding:20px 19px}.aboutArticle p{font-size:14px;line-height:1.78}.aboutSection{grid-template-columns:34px minmax(0,1fr);gap:11px;padding:25px 0}.aboutSectionIcon{width:32px;height:32px;border-radius:9px;font-size:16px}.aboutSection h2,.aboutClosing h2{font-size:21px}.aboutProgramGrid{grid-template-columns:1fr;gap:9px}.aboutProgram{padding:14px}.aboutClosing{padding:23px 20px;margin-top:25px}.aboutFinalLine{font-size:14px}}
 
+
+/* Search bar and Vietnamese / English dropdown */
+.topline{height:auto;min-height:58px;padding:8px 0;background:#173d2b;color:#fff}
+.utilityInner{display:flex;align-items:center;justify-content:flex-end;gap:18px}
+.siteSearch{position:relative;width:min(440px,48vw);height:42px;display:flex;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:24px;overflow:visible}
+.siteSearch input{width:100%;height:100%;min-width:0;border:0;outline:0;background:transparent;color:#fff;padding:0 14px 0 19px;font-size:14px}
+.siteSearch input::placeholder{color:rgba(255,255,255,.78)}
+.siteSearch>button{width:48px;height:40px;flex:0 0 48px;border:0;background:transparent;color:#fff;display:grid;place-items:center;border-radius:50%}
+.siteSearch>button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.searchResults{display:none;position:absolute;z-index:120;top:calc(100% + 9px);left:0;right:0;background:#fff;color:#20352a;border:1px solid #e4eadf;border-radius:12px;box-shadow:0 16px 36px rgba(0,0,0,.18);padding:7px;max-height:340px;overflow:auto}
+.searchResults.open{display:block}
+.searchResult{display:block;width:100%;padding:10px 12px;border:0;border-radius:8px;background:#fff;text-align:left;color:#20352a;font-size:13px;line-height:1.4}
+.searchResult:hover,.searchResult:focus{background:#f1f6ee}
+.searchResult small{display:block;color:#718071;font-size:11px;margin-top:3px}
+.searchEmpty{padding:12px;color:#68776b;font-size:13px}
+.languageDropdown{position:relative;flex:0 0 auto}
+.languageCurrent{min-width:94px;height:42px;padding:0 14px;border:1px solid rgba(255,255,255,.28);border-radius:24px;background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;font-weight:700}
+.languageChevron{font-size:19px;line-height:1;transition:transform .2s}
+.languageCurrent[aria-expanded="true"] .languageChevron{transform:rotate(180deg)}
+.languageOptions{display:none;position:absolute;right:0;top:calc(100% + 9px);z-index:130;min-width:160px;padding:7px;background:#fff;border:1px solid #e4eadf;border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.16)}
+.languageOptions.open{display:grid}
+.languageOptions .langBtn{padding:11px 13px;border:0;border-radius:7px;background:#fff;color:#20352a;text-align:left;font-size:14px;font-weight:500}
+.languageOptions .langBtn:hover,.languageOptions .langBtn.active{background:#f1f6ee;color:#2f6b3d}
+@media(max-width:760px){.topline{min-height:54px;padding:7px 0}.utilityInner{gap:9px}.siteSearch{width:min(100%,calc(100% - 104px));height:39px}.siteSearch input{font-size:12px;padding-left:13px}.siteSearch>button{height:37px;width:40px;flex-basis:40px}.languageCurrent{height:39px;min-width:83px;padding:0 10px;font-size:13px}.languageOptions{min-width:145px}}
 </style>
 
 <style id="about-page-isolation">
@@ -378,9 +402,31 @@ body.about-only footer.footer { display: block !important; }
 .navinner .navDropToggle[aria-expanded="true"] .chevron{transform:rotate(180deg) translateY(1px);}
 @media(max-width:760px){.navinner .navDropToggle{color:#2f6b3d !important}.navinner .navDropToggle .chevron{color:#2f6b3d !important;font-size:21px}}
 </style>
+
+<style id="course-menu-page-isolation">
+body.course-only main > section:not(#course-menu-content):not(#courses){display:none!important;}
+body.course-only #course-menu-content,body.course-only #courses,body.course-only footer.footer{display:block!important;}
+body.course-only #course-menu-content{padding:0;margin:0;}
+</style>
+
 </head>
 <body>
-<div class="topline"><div class="container"><span class="topTools"><span class="langSwitch" aria-label="Choose language"><svg class="langGlobe" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path d="M5 24h38M24 5c6 6 9 12 9 19s-3 13-9 19c-6-6-9-12-9-19s3-13 9-19ZM9.5 14h29M9.5 34h29"/></svg><button type="button" class="langBtn active" data-lang="vi">VI</button><span class="langDivider">|</span><button type="button" class="langBtn" data-lang="en">EN</button></span></span></div></div>
+<div class="topline">
+  <div class="container utilityInner">
+    <form class="siteSearch" id="siteSearch" role="search">
+      <input id="siteSearchInput" type="search" placeholder="Tìm kiếm nội dung..." aria-label="Tìm kiếm nội dung trên website">
+      <button type="submit" aria-label="Tìm kiếm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
+      <div class="searchResults" id="searchResults" role="listbox" aria-label="Kết quả tìm kiếm"></div>
+    </form>
+    <div class="languageDropdown" id="languageDropdown">
+      <button type="button" class="languageCurrent" id="languageCurrent" aria-expanded="false" aria-haspopup="true"><span id="currentLanguageLabel">VI</span><span class="languageChevron">⌄</span></button>
+      <div class="languageOptions" id="languageOptions">
+        <button type="button" class="langBtn active" data-lang="vi">Tiếng Việt</button>
+        <button type="button" class="langBtn" data-lang="en">English</button>
+      </div>
+    </div>
+  </div>
+</div>
 <header class="nav">
   <div class="headerTop">
     <div class="container headerTopInner">
@@ -620,6 +666,342 @@ body.about-only footer.footer { display: block !important; }
     </div>
   </div>
 </section>
+<style id="course-menu-page-styles">
+.courseMenuPage{
+  --navy:#102b50;--navy2:#183d68;--gold:#f2c45b;--red:#b52e35;
+  --ink:#18263a;--muted:#657286;--paper:#f6f7f9;--line:#e6eaf0;
+  --white:#fff;--shadow:0 18px 55px rgba(16,43,80,.14);
+}
+.courseMenuPage *{box-sizing:border-box}
+.courseMenuPage{scroll-behavior:smooth}
+.courseMenuPage{margin:0;background:#f4f6f9;color:var(--ink);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.courseMenuPage button,.courseMenuPage input,.courseMenuPage select,.courseMenuPage textarea{font:inherit}
+.courseMenuPage button{cursor:pointer}
+.courseMenuPage .wrap{width:min(1180px,calc(100% - 36px));margin:auto}
+.courseMenuPage .section{padding:58px 0 70px}
+.courseMenuPage .eyebrow{display:inline-flex;align-items:center;gap:9px;color:#a47b1e;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.courseMenuPage .eyebrow:before{content:"";width:27px;height:2px;background:var(--gold)}
+.courseMenuPage h1,.courseMenuPage h2,.courseMenuPage h3,.courseMenuPage p{margin-top:0}
+.courseMenuPage .intro{max-width:720px;margin-bottom:28px}
+.courseMenuPage .intro h1{font-size:clamp(28px,4vw,43px);line-height:1.12;color:var(--navy);margin:13px 0}
+.courseMenuPage .intro p{color:var(--muted);font-size:16px;line-height:1.7;margin:0}
+.courseMenuPage .slider-shell{position:relative;background:#fff;border:1px solid #e8edf3;border-radius:25px;box-shadow:var(--shadow);overflow:hidden}
+.courseMenuPage .slider-top{display:flex;justify-content:space-between;align-items:center;padding:17px 22px;border-bottom:1px solid var(--line)}
+.courseMenuPage .slider-top strong{font-size:13px;letter-spacing:.08em;color:var(--navy)}
+.courseMenuPage .slider-top span{font-size:12px;color:var(--muted)}
+.courseMenuPage .slides{position:relative;min-height:500px}
+.courseMenuPage .slide{display:none;grid-template-columns:1.02fr .98fr;min-height:500px}
+.courseMenuPage .slide.active{display:grid;animation:fade .45s ease}
+@keyframes fade{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
+.courseMenuPage .photo{position:relative;min-height:500px;background:#dbe2eb;overflow:hidden}
+.courseMenuPage .photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.courseMenuPage .photo:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(7,22,42,.68))}
+.courseMenuPage .photo-caption{position:absolute;z-index:1;left:30px;right:30px;bottom:28px;color:white}
+.courseMenuPage .photo-caption small{font-size:11px;letter-spacing:.16em;font-weight:800;color:#ffdc83}
+.courseMenuPage .photo-caption h2{font-size:clamp(23px,3vw,34px);line-height:1.12;margin:9px 0 0}
+.courseMenuPage .content{padding:34px clamp(22px,4vw,48px) 28px;display:flex;flex-direction:column;justify-content:center}
+.courseMenuPage .course-kicker{font-size:11px;color:#9a741d;font-weight:800;letter-spacing:.15em;text-transform:uppercase;margin-bottom:10px}
+.courseMenuPage .content h3{font-size:clamp(23px,2.5vw,31px);line-height:1.2;color:var(--navy);margin:0 0 12px}
+.courseMenuPage .lead{font-size:15px;line-height:1.65;color:#5b6879;margin:0 0 19px}
+.courseMenuPage .pain-title{font-size:12px;font-weight:800;color:#27384e;letter-spacing:.06em;margin-bottom:10px}
+.courseMenuPage .pains{display:grid;gap:9px}
+.courseMenuPage .pain{width:100%;text-align:left;display:flex;align-items:flex-start;gap:11px;padding:12px 13px;border:1px solid #e8edf3;border-radius:12px;background:#fbfcfe;color:#28374b;line-height:1.45;font-size:13px;transition:.2s}
+.courseMenuPage .pain:hover,.courseMenuPage .pain:focus-visible{border-color:#d5b45e;background:#fffaf0;transform:translateX(3px);outline:none}
+.courseMenuPage .pain .arrow{flex:0 0 22px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#f5edda;color:#87651c;font-weight:900}
+.courseMenuPage .content-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}
+.courseMenuPage .text-link{border:0;background:none;color:var(--red);font-weight:800;font-size:13px;padding:8px 0}
+.courseMenuPage .text-link:hover{text-decoration:underline}
+.courseMenuPage .primary{border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:800;padding:13px 19px;box-shadow:0 7px 18px rgba(181,46,53,.2);transition:.2s}
+.courseMenuPage .primary:hover{background:#98242b;transform:translateY(-1px)}
+.courseMenuPage .slider-controls{display:flex;align-items:center;gap:9px}
+.courseMenuPage .round{width:36px;height:36px;border-radius:50%;border:1px solid #dfe5ed;background:#fff;color:var(--navy);font-size:18px}
+.courseMenuPage .round:hover{background:var(--navy);color:white}
+.courseMenuPage .dots{display:flex;gap:7px;justify-content:center;margin:18px 0 0}
+.courseMenuPage .dot{width:8px;height:8px;border:0;border-radius:50%;padding:0;background:#cbd3de}
+.courseMenuPage .dot.active{width:25px;border-radius:10px;background:var(--red)}
+.courseMenuPage .bottom-note{display:flex;align-items:center;justify-content:center;gap:12px;margin:26px auto 0;text-align:center;color:var(--navy);font-weight:900;letter-spacing:.08em;font-size:clamp(13px,2vw,17px)}
+.courseMenuPage .bottom-note:before,.courseMenuPage .bottom-note:after{content:"";height:1px;width:min(9vw,75px);background:#d5b45e}
+.courseMenuPage .bottom-note b{color:#a77c1c}
+.courseMenuPage .disclaimer{font-size:11px;color:#8a94a3;text-align:center;margin:12px auto 0;max-width:760px;line-height:1.5}
+/* modal */
+.courseMenuPage .modal-backdrop{position:fixed;inset:0;background:rgba(7,20,38,.68);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
+.courseMenuPage .modal-backdrop.open{display:flex}
+.courseMenuPage .modal{background:#fff;width:min(880px,100%);max-height:min(92vh,900px);overflow:auto;border-radius:22px;box-shadow:0 25px 80px rgba(0,0,0,.3);position:relative}
+.courseMenuPage .modal-head{padding:26px 30px 20px;background:var(--navy);color:white;position:relative}
+.courseMenuPage .modal-head .course-kicker{color:#f4d17c}
+.courseMenuPage .modal-head h2{font-size:27px;line-height:1.2;margin:7px 45px 8px 0}
+.courseMenuPage .modal-head p{color:#d7e1ed;line-height:1.55;margin:0;font-size:14px}
+.courseMenuPage .close{position:absolute;right:19px;top:18px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;color:white;font-size:22px}
+.courseMenuPage .modal-body{padding:25px 30px 30px;display:grid;grid-template-columns:.9fr 1.1fr;gap:27px}
+.courseMenuPage .detail h3,.courseMenuPage .form-area h3{font-size:16px;color:var(--navy);margin-bottom:12px}
+.courseMenuPage .detail ul{padding-left:18px;margin:0 0 18px;color:#566477;font-size:13px;line-height:1.7}
+.courseMenuPage .detail li{margin-bottom:6px}
+.courseMenuPage .promise{background:#f7f8fa;border-left:3px solid var(--gold);padding:13px 15px;border-radius:0 10px 10px 0;font-size:13px;color:#44536a;line-height:1.6}
+.courseMenuPage .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.courseMenuPage .field{display:flex;flex-direction:column;gap:6px}
+.courseMenuPage .field.full{grid-column:1/-1}
+.courseMenuPage .field label{font-size:12px;font-weight:750;color:#34445a}
+.courseMenuPage .field input,.courseMenuPage .field select,.courseMenuPage .field textarea{width:100%;border:1px solid #dce2ea;border-radius:9px;padding:11px 12px;background:#fff;color:#25364c;outline:none;font-size:13px}
+.courseMenuPage .field input:focus,.courseMenuPage .field select:focus,.courseMenuPage .field textarea:focus{border-color:#b99238;box-shadow:0 0 0 3px rgba(217,184,103,.16)}
+.courseMenuPage .field textarea{min-height:78px;resize:vertical}
+.courseMenuPage .submit{width:100%;margin-top:14px}
+.courseMenuPage .form-note{font-size:11px;color:#7d8795;line-height:1.5;margin:10px 0 0}
+.courseMenuPage .feedback{display:none;margin-top:12px;padding:11px 13px;background:#fff7e7;border:1px solid #f0dfb4;border-radius:9px;color:#6c531a;font-size:12px;line-height:1.5}
+.courseMenuPage .feedback.show{display:block}
+@media (max-width:760px){
+ .courseMenuPage .section{padding:38px 0 48px}.courseMenuPage .wrap{width:min(100% - 22px,560px)}
+ .courseMenuPage .slider-top{padding:14px 16px}.courseMenuPage .slides{min-height:0}
+ .courseMenuPage .slide,.courseMenuPage .slide.active{grid-template-columns:1fr}
+ .courseMenuPage .photo{min-height:230px;height:230px}
+ .courseMenuPage .photo-caption{left:20px;bottom:18px}.courseMenuPage .photo-caption h2{font-size:25px}
+ .courseMenuPage .content{padding:23px 18px 20px}
+ .courseMenuPage .content h3{font-size:24px}.courseMenuPage .lead{font-size:14px}
+ .courseMenuPage .content-foot{align-items:flex-start;flex-direction:column}
+ .courseMenuPage .content-foot .primary{width:100%}
+ .courseMenuPage .modal-body{grid-template-columns:1fr;padding:20px}
+ .courseMenuPage .modal-head{padding:23px 20px 18px}.courseMenuPage .modal-head h2{font-size:23px}
+}
+@media (max-width:430px){.courseMenuPage .form-grid{grid-template-columns:1fr}.courseMenuPage .field.full{grid-column:auto}.courseMenuPage .slider-controls{gap:5px}.courseMenuPage .round{width:32px;height:32px}}
+@media (prefers-reduced-motion:reduce){.courseMenuPage *,.courseMenuPage *:before,.courseMenuPage *:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+<section id="course-menu-content" class="courseMenuPage" aria-label="Chương trình khóa học">
+<div class="wrap">
+<header class="intro">
+<span class="eyebrow">Hoa Ngữ Tự Nhiên · Natural Chinese</span>
+<h1>Chọn khóa học phù hợp với mục tiêu của bạn</h1>
+<p>Mỗi khó khăn là một điểm bắt đầu. Hãy chọn tình huống gần với bạn nhất để khám phá khóa học và lộ trình phù hợp.</p>
+</header>
+<section aria-label="Khám phá các khóa học tiếng Trung" class="slider-shell">
+<div class="slider-top">
+<strong>KHÁM PHÁ CHƯƠNG TRÌNH ĐÀO TẠO</strong>
+<div class="slider-controls">
+<span id="slideCount">01 / 05</span>
+<button aria-label="Banner trước" class="round" id="prev">‹</button>
+<button aria-label="Banner tiếp theo" class="round" id="next">›</button>
+</div>
+</div>
+<div class="slides">
+<article class="slide active" data-course="life">
+<div class="photo">
+<img alt="Khung cảnh nhà hàng đời thường" loading="eager" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/>
+<div class="photo-caption"><small>01 · TIẾNG TRUNG TRONG CUỘC SỐNG</small><h2>Muốn nói, nhưng không biết bắt đầu từ đâu?</h2></div>
+</div>
+<div class="content">
+<div class="course-kicker">Khóa học 01</div><h3>Giao tiếp đời sống hằng ngày</h3>
+<p class="lead">Dành cho người muốn sử dụng tiếng Trung tự nhiên trong sinh hoạt, du lịch và các tình huống xã hội.</p>
+<div class="pain-title">BẠN CÓ ĐANG GẶP NHỮNG KHÓ KHĂN NÀY?</div>
+<div class="pains">
+<button class="pain" data-open="life" data-pain="Tôi chưa biết tiếng Trung và muốn học từ đầu."><span class="arrow">›</span><span>Tôi chưa biết tiếng Trung và muốn học từ đầu.</span></button>
+<button class="pain" data-open="life" data-pain="Tôi đã học khá lâu nhưng gặp người Trung Quốc vẫn không biết nói gì."><span class="arrow">›</span><span>Tôi đã học khá lâu nhưng gặp người Trung Quốc vẫn không biết nói gì.</span></button>
+<button class="pain" data-open="life" data-pain="Tôi muốn tự tin gọi món, mua sắm, hỏi đường và đi du lịch."><span class="arrow">›</span><span>Tôi muốn tự tin gọi món, mua sắm, hỏi đường và đi du lịch.</span></button>
+<button class="pain" data-open="life" data-pain="Tôi muốn trò chuyện tự nhiên với bạn bè, người thân hoặc người yêu là người Trung Quốc."><span class="arrow">›</span><span>Tôi muốn trò chuyện tự nhiên với người thân, bạn bè hoặc người yêu là người Trung Quốc.</span></button>
+</div>
+<div class="content-foot"><button class="text-link" data-open="life">Xem khóa học này →</button><button class="primary" data-open="life">Tư vấn lộ trình phù hợp</button></div>
+</div>
+</article>
+<article class="slide" data-course="work">
+<div class="photo">
+<img alt="Nhóm đồng nghiệp trao đổi trong môi trường công sở" loading="lazy" src="https://images.unsplash.com/photo-1521737711867-e3b97375b1b?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/>
+<div class="photo-caption"><small>02 · TIẾNG TRUNG TRONG CÔNG VIỆC</small><h2>Có cơ hội làm việc, nhưng ngại giao tiếp?</h2></div>
+</div>
+<div class="content">
+<div class="course-kicker">Khóa học 02</div><h3>Giao tiếp trong công việc</h3>
+<p class="lead">Dành cho người cần tiếng Trung để phối hợp công việc, trao đổi với khách hàng, nhà cung cấp và đối tác.</p>
+<div class="pain-title">BẠN CÓ ĐANG GẶP NHỮNG KHÓ KHĂN NÀY?</div>
+<div class="pains">
+<button class="pain" data-open="work" data-pain="Tôi làm mua hàng và thường xuyên trao đổi với nhà cung cấp Trung Quốc."><span class="arrow">›</span><span>Tôi làm mua hàng, thường xuyên trao đổi với nhà cung cấp Trung Quốc.</span></button>
+<button class="pain" data-open="work" data-pain="Tôi làm kế toán, nhân sự, hành chính hoặc văn phòng tại công ty Trung Quốc."><span class="arrow">›</span><span>Tôi làm kế toán, nhân sự, hành chính hoặc văn phòng tại công ty Trung Quốc.</span></button>
+<button class="pain" data-open="work" data-pain="Tôi cần tư vấn, chăm sóc khách hàng hoặc đàm phán với đối tác."><span class="arrow">›</span><span>Tôi cần tư vấn, chăm sóc khách hàng hoặc đàm phán với đối tác.</span></button>
+<button class="pain" data-open="work" data-pain="Tôi làm trong nhà máy hoặc muốn ứng tuyển vào công ty Trung Quốc, Đài Loan."><span class="arrow">›</span><span>Tôi làm trong nhà máy hoặc muốn ứng tuyển vào công ty Trung Quốc, Đài Loan.</span></button>
+</div>
+<div class="content-foot"><button class="text-link" data-open="work">Xem khóa học này →</button><button class="primary" data-open="work">Tư vấn lộ trình phù hợp</button></div>
+</div>
+</article>
+<article class="slide" data-course="advanced">
+<div class="photo">
+<img alt="Nhóm bạn trò chuyện và giao lưu" loading="lazy" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/>
+<div class="photo-caption"><small>03 · PHÁT TRIỂN NĂNG LỰC DIỄN ĐẠT</small><h2>Hiểu được, nhưng vẫn chưa thể nói như mình muốn?</h2></div>
+</div>
+<div class="content">
+<div class="course-kicker">Khóa học 03</div><h3>Giao tiếp nâng cao</h3>
+<p class="lead">Dành cho người đã có nền tảng và muốn diễn đạt tự nhiên, linh hoạt, sâu sắc hơn trong nhiều chủ đề.</p>
+<div class="pain-title">BẠN CÓ ĐANG GẶP NHỮNG KHÓ KHĂN NÀY?</div>
+<div class="pains">
+<button class="pain" data-open="advanced" data-pain="Tôi có nền tảng nhưng nói tiếng Trung chưa lưu loát."><span class="arrow">›</span><span>Tôi có nền tảng nhưng nói tiếng Trung chưa lưu loát.</span></button>
+<button class="pain" data-open="advanced" data-pain="Tôi nghe hiểu nhưng khó diễn đạt suy nghĩ và cảm xúc của mình."><span class="arrow">›</span><span>Tôi nghe hiểu nhưng khó diễn đạt suy nghĩ và cảm xúc của mình.</span></button>
+<button class="pain" data-open="advanced" data-pain="Tôi muốn thảo luận về kinh tế, xã hội, văn hóa và cuộc sống."><span class="arrow">›</span><span>Tôi muốn thảo luận về kinh tế, xã hội, văn hóa và cuộc sống.</span></button>
+<button class="pain" data-open="advanced" data-pain="Tôi muốn trình bày quan điểm mà không phải dịch từng câu trong đầu."><span class="arrow">›</span><span>Tôi muốn trình bày quan điểm mà không phải dịch từng câu trong đầu.</span></button>
+</div>
+<div class="content-foot"><button class="text-link" data-open="advanced">Xem khóa học này →</button><button class="primary" data-open="advanced">Tư vấn lộ trình phù hợp</button></div>
+</div>
+</article>
+<article class="slide" data-course="hsk">
+<div class="photo">
+<img alt="Người học đang ôn tập và ghi chép" loading="lazy" src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/>
+<div class="photo-caption"><small>04 · MỤC TIÊU HỌC TẬP &amp; CHỨNG CHỈ</small><h2>Học nhiều nhưng chưa tự tin với kỳ thi?</h2></div>
+</div>
+<div class="content">
+<div class="course-kicker">Khóa học 04</div><h3>Giao tiếp HSK &amp; HSKK</h3>
+<p class="lead">Dành cho người cần hệ thống kiến thức, luyện kỹ năng và chuẩn bị cho mục tiêu chứng chỉ tiếng Trung.</p>
+<div class="pain-title">BẠN CÓ ĐANG GẶP NHỮNG KHÓ KHĂN NÀY?</div>
+<div class="pains">
+<button class="pain" data-open="hsk" data-pain="Tôi cần chứng chỉ HSK để học tập, tốt nghiệp hoặc du học."><span class="arrow">›</span><span>Tôi cần chứng chỉ HSK để học tập, tốt nghiệp hoặc du học.</span></button>
+<button class="pain" data-open="hsk" data-pain="Tôi đặt mục tiêu HSK 3, HSK 4, HSK 5 hoặc HSK 6."><span class="arrow">›</span><span>Tôi đặt mục tiêu HSK 3, HSK 4, HSK 5 hoặc HSK 6.</span></button>
+<button class="pain" data-open="hsk" data-pain="Tôi muốn luyện thi HSKK và cải thiện kỹ năng nói."><span class="arrow">›</span><span>Tôi muốn luyện thi HSKK và cải thiện kỹ năng nói.</span></button>
+<button class="pain" data-open="hsk" data-pain="Tôi đã học giáo trình nhưng cần hệ thống kiến thức và luyện đề."><span class="arrow">›</span><span>Tôi đã học giáo trình nhưng cần hệ thống kiến thức và luyện đề.</span></button>
+</div>
+<div class="content-foot"><button class="text-link" data-open="hsk">Xem khóa học này →</button><button class="primary" data-open="hsk">Tư vấn lộ trình phù hợp</button></div>
+</div>
+</article>
+<article class="slide" data-course="kids">
+<div class="photo">
+<img alt="Trẻ em tham gia hoạt động học tập" loading="lazy" src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/>
+<div class="photo-caption"><small>05 · KHƠI GỢI NIỀM YÊU THÍCH NGÔN NGỮ</small><h2>Muốn con học tiếng Trung một cách tự nhiên?</h2></div>
+</div>
+<div class="content">
+<div class="course-kicker">Khóa học 05</div><h3>Tiếng Trung trẻ em</h3>
+<p class="lead">Dành cho trẻ từ 6–15 tuổi, phát triển nền tảng ngôn ngữ qua hoạt động trực quan và tương tác phù hợp lứa tuổi.</p>
+<div class="pain-title">PHỤ HUYNH ĐANG QUAN TÂM ĐIỀU GÌ?</div>
+<div class="pains">
+<button class="pain" data-open="kids" data-pain="Con tôi chưa từng học tiếng Trung và muốn bắt đầu từ đầu."><span class="arrow">›</span><span>Con tôi chưa từng học tiếng Trung và muốn bắt đầu từ đầu.</span></button>
+<button class="pain" data-open="kids" data-pain="Tôi muốn con có thêm ngoại ngữ ngoài tiếng Anh."><span class="arrow">›</span><span>Tôi muốn con có thêm ngoại ngữ ngoài tiếng Anh.</span></button>
+<button class="pain" data-open="kids" data-pain="Gia đình muốn con duy trì tiếng Trung trong môi trường gia đình."><span class="arrow">›</span><span>Gia đình muốn con duy trì tiếng Trung trong môi trường gia đình.</span></button>
+<button class="pain" data-open="kids" data-pain="Tôi muốn con phát âm tốt, tự tin nghe nói và yêu thích việc học."><span class="arrow">›</span><span>Tôi muốn con phát âm tốt, tự tin nghe nói và yêu thích việc học.</span></button>
+</div>
+<div class="content-foot"><button class="text-link" data-open="kids">Xem khóa học này →</button><button class="primary" data-open="kids">Tư vấn lộ trình cho bé</button></div>
+</div>
+</article>
+</div>
+</section>
+<div aria-label="Chọn banner" class="dots" id="dots">
+<button aria-label="Banner 1" class="dot active"></button><button aria-label="Banner 2" class="dot"></button><button aria-label="Banner 3" class="dot"></button><button aria-label="Banner 4" class="dot"></button><button aria-label="Banner 5" class="dot"></button>
+</div>
+<div class="bottom-note">GIẢM LÝ THUYẾT <b>–</b> TĂNG THỰC HÀNH</div>
+<p class="disclaimer">Hình ảnh minh họa là ảnh chụp người thật từ Unsplash; có thể thay bằng ảnh thật của giáo viên và học viên trung tâm để tăng độ tin cậy.</p>
+</div>
+<div aria-labelledby="modalTitle" aria-modal="true" class="modal-backdrop" id="modalBackdrop" role="dialog">
+<div class="modal">
+<div class="modal-head">
+<button aria-label="Đóng" class="close" id="closeModal">×</button>
+<div class="course-kicker" id="modalKicker">TƯ VẤN KHÓA HỌC</div>
+<h2 id="modalTitle">Giao tiếp đời sống hằng ngày</h2>
+<p id="modalLead">Lộ trình được xây dựng theo trình độ hiện tại và mục tiêu của bạn.</p>
+</div>
+<div class="modal-body">
+<section class="detail">
+<h3>Khóa học này phù hợp với bạn nếu…</h3>
+<ul id="modalAudience"></ul>
+<div class="promise"><strong>Lộ trình tại Hoa Ngữ Tự Nhiên</strong><br/>Đánh giá trình độ hiện tại, củng cố phần kiến thức còn thiếu và tăng cường thực hành theo mục tiêu bạn lựa chọn.</div>
+</section>
+<section class="form-area">
+<h3>Để lại thông tin nhận tư vấn</h3>
+<form id="registrationForm">
+<div class="form-grid">
+<div class="field"><label for="fullName">Họ và tên *</label><input autocomplete="name" id="fullName" name="fullName" placeholder="Tên của bạn" required=""/></div>
+<div class="field"><label for="phone">Số điện thoại / Zalo *</label><input autocomplete="tel" id="phone" inputmode="tel" name="phone" placeholder="09xx xxx xxx" required=""/></div>
+<div class="field"><label for="studentAge">Độ tuổi người học</label><input id="studentAge" name="studentAge" placeholder="Ví dụ: 28 tuổi"/></div>
+<div class="field"><label for="level">Trình độ hiện tại</label><select id="level" name="level"><option value="">Chọn trình độ</option><option>Chưa từng học</option><option>Mới bắt đầu / Sơ cấp</option><option>Đã học nhưng giao tiếp yếu</option><option>Trung cấp</option><option>Nâng cao</option><option>Đang luyện thi HSK / HSKK</option></select></div>
+<div class="field full"><label for="course">Khóa học quan tâm *</label><select id="course" name="course" required=""><option value="Giao tiếp đời sống hằng ngày">Giao tiếp đời sống hằng ngày</option><option value="Giao tiếp trong công việc">Giao tiếp trong công việc</option><option value="Giao tiếp nâng cao">Giao tiếp nâng cao</option><option value="Giao tiếp HSK &amp; HSKK">Giao tiếp HSK &amp; HSKK</option><option value="Tiếng Trung trẻ em">Tiếng Trung trẻ em</option></select></div>
+<div class="field"><label for="mode">Hình thức học</label><select id="mode" name="mode"><option value="">Chưa xác định</option><option>Online</option><option>Offline</option><option>Cả hai đều được</option></select></div>
+<div class="field"><label for="schedule">Thời gian thuận tiện</label><select id="schedule" name="schedule"><option value="">Chọn thời gian</option><option>Buổi sáng</option><option>Buổi chiều</option><option>Buổi tối</option><option>Cuối tuần</option><option>Linh hoạt</option></select></div>
+<div class="field full"><label for="goal">Mục tiêu / khó khăn bạn đang gặp</label><textarea id="goal" name="goal" placeholder="Hãy chia sẻ điều bạn muốn cải thiện…"></textarea></div>
+</div>
+<button class="primary submit" type="submit">GỬI THÔNG TIN ĐĂNG KÝ</button>
+<p class="form-note">Thông tin được dùng để liên hệ tư vấn khóa học. Khi kết nối số WhatsApp/Zalo chính thức, biểu mẫu sẽ chuyển nội dung đăng ký đến trung tâm.</p>
+<div class="feedback" id="feedback" role="status"></div>
+</form>
+</section>
+</div>
+</div>
+</div>
+</section>
+<script id="course-menu-page-script">(function(){const root=document.getElementById('course-menu-content');if(!root)return;
+/* CẤU HÌNH: thay số bên dưới bằng số WhatsApp của trung tâm, gồm mã quốc gia, không có dấu + hoặc khoảng trắng.
+   Ví dụ định dạng Việt Nam: 849xxxxxxxx. Để trống nếu chưa muốn bật chuyển tiếp WhatsApp. */
+const CONFIG = { whatsappNumber: "" };
+
+const courseData = {
+ life:{
+  title:"Giao tiếp đời sống hằng ngày",lead:"Xây dựng khả năng nghe hiểu và phản xạ trong các tình huống sinh hoạt, giao lưu và du lịch.",
+  audience:["Người mới bắt đầu học tiếng Trung từ đầu.","Người đã học nhưng chưa tự tin trò chuyện với người bản xứ.","Người muốn sử dụng tiếng Trung khi ăn uống, mua sắm, hỏi đường, du lịch và giao tiếp xã hội."]
+ },
+ work:{
+  title:"Giao tiếp trong công việc",lead:"Tập trung vào tình huống thực tế tại nơi làm việc, theo ngành nghề và nhu cầu sử dụng tiếng Trung.",
+  audience:["Nhân viên mua hàng, kinh doanh, kế toán, nhân sự, hành chính và chăm sóc khách hàng.","Người làm trong nhà máy, sản xuất, kỹ thuật hoặc quản lý.","Chủ doanh nghiệp và người thường xuyên làm việc với khách hàng, nhà cung cấp, đối tác Trung Quốc hoặc Đài Loan."]
+ },
+ advanced:{
+  title:"Giao tiếp nâng cao",lead:"Phát triển khả năng diễn đạt, trình bày quan điểm và giao tiếp linh hoạt ở nhiều chủ đề.",
+  audience:["Người đã có nền tảng tiếng Trung.","Người nghe hiểu nhưng diễn đạt còn chậm hoặc thiếu tự nhiên.","Người muốn thảo luận, kể chuyện, trình bày và bảo vệ quan điểm bằng tiếng Trung."]
+ },
+ hsk:{
+  title:"Giao tiếp HSK & HSKK",lead:"Hệ thống kiến thức và rèn luyện kỹ năng theo mục tiêu chứng chỉ, đồng thời chú trọng khả năng sử dụng ngôn ngữ.",
+  audience:["Học sinh, sinh viên và người cần chứng chỉ HSK cho học tập, tốt nghiệp hoặc du học.","Người đặt mục tiêu HSK 3–6 hoặc luyện thi HSKK.","Người cần củng cố kiến thức, luyện kỹ năng và làm quen cấu trúc đề thi."]
+ },
+ kids:{
+  title:"Tiếng Trung trẻ em",lead:"Làm quen và phát triển năng lực tiếng Trung thông qua nội dung trực quan, hoạt động tương tác phù hợp lứa tuổi.",
+  audience:["Trẻ từ 6–15 tuổi, dù chưa từng học tiếng Trung.","Trẻ muốn phát triển thêm ngoại ngữ ngoài tiếng Anh.","Phụ huynh mong muốn con phát triển nghe, nói, phát âm và nền tảng tiếng Trung lâu dài."]
+ }
+};
+const slides=[...root.querySelectorAll(".slide")],dots=[...root.querySelectorAll(".dot")];
+let current=0,autoTimer;
+function showSlide(index){
+ current=(index+slides.length)%slides.length;
+ slides.forEach((s,i)=>s.classList.toggle("active",i===current));
+ dots.forEach((d,i)=>d.classList.toggle("active",i===current));
+ root.querySelector("#" + "slideCount").textContent=String(current+1).padStart(2,"0")+" / 05";
+}
+function startAuto(){clearInterval(autoTimer);autoTimer=setInterval(()=>showSlide(current+1),7500)}
+root.querySelector("#" + "prev").addEventListener("click",()=>{showSlide(current-1);startAuto()});
+root.querySelector("#" + "next").addEventListener("click",()=>{showSlide(current+1);startAuto()});
+dots.forEach((d,i)=>d.addEventListener("click",()=>{showSlide(i);startAuto()}));
+root.querySelector(".slider-shell").addEventListener("mouseenter",()=>clearInterval(autoTimer));
+root.querySelector(".slider-shell").addEventListener("mouseleave",startAuto);
+startAuto();
+
+const backdrop=root.querySelector("#" + "modalBackdrop"),courseSelect=root.querySelector("#" + "course");
+function openCourse(key,pain=""){
+ const data=courseData[key];if(!data)return;
+ root.querySelector("#" + "modalTitle").textContent=data.title;
+ root.querySelector("#" + "modalLead").textContent=data.lead;
+ root.querySelector("#" + "modalKicker").textContent="TƯ VẤN · "+data.title.toLocaleUpperCase("vi");
+ root.querySelector("#" + "modalAudience").innerHTML=data.audience.map(x=>"<li>"+x+"</li>").join("");
+ courseSelect.value=data.title;
+ root.querySelector("#" + "goal").value=pain;
+ root.querySelector("#" + "feedback").classList.remove("show");
+ backdrop.classList.add("open");document.body.style.overflow="hidden";
+}
+function closeModal(){backdrop.classList.remove("open");document.body.style.overflow=""}
+root.querySelectorAll("[data-open]").forEach(el=>el.addEventListener("click",()=>openCourse(el.dataset.open,el.dataset.pain||"")));
+root.querySelector("#" + "closeModal").addEventListener("click",closeModal);
+backdrop.addEventListener("click",e=>{if(e.target===backdrop)closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&backdrop.classList.contains("open"))closeModal()});
+
+root.querySelector("#" + "registrationForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const form=e.currentTarget,fd=new FormData(form);
+ const lines=[
+  "ĐĂNG KÝ TƯ VẤN - HOA NGỮ TỰ NHIÊN",
+  "Họ tên: "+fd.get("fullName"),
+  "Điện thoại/Zalo: "+fd.get("phone"),
+  "Độ tuổi: "+(fd.get("studentAge")||"Chưa cung cấp"),
+  "Trình độ: "+(fd.get("level")||"Chưa cung cấp"),
+  "Khóa học: "+fd.get("course"),
+  "Hình thức: "+(fd.get("mode")||"Chưa xác định"),
+  "Thời gian: "+(fd.get("schedule")||"Chưa xác định"),
+  "Mục tiêu/khó khăn: "+(fd.get("goal")||"Chưa cung cấp")
+ ];
+ const message=lines.join("\n"),feedback=root.querySelector("#" + "feedback");
+ if(CONFIG.whatsappNumber){
+  const url="https://wa.me/"+CONFIG.whatsappNumber+"?text="+encodeURIComponent(message);
+  window.open(url,"_blank","noopener");
+  feedback.textContent="Thông tin đã được chuẩn bị. Vui lòng nhấn Gửi trong WhatsApp để chuyển đăng ký đến trung tâm.";
+ }else{
+  feedback.textContent="Biểu mẫu đã kiểm tra đầy đủ thông tin. Để nhận đăng ký thực tế, quản trị website cần điền số WhatsApp của trung tâm tại CONFIG.whatsappNumber trong mã nguồn. Hiện tại chưa có dữ liệu nào được gửi đi.";
+ }
+ feedback.classList.add("show");
+});
+
+})();</script>
 <section class="section soft" id="courses"><div class="container">
   <div class="sectionHead"><div class="eyebrow">Chương trình đào tạo</div><h2>Chọn khóa học phù hợp với mục tiêu của bạn</h2><p>5 nhóm khóa học chính, kết hợp các chuyên đề thực hành theo nhu cầu. Nhấn “Xem chi tiết & đăng ký” để xem mục tiêu, nội dung, đối tượng và thời lượng dự kiến.</p></div>
   <div class="courseTabs" id="courseTabs"><button class="tab active" data-filter="all">Tất cả khóa học</button><button class="tab" data-filter="daily">Giao tiếp đời sống</button><button class="tab" data-filter="work">Công việc & kinh doanh</button><button class="tab" data-filter="advanced">Nâng cao</button><button class="tab" data-filter="hsk">HSK & kỳ thi</button><button class="tab" data-filter="kids">Trẻ em</button></div>
@@ -863,6 +1245,7 @@ function setText(selector,key){const el=document.querySelector(selector);if(el)e
 function setHTML(selector,key){const el=document.querySelector(selector);if(el)el.innerHTML=copy(key);}
 function applyLanguage(lang){
   currentLanguage = lang==="en" ? "en" : "vi";
+  const languageLabel=document.getElementById("currentLanguageLabel");if(languageLabel)languageLabel.textContent=currentLanguage.toUpperCase();
   document.documentElement.lang=currentLanguage;
   document.querySelectorAll(".langBtn").forEach(b=>b.classList.toggle("active",b.dataset.lang===currentLanguage));
   document.querySelectorAll(".brandname").forEach(el=>{el.innerHTML=currentLanguage==="en"?"AUTHENTIC CHINESE<small>正宗华语</small>":"TIẾNG TRUNG CHÍNH GỐC<small>正宗华语</small>";});
@@ -1021,8 +1404,57 @@ grid.addEventListener('click',e=>{const b=e.target.closest('[data-course]');if(b
 document.getElementById('closeModal').addEventListener('click',closeCourse);document.getElementById('cancelModal').addEventListener('click',closeCourse);modal.addEventListener('click',e=>{if(e.target===modal)closeCourse()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCourse()});
 document.getElementById('enrollForm').addEventListener('submit',e=>{e.preventDefault();const msg=document.getElementById('demoMsg');msg.textContent=copy('demoMessage');msg.classList.add('show');});
 document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('navlinks').classList.toggle('show'));document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('show')));document.getElementById('year').textContent=new Date().getFullYear();
-document.querySelectorAll('.langBtn').forEach(button=>button.addEventListener('click',()=>applyLanguage(button.dataset.lang)));
+document.querySelectorAll('.langBtn').forEach(button=>button.addEventListener('click',()=>{
+  applyLanguage(button.dataset.lang);
+  document.getElementById('languageOptions')?.classList.remove('open');
+  document.getElementById('languageCurrent')?.setAttribute('aria-expanded','false');
+  const label=document.getElementById('currentLanguageLabel');if(label)label.textContent=button.dataset.lang.toUpperCase();
+}));
+const languageCurrent=document.getElementById('languageCurrent');
+const languageOptions=document.getElementById('languageOptions');
+languageCurrent?.addEventListener('click',e=>{e.stopPropagation();const open=languageOptions.classList.toggle('open');languageCurrent.setAttribute('aria-expanded',String(open));});
+document.addEventListener('click',e=>{if(!document.getElementById('languageDropdown')?.contains(e.target)){languageOptions?.classList.remove('open');languageCurrent?.setAttribute('aria-expanded','false');}});
+
 applyLanguage('vi');
+applyLanguage('vi');
+
+// Website-wide search: show matching sections and course cards in a compact dropdown.
+(function(){
+ const form=document.getElementById('siteSearch'), input=document.getElementById('siteSearchInput'), panel=document.getElementById('searchResults');
+ if(!form||!input||!panel)return;
+ const norm=v=>(v||'').toLocaleLowerCase('vi').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim();
+ function close(){panel.classList.remove('open');panel.innerHTML='';}
+ form.addEventListener('submit',e=>{
+  e.preventDefault();const q=norm(input.value);panel.innerHTML='';
+  if(!q){panel.innerHTML='<div class="searchEmpty">Vui lòng nhập từ khóa cần tìm.</div>';panel.classList.add('open');return;}
+  const results=[];
+  document.querySelectorAll('main section[id]').forEach(section=>{
+    if(section.id==='course-menu-content')return;
+    const title=section.querySelector('h1,h2,h3')?.textContent||section.id;
+    const text=norm(section.innerText);
+    if(text.includes(q))results.push({title,sub:'Nội dung trên website',target:section.id});
+  });
+  document.querySelectorAll('.courseCard').forEach(card=>{
+    if(norm(card.innerText).includes(q)){
+      const title=card.querySelector('h3')?.textContent||card.querySelector('.courseTop')?.textContent||'Khóa học';
+      results.push({title,sub:'Chương trình đào tạo',course:card.querySelector('[data-course]')?.dataset.course});
+    }
+  });
+  if(!results.length){panel.innerHTML='<div class="searchEmpty">Không tìm thấy nội dung phù hợp. Bạn hãy thử từ khóa khác.</div>';}
+  else results.slice(0,10).forEach(item=>{
+    const b=document.createElement('button');b.type='button';b.className='searchResult';b.innerHTML='<span></span><small></small>';b.querySelector('span').textContent=item.title;b.querySelector('small').textContent=item.sub;
+    b.addEventListener('click',()=>{
+      close();
+      if(item.course&&typeof openCourse==='function'){openCourse(item.course);return;}
+      if(item.target){if(item.target==='about')location.hash='#about';else if(item.target==='courses')location.hash='#courses';else{document.body.classList.remove('course-only','about-only');document.getElementById(item.target)?.scrollIntoView({behavior:'smooth',block:'start'});}}
+    });panel.appendChild(b);
+  });
+  panel.classList.add('open');
+ });
+ input.addEventListener('input',()=>{if(!input.value.trim())close();});
+ document.addEventListener('click',e=>{if(!form.contains(e.target))close();});
+})();
+
 
 // Nested course menu: click to open, expand one category at a time, then open course details.
 const courseNavToggle = document.getElementById('courseNavToggle');
@@ -1030,6 +1462,7 @@ const courseMegaMenu = document.getElementById('courseMegaMenu');
 const courseNavDropdown = document.getElementById('courseNavDropdown');
 courseNavToggle.addEventListener('click', (event) => {
   event.stopPropagation();
+  if(!event.target.closest('.chevron')){ window.location.hash = '#courses'; return; }
   const isOpen = courseMegaMenu.classList.toggle('open');
   courseNavToggle.setAttribute('aria-expanded', String(isOpen));
   if (!isOpen) {
@@ -1100,8 +1533,16 @@ document.addEventListener('click', (event) => {
 <script id="about-page-isolation-script">
 (function(){
   function syncAboutPage(){
-    var isAbout = (window.location.hash || '').toLowerCase() === '#about';
+    var hash = (window.location.hash || '').toLowerCase();
+    var isAbout = hash === '#about';
+    var isCourses = hash === '#courses';
     document.body.classList.toggle('about-only', isAbout);
+    document.body.classList.toggle('course-only', isCourses);
+    if(isCourses){
+      document.getElementById('courseNavDropdown')?.classList.remove('');
+      document.getElementById('courseMegaMenu')?.classList.remove('open');
+      document.getElementById('courseNavToggle')?.setAttribute('aria-expanded','false');
+    }
   }
   window.addEventListener('hashchange', syncAboutPage);
   window.addEventListener('DOMContentLoaded', syncAboutPage);
