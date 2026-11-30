@@ -470,7 +470,28 @@ body.course-only #course-menu-content .slider-shell{margin-top:0;border-top-left
   }
 }
 </style>
-</head>
+<style id="footer-brand-refinement">
+/* Footer refinement: light sage background to harmonize with the brand logo and site palette */
+.footer{
+  background:linear-gradient(135deg,#eaf1e6 0%,#f5f5eb 55%,#e5eee2 100%);
+  color:#294735;
+  border-top:1px solid #dce7d8;
+  padding:44px 0 20px;
+}
+.footer .footerBrand{display:inline-flex;align-items:center;justify-content:flex-start;min-height:74px}
+.footer .footerLogo{display:block;width:min(100%,285px);height:auto;max-height:92px;object-fit:contain;object-position:left center}
+.footer p,.footer a{color:#526858;font-size:13px}
+.footer h4{color:#173d2b;font-size:15px;font-weight:800;margin:0 0 14px}
+.footerLinks{gap:9px}
+.footerLinks a{transition:color .18s ease,transform .18s ease}
+.footerLinks a:hover{color:#2f6b3d;transform:translateX(2px)}
+.footer .copyright{border-top:1px solid #cbd9c6;color:#6d806f;margin-top:30px;padding-top:17px}
+@media(max-width:680px){
+  .footer{padding:34px 0 18px}
+  .footer .footerBrand{min-height:62px}
+  .footer .footerLogo{width:min(100%,250px);max-height:76px}
+}
+</style>\n</head>
 <body>
 <div class="topline">
   <div class="container utilityInner">
@@ -1100,8 +1121,8 @@ root.querySelector("#" + "registrationForm").addEventListener("submit",e=>{
 </div></div></section>
 </main>
 <footer class="footer" id="contact"><div class="container">
-  <div class="footerGrid"><div><a class="brand" href="#home"><span class="brandname">TIẾNG TRUNG CHÍNH GỐC<small>正宗华语</small></span></a><p style="max-width:360px;margin-top:17px">Học để nói – Luyện để dùng. Chương trình tiếng Trung hướng đến giao tiếp tự nhiên và ứng dụng thực tế trong đời sống, học tập và công việc.</p></div><div><h4>Chương trình</h4><div class="footerLinks"><a href="#courses">Giao tiếp đời sống</a><a href="#courses">Giao tiếp công việc</a><a href="#courses">Nâng cao</a><a href="#courses">HSK & kỳ thi</a><a href="#courses">Tiếng Trung trẻ em</a></div></div><div><h4>Thông tin</h4><div class="footerLinks"><a href="#about">Giới thiệu</a><a href="#method">Phương pháp học</a><a href="#faq">Câu hỏi thường gặp</a><a href="#courses">Đăng ký khóa học</a></div><p>Thông tin liên hệ sẽ được bổ sung trước khi công bố website chính thức.</p></div></div>
-  <div class="copyright"><span>© <span id="year"></span> Tiếng Trung Chính Gốc · 正宗华语</span><span>Học thực tế. Nói tự nhiên. Dùng tự tin.</span></div>
+  <div class="footerGrid"><div><a class="brand footerBrand" href="#home" aria-label="Hoa Ngữ Tự Nhiên - Trang chủ"><img class="footerLogo" alt="Hoa Ngữ Tự Nhiên - Natural Chinese"></a><p style="max-width:360px;margin-top:17px">Học để nói – Luyện để dùng. Chương trình tiếng Trung hướng đến giao tiếp tự nhiên và ứng dụng thực tế trong đời sống, học tập và công việc.</p></div><div><h4>Chương trình</h4><div class="footerLinks"><a href="#courses">Giao tiếp đời sống</a><a href="#courses">Giao tiếp công việc</a><a href="#courses">Nâng cao</a><a href="#courses">HSK & kỳ thi</a><a href="#courses">Tiếng Trung trẻ em</a></div></div><div><h4>Thông tin</h4><div class="footerLinks"><a href="#about">Giới thiệu</a><a href="#method">Phương pháp học</a><a href="#faq">Câu hỏi thường gặp</a><a href="#courses">Đăng ký khóa học</a></div><p>Thông tin liên hệ sẽ được bổ sung trước khi công bố website chính thức.</p></div></div>
+  <div class="copyright"><span>© <span id="year"></span> Hoa Ngữ Tự Nhiên · Natural Chinese</span><span>Học thực tế. Nói tự nhiên. Dùng tự tin.</span></div>
 </div></footer>
 <div class="modal" id="courseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modalbox">
@@ -1610,5 +1631,17 @@ document.addEventListener('click', (event) => {
   syncAboutPage();
 })();
 </script>
-</body>
+
+<script id="footer-logo-sync">
+(function(){
+  function syncFooterLogo(){
+    var source=document.querySelector('.mainLogo');
+    var target=document.querySelector('.footerLogo');
+    if(source && target && source.getAttribute('src')) target.setAttribute('src',source.getAttribute('src'));
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',syncFooterLogo);
+  else syncFooterLogo();
+})();
+</script>
+\n</body>
 </html>
