@@ -754,6 +754,25 @@ body.course-only #course-menu-content .slider-shell{margin-top:0;border-top-left
  .headerTopInner .quickContactIcon{width:34px;height:34px;flex-basis:34px}
 }
 </style>
+
+<style id="dropdown-centering-fix">
+/* Keep the Tự luyện and Học liệu dropdowns centered under their own labels.
+   The course mega menu remains separately centered across the navigation bar. */
+@media (min-width:761px){
+  .navinner .navlinks .selfNavDropdown{
+    position:relative !important;
+  }
+  .navinner .navlinks .selfNavMenu{
+    position:absolute;
+    top:calc(100% + 6px);
+    left:50%;
+    right:auto;
+    transform:translateX(-50%);
+    min-width:210px;
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="topline">
