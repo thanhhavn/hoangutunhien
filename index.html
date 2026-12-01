@@ -491,20 +491,113 @@ body.course-only #course-menu-content .slider-shell{margin-top:0;border-top-left
   .footer .footerBrand{min-height:62px}
   .footer .footerLogo{width:min(100%,250px);max-height:76px}
 }
-</style>\n</head>
+</style>\n
+<style id="reference-style-search-cart-header">
+/* Header utility strip: language selector only, as in the reference */
+.topline{min-height:34px!important;height:34px!important;padding:0!important;background:#173d2b!important}
+.topline .utilityInner{min-height:34px;justify-content:flex-end;gap:0}
+.topline .languageCurrent{height:30px;min-width:70px;padding:0 10px;background:transparent!important;border:0!important;color:#fff!important;box-shadow:none!important}
+.topline .languageOptions{top:calc(100% + 5px)}
+/* Search and basket replace the former course CTA; existing menu links stay unchanged */
+.navActions{display:flex;align-items:center;justify-content:flex-end;gap:18px;flex:0 0 auto;margin-left:18px;position:relative}
+.navSearch{width:42px;height:42px;flex:0 0 42px;display:flex;align-items:center;justify-content:flex-end;position:relative;overflow:visible;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;transition:width .22s ease}
+.navSearch input{display:none;width:0;min-width:0;height:40px;padding:0;border:0!important;background:transparent!important;color:#20352a!important;font-size:14px;outline:none}
+.navSearch input::placeholder{color:#788579!important}
+.navSearch>button{width:42px;height:42px;flex:0 0 42px;border:0;background:transparent!important;color:#173d2b!important;display:grid;place-items:center;border-radius:50%;padding:0}
+.navSearch>button:hover,.cartIcon:hover{color:#2f6b3d!important;background:#f1f6ee!important}
+.navSearch>button svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.navSearch.is-open{width:min(280px,30vw);flex-basis:min(280px,30vw);border:1px solid #dce5dc!important;border-radius:22px!important;background:#fff!important;padding-left:14px;box-shadow:0 2px 8px rgba(23,61,43,.06)!important}
+.navSearch.is-open input{display:block;flex:1;width:100%;padding:0 4px 0 2px}
+.navSearch.is-open>button{width:38px;height:38px;flex-basis:38px}
+.navSearch .searchResults{top:calc(100% + 10px);left:auto;right:0;width:min(340px,82vw)}
+.cartIcon{width:42px;height:42px;display:grid;place-items:center;color:#173d2b;border-radius:50%;transition:background .18s,color .18s}
+.cartIcon svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:761px){
+ .navinner .navrow{gap:12px}
+ .navinner .navlinks{flex:1 1 auto;min-width:0}
+ .navActions{margin-left:16px}
+}
+@media(min-width:761px) and (max-width:1050px){
+ .navinner .navlinks{gap:clamp(8px,1vw,14px);font-size:12.5px}
+ .navActions{gap:8px;margin-left:6px}
+ .navSearch,.cartIcon{width:36px;height:36px;flex-basis:36px}
+ .navSearch>button{width:36px;height:36px;flex-basis:36px}
+ .cartIcon svg{width:25px;height:25px}
+}
+@media(max-width:760px){
+ .topline{min-height:36px!important;height:36px!important}
+ .topline .utilityInner{min-height:36px}
+ .navinner .navrow{display:flex;justify-content:flex-end;align-items:center;gap:10px}
+ .navActions{gap:7px;margin:0 46px 0 0}
+ .navSearch,.cartIcon{width:36px;height:36px;flex-basis:36px}
+ .navSearch>button{width:36px;height:36px;flex-basis:36px}
+ .navSearch>button svg{width:22px;height:22px}
+ .cartIcon svg{width:25px;height:25px}
+ .navSearch.is-open{position:absolute;right:82px;top:0;z-index:60;width:min(230px,calc(100vw - 150px));flex-basis:min(230px,calc(100vw - 150px));}
+ .navinner .menuBtn{position:absolute;right:0;top:7px;margin:0}
+}
+</style>
+
+
+<style id="topbar-flags-social-final">
+/* Thanh tiện ích: cờ ngôn ngữ và mạng xã hội theo mẫu tham khảo */
+.topline{background:#173d2b!important;min-height:58px!important;height:auto!important;padding:8px 0!important;color:#fff}
+.topline .utilityInner{display:flex;align-items:center;justify-content:flex-end;gap:34px;min-height:42px}
+.topbarLanguages,.topbarSocial{display:flex;align-items:center;justify-content:center;gap:13px}
+.topbarFlag{display:grid;place-items:center;width:43px;height:34px;padding:0;border:0;background:transparent;border-radius:3px;font-family:Arial,sans-serif;font-size:32px;line-height:1;cursor:pointer;transition:transform .18s,opacity .18s,filter .18s}
+.topbarFlag:hover{transform:translateY(-2px) scale(1.06);filter:brightness(1.08)}
+.topbarFlag.active{filter:drop-shadow(0 0 3px rgba(255,255,255,.55))}
+.topbarFlag:disabled{cursor:default;opacity:.92}
+.topbarSocial{gap:21px;margin-left:8px}
+.topbarSocialLink{width:35px;height:35px;display:grid;place-items:center;color:#fff;transition:transform .18s,color .18s}
+.topbarSocialLink:hover{transform:translateY(-2px);color:#f4bd45}
+.topbarSocialLink svg{display:block;width:30px;height:30px;fill:currentColor}
+.topbarSocialLink.tiktok svg{width:29px;height:29px}
+.topbarSocialLink:focus-visible,.topbarFlag:focus-visible{outline:2px solid #f4bd45;outline-offset:4px}
+.topline .languageDropdown{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:760px){
+ .topline{min-height:48px!important;padding:6px 0!important}
+ .topline .utilityInner{min-height:36px;gap:18px}
+ .topbarLanguages{gap:7px}
+ .topbarFlag{width:31px;height:28px;font-size:25px}
+ .topbarSocial{gap:11px;margin-left:0}
+ .topbarSocialLink{width:27px;height:28px}
+ .topbarSocialLink svg{width:24px;height:24px}
+}
+@media(max-width:380px){
+ .topline .utilityInner{gap:12px}
+ .topbarLanguages{gap:5px}
+ .topbarSocial{gap:8px}
+ .topbarFlag{width:28px;font-size:22px}
+ .topbarSocialLink{width:24px}
+}
+</style>
+
+</head>
 <body>
 <div class="topline">
   <div class="container utilityInner">
-    <form class="siteSearch" id="siteSearch" role="search">
-      <input id="siteSearchInput" type="search" placeholder="Tìm kiếm nội dung..." aria-label="Tìm kiếm nội dung trên website">
-      <button type="submit" aria-label="Tìm kiếm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
-      <div class="searchResults" id="searchResults" role="listbox" aria-label="Kết quả tìm kiếm"></div>
-    </form>
-    <div class="languageDropdown" id="languageDropdown">
-      <button type="button" class="languageCurrent" id="languageCurrent" aria-expanded="false" aria-haspopup="true"><span id="currentLanguageLabel">VI</span><span class="languageChevron">⌄</span></button>
+    <div class="topbarLanguages" aria-label="Chuyển đổi ngôn ngữ">
+      <button type="button" class="topbarFlag topbarFlagComing" title="Phiên bản tiếng Trung đang được phát triển" aria-label="Tiếng Trung, sắp ra mắt" disabled>🇨🇳</button>
+      <button type="button" class="topbarFlag" data-lang="en" title="English" aria-label="English">🇬🇧</button>
+      <button type="button" class="topbarFlag active" data-lang="vi" title="Tiếng Việt" aria-label="Tiếng Việt">🇻🇳</button>
+    </div>
+    <div class="topbarSocial" aria-label="Mạng xã hội">
+      <a href="#contact" class="topbarSocialLink" aria-label="Facebook" title="Facebook">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.2V13H10v8z"/></svg>
+      </a>
+      <a href="#contact" class="topbarSocialLink tiktok" aria-label="TikTok" title="TikTok">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.3 2.1 1.5 3.5 3.4 3.7v3.1a8 8 0 0 1-3.4-1v6.1a6.1 6.1 0 1 1-6.1-6.1c.4 0 .8 0 1.2.1v3.2a3 3 0 1 0 1.8 2.8V3z"/></svg>
+      </a>
+      <a href="#contact" class="topbarSocialLink" aria-label="YouTube" title="YouTube">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.1a3 3 0 0 0-2.1-2.2C19 4.4 12 4.4 12 4.4s-7 0-8.9.5A3 3 0 0 0 1 7.1 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.9a3 3 0 0 0 2.1 2.2c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.2 31 31 0 0 0 .5-4.9 31 31 0 0 0-.5-4.9ZM9.6 15.5v-7l6 3.5z"/></svg>
+      </a>
+    </div>
+    <div class="languageDropdown" id="languageDropdown" aria-hidden="true">
+      <button type="button" class="languageCurrent" id="languageCurrent" aria-expanded="false" aria-haspopup="true"><span id="currentLanguageLabel">VI</span></button>
       <div class="languageOptions" id="languageOptions">
-        <button type="button" class="langBtn active" data-lang="vi">Tiếng Việt</button>
-        <button type="button" class="langBtn" data-lang="en">English</button>
+        <button type="button" class="langBtn active" data-lang="vi">🇻🇳 Tiếng Việt</button>
+        <button type="button" class="langBtn" data-lang="en">🇬🇧 English</button>
       </div>
     </div>
   </div>
@@ -579,7 +672,22 @@ body.course-only #course-menu-content .slider-shell{margin-top:0;border-top-left
       </div>
       <a href="#method" data-i18n="navMethod">Phương pháp</a><a href="#faq" data-i18n="navFaq">Câu hỏi thường gặp</a><a href="#contact" data-i18n="navContact">Liên hệ</a>
     </nav>
-    <a class="navcta" href="#courses"><span data-i18n="navCta">Chọn khóa học</span> <span>↗</span></a>
+    <div class="navActions" aria-label="Công cụ">
+      <form class="siteSearch navSearch" id="siteSearch" role="search">
+        <input id="siteSearchInput" type="search" placeholder="Tìm kiếm nội dung..." aria-label="Tìm kiếm nội dung trên website">
+        <button type="submit" aria-label="Tìm kiếm">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+        </button>
+        <div class="searchResults" id="searchResults" role="listbox" aria-label="Kết quả tìm kiếm"></div>
+      </form>
+      <a class="cartIcon" href="#courses" aria-label="Giỏ hàng" title="Giỏ hàng">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 8H6"></path>
+          <path d="M9 19.2h.01M18 19.2h.01"></path>
+          <path d="M9 8V5.8a3 3 0 0 1 6 0V8"></path>
+        </svg>
+      </a>
+    </div>
     <button class="menuBtn" id="menuBtn" aria-label="Mở menu">☰</button>
     </div>
   </div>
@@ -1492,6 +1600,10 @@ document.querySelectorAll('.langBtn').forEach(button=>button.addEventListener('c
   document.getElementById('languageCurrent')?.setAttribute('aria-expanded','false');
   const label=document.getElementById('currentLanguageLabel');if(label)label.textContent=button.dataset.lang.toUpperCase();
 }));
+document.querySelectorAll('.topbarFlag[data-lang]').forEach(button=>button.addEventListener('click',()=>{
+  applyLanguage(button.dataset.lang);
+  document.querySelectorAll('.topbarFlag[data-lang]').forEach(flag=>flag.classList.toggle('active',flag.dataset.lang===button.dataset.lang));
+}));
 const languageCurrent=document.getElementById('languageCurrent');
 const languageOptions=document.getElementById('languageOptions');
 languageCurrent?.addEventListener('click',e=>{e.stopPropagation();const open=languageOptions.classList.toggle('open');languageCurrent.setAttribute('aria-expanded',String(open));});
@@ -1643,5 +1755,34 @@ document.addEventListener('click', (event) => {
   else syncFooterLogo();
 })();
 </script>
-\n</body>
+\n
+<script id="header-search-expand">
+(function(){
+ const form=document.getElementById('siteSearch');
+ const input=document.getElementById('siteSearchInput');
+ const button=form?.querySelector('button[type="submit"]');
+ if(!form||!input||!button)return;
+ button.addEventListener('click',function(event){
+   if(!form.classList.contains('is-open')){
+     event.preventDefault();
+     form.classList.add('is-open');
+     window.setTimeout(()=>input.focus(),30);
+   }
+ });
+ document.addEventListener('keydown',function(event){
+   if(event.key==='Escape'&&form.classList.contains('is-open')){
+     form.classList.remove('is-open');
+     input.value='';
+     document.getElementById('searchResults')?.classList.remove('open');
+   }
+ });
+ document.addEventListener('click',function(event){
+   if(!form.contains(event.target)&&!form.querySelector('#searchResults')?.contains(event.target)){
+     if(!input.value.trim())form.classList.remove('is-open');
+   }
+ });
+})();
+</script>
+
+</body>
 </html>
