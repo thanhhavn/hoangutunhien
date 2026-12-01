@@ -637,6 +637,67 @@ body.course-only #course-menu-content .slider-shell{margin-top:0;border-top-left
 }
 </style>
 
+
+<style id="topbar-sage-final">
+/* Thanh tiện ích: xanh sage nhạt để chuyển tiếp nhẹ nhàng sang header trắng */
+.topline{
+  background:#E9F0E7!important;
+  color:#315B43!important;
+  border-bottom:1px solid #DCE7D9!important;
+  box-shadow:none!important;
+  min-height:34px!important;
+  height:34px!important;
+  padding:0!important;
+}
+.topline .utilityInner{
+  min-height:34px!important;
+  height:100%!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:20px!important;
+}
+.topbarLanguages,.topbarSocial{
+  align-items:center!important;
+  gap:9px!important;
+}
+.topbarFlag{
+  width:29px!important;
+  height:25px!important;
+  font-size:21px!important;
+  line-height:1!important;
+  filter:saturate(.92);
+}
+.topbarSocialLink{
+  width:25px!important;
+  height:25px!important;
+  color:#315B43!important;
+  opacity:.9;
+}
+.topbarSocialLink svg,
+.topbarSocialLink.tiktok svg{
+  width:19px!important;
+  height:19px!important;
+}
+.topbarSocialLink:hover{color:#1F4932!important;opacity:1}
+@media(max-width:760px){
+  .topline,.topline .utilityInner{
+    min-height:32px!important;
+    height:32px!important;
+  }
+  .topline .utilityInner{gap:12px!important}
+  .topbarLanguages,.topbarSocial{gap:7px!important}
+  .topbarFlag{width:25px!important;height:23px!important;font-size:19px!important}
+  .topbarSocialLink{width:22px!important;height:23px!important}
+  .topbarSocialLink svg,.topbarSocialLink.tiktok svg{width:18px!important;height:18px!important}
+}
+@media(max-width:380px){
+  .topline .utilityInner{gap:9px!important}
+  .topbarLanguages,.topbarSocial{gap:5px!important}
+  .topbarFlag{width:23px!important;font-size:18px!important}
+  .topbarSocialLink{width:20px!important}
+}
+</style>
+
 </head>
 <body>
 <div class="topline">
