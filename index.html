@@ -371,6 +371,48 @@
 .languageOptions .langBtn{padding:11px 13px;border:0;border-radius:7px;background:#fff;color:#20352a;text-align:left;font-size:14px;font-weight:500}
 .languageOptions .langBtn:hover,.languageOptions .langBtn.active{background:#f1f6ee;color:#2f6b3d}
 @media(max-width:760px){.topline{min-height:54px;padding:7px 0}.utilityInner{gap:9px}.siteSearch{width:min(100%,calc(100% - 104px));height:39px}.siteSearch input{font-size:12px;padding-left:13px}.siteSearch>button{height:37px;width:40px;flex-basis:40px}.languageCurrent{height:39px;min-width:83px;padding:0 10px;font-size:13px}.languageOptions{min-width:145px}}
+
+/* About page: 10-message photographic banner carousel */
+.aboutBannerCarousel{position:relative;isolation:isolate;overflow:hidden;background:#173d2b;color:#fff;min-height:470px}
+.aboutBannerTrack{position:relative;min-height:470px}
+.aboutBannerSlide{display:none;position:relative;min-height:470px;isolation:isolate;overflow:hidden}
+.aboutBannerSlide.is-active{display:flex;align-items:center;animation:aboutBannerIn .55s ease}
+.aboutBannerImage{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;z-index:-2}
+.aboutBannerShade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,55,34,.97) 0%,rgba(20,83,47,.91) 48%,rgba(20,83,47,.42) 100%)}
+.aboutBannerCopy{position:relative;width:min(1160px,calc(100% - 64px));margin:0 auto;padding:76px 8% 88px 0;max-width:1160px}
+.aboutBannerKicker{display:block;color:#f3c64f;font-size:12px;font-weight:850;letter-spacing:2px;margin-bottom:22px}
+.aboutBannerCount{display:block;color:rgba(255,255,255,.7);font-size:12px;font-weight:800;letter-spacing:1.5px;margin-bottom:10px}
+.aboutBannerCount i{font-style:normal;color:#f3c64f}
+.aboutBannerCopy h1{max-width:900px;color:#fff;font-size:clamp(31px,4.2vw,58px);line-height:1.13;font-weight:900;letter-spacing:-1.1px;margin:0 0 18px;text-wrap:balance}
+.aboutBannerCopy p{max-width:900px;color:#ffd45c;font-size:clamp(18px,2.1vw,27px);line-height:1.35;font-weight:850;letter-spacing:.1px;margin:0;text-wrap:balance}
+.aboutBannerArrow{position:absolute;z-index:4;top:50%;transform:translateY(-50%);width:48px;height:48px;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(12,52,33,.48);color:#fff;font-size:31px;line-height:1;display:grid;place-items:center;backdrop-filter:blur(5px);transition:.2s}
+.aboutBannerArrow:hover{background:#e8b943;color:#173d2b;border-color:#e8b943}
+.aboutBannerPrev{left:22px}.aboutBannerNext{right:22px}
+.aboutBannerControls{position:absolute;z-index:5;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:14px}
+.aboutBannerDots{display:flex;align-items:center;gap:7px}
+.aboutBannerDot{width:8px;height:8px;border:0;border-radius:20px;padding:0;background:rgba(255,255,255,.58);transition:width .2s,background .2s}
+.aboutBannerDot.is-active{width:24px;background:#f3c64f}
+.aboutBannerStatus{font-size:11px;letter-spacing:1px;font-weight:800;color:#fff;white-space:nowrap}
+@keyframes aboutBannerIn{from{opacity:.45;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){
+ .aboutBannerCarousel,.aboutBannerTrack,.aboutBannerSlide{min-height:430px}
+ .aboutBannerSlide.is-active{align-items:flex-end}
+ .aboutBannerImage{object-position:center}
+ .aboutBannerShade{background:linear-gradient(180deg,rgba(14,58,35,.22) 0%,rgba(14,58,35,.72) 38%,rgba(14,58,35,.97) 100%)}
+ .aboutBannerCopy{width:calc(100% - 42px);padding:120px 0 86px}
+ .aboutBannerKicker{font-size:10px;letter-spacing:1.3px;margin-bottom:15px}
+ .aboutBannerCount{font-size:10px;margin-bottom:8px}
+ .aboutBannerCopy h1{font-size:clamp(27px,7vw,39px);line-height:1.15;margin-bottom:13px;letter-spacing:-.55px}
+ .aboutBannerCopy p{font-size:clamp(16px,4.2vw,21px);line-height:1.35}
+ .aboutBannerArrow{width:36px;height:36px;font-size:24px;top:45%}
+ .aboutBannerPrev{left:12px}.aboutBannerNext{right:12px}
+ .aboutBannerControls{bottom:17px;gap:10px}
+ .aboutBannerDots{gap:5px}
+ .aboutBannerDot{width:6px;height:6px}
+ .aboutBannerDot.is-active{width:17px}
+}
+@media(prefers-reduced-motion:reduce){.aboutBannerSlide.is-active{animation:none}}
+
 </style>
 
 <style id="about-page-isolation">
@@ -1016,11 +1058,125 @@ body.course-only #course-menu-content .slider-shell{margin-top:0;border-top-left
 
 
 <section class="aboutPage" id="about">
-  <div class="aboutHero">
-    <div class="container aboutHeroInner">
-      <span class="aboutKicker">HOA NGỮ TỰ NHIÊN · NATURAL CHINESE</span>
-      <h1 data-about="title" data-vi-original="GIỚI THIỆU&lt;br&gt;&lt;span&gt;GIA SƯ HOA NGỮ TỰ NHIÊN&lt;/span&gt;">GIỚI THIỆU<br><span>GIA SƯ HOA NGỮ TỰ NHIÊN</span></h1>
-      <p class="aboutLead" data-about="lead" data-vi-original="Học tiếng Trung để giao tiếp thực sự – Không chỉ học kiến thức, mà còn biết cách vận dụng trong cuộc sống.">Học tiếng Trung để giao tiếp thực sự – Không chỉ học kiến thức, mà còn biết cách vận dụng trong cuộc sống.</p>
+  <div class="aboutBannerCarousel" id="aboutBannerCarousel" aria-label="10 thông điệp về Hoa Ngữ Tự Nhiên">
+    <div class="aboutBannerTrack">
+      <article class="aboutBannerSlide is-active" data-about-banner-slide="0" aria-hidden="false">
+        <img class="aboutBannerImage" src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1900&q=88" alt="Giáo viên và học viên trong môi trường học tập" loading="eager">
+        <div class="aboutBannerShade"></div>
+        <div class="aboutBannerCopy">
+          <span class="aboutBannerKicker">HOA NGỮ TỰ NHIÊN · NATURAL CHINESE</span>
+          <span class="aboutBannerCount">01 <i>/ 10</i></span>
+          <h1 data-about-banner-title="0" data-vi-title="100% GIẢNG VIÊN NGƯỜI HOA CHÍNH GỐC">100% GIẢNG VIÊN NGƯỜI HOA CHÍNH GỐC</h1>
+          <p data-about-banner-subtitle="0" data-vi-subtitle="20 NĂM KINH NGHIỆM GIẢNG DẠY">20 NĂM KINH NGHIỆM GIẢNG DẠY</p>
+        </div>
+      </article>
+      <article class="aboutBannerSlide" data-about-banner-slide="1" aria-hidden="true">
+        <img class="aboutBannerImage" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1900&q=88" alt="Giáo viên hướng dẫn học viên" loading="lazy">
+        <div class="aboutBannerShade"></div>
+        <div class="aboutBannerCopy">
+          <span class="aboutBannerKicker">HOA NGỮ TỰ NHIÊN · NATURAL CHINESE</span>
+          <span class="aboutBannerCount">02 <i>/ 10</i></span>
+          <h1 data-about-banner-title="1" data-vi-title="TẬN TÂM VỚI TỪNG HỌC VIÊN">TẬN TÂM VỚI TỪNG HỌC VIÊN</h1>
+          <p data-about-banner-subtitle="1" data-vi-subtitle="DẠY SÁT NĂNG LỰC – KÈM SÁT TIẾN ĐỘ">DẠY SÁT NĂNG LỰC – KÈM SÁT TIẾN ĐỘ</p>
+        </div>
+      </article>
+      <article class="aboutBannerSlide" data-about-banner-slide="2" aria-hidden="true">
+        <img class="aboutBannerImage" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1900&q=88" alt="Mọi người trao đổi trong môi trường thực tế" loading="lazy">
+        <div class="aboutBannerShade"></div>
+        <div class="aboutBannerCopy">
+          <span class="aboutBannerKicker">HOA NGỮ TỰ NHIÊN · NATURAL CHINESE</span>
+          <span class="aboutBannerCount">03 <i>/ 10</i></span>
+          <h1 data-about-banner-title="2" data-vi-title="HỌC ĐỂ GIAO TIẾP NGOÀI ĐỜI THỰC">HỌC ĐỂ GIAO TIẾP NGOÀI ĐỜI THỰC</h1>
+          <p data-about-banner-subtitle="2" data-vi-subtitle="KHÔNG HỌC VẸT – KHÔNG LÝ THUYẾT KHÔ KHAN">KHÔNG HỌC VẸT – KHÔNG LÝ THUYẾT KHÔ KHAN</p>
+        </div>
+      </article>
+      <article class="aboutBannerSlide" data-about-banner-slide="3" aria-hidden="true">
+        <img class="aboutBannerImage" src="https://images.unsplash.com/photo-1543269865-cbf427effabad?auto=format&fit=crop&w=1900&q=88" alt="Nhóm học viên trao đổi và luyện nói" loading="lazy">
+        <div class="aboutBannerShade"></div>
+        <div class="aboutBannerCopy">
+          <span class="aboutBannerKicker">HOA NGỮ TỰ NHIÊN · NATURAL CHINESE</span>
+          <span class="aboutBannerCount">04 <i>/ 10</i></span>
+          <h1 data-about-banner-title="3" data-vi-title="NÓI LIÊN TỤC – PHẢN XẠ TỰ NHIÊN">NÓI LIÊN TỤC – PHẢN XẠ TỰ NHIÊN</h1>
+          <p data-about-banner-subtitle="3" data-vi-subtitle="VẬN DỤNG VỐN TỪ ĐÃ HỌC ĐỂ DIỄN ĐẠT MUÔN CÁCH">VẬN DỤNG VỐN TỪ ĐÃ HỌC ĐỂ DIỄN ĐẠT MUÔN CÁCH</p>
+        </div>
+      </article>
+      <article class="aboutBannerSlide" data-about-banner-slide="4" aria-hidden="true">
+        <img class="aboutBannerImage" src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1900&q=88" alt="Lớp học tương tác" loading="lazy">
+        <div class="aboutBannerShade"></div>
+        <div class="aboutBannerCopy">
+          <span class="aboutBannerKicker">HOA NGỮ TỰ NHIÊN · NATURAL CHINESE</span>
+          <span class="aboutBannerCount">05 <i>/ 10</i></span>
+          <h1 data-about-banner-title="4" data-vi-title="KHÔNG ĐỂ BẠN NGỒI NGHE MỘT CHIỀU">KHÔNG ĐỂ BẠN NGỒI NGHE MỘT CHIỀU</h1>
+          <p data-about-banner-subtitle="4" data-vi-subtitle="TƯƠNG TÁC VÀ THỰC HÀNH XUYÊN SUỐT BUỔI HỌC">TƯƠNG TÁC VÀ THỰC HÀNH XUYÊN SUỐT BUỔI HỌC</p>
+        </div>
+      </article>
+      <article class="aboutBannerSlide" data-about-banner-slide="5" aria-hidden="true">
+        <img class="aboutBannerImage" src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1900&q=88" alt="Học viên ghi chép và luyện tập" loading="lazy">
+        <div class="aboutBannerShade"></div>
+        <div class="aboutBannerCopy">
+          <span class="aboutBannerKicker">HOA NGỮ TỰ NHIÊN · NATURAL CHINESE</span>
+          <span class="aboutBannerCount">06 <i>/ 10</i></span>
+          <h1 data-about-banner-title="5" data-vi-title="CHUẨN PHÁT ÂM NGAY TỪ ĐẦU">CHUẨN PHÁT ÂM NGAY TỪ ĐẦU</h1>
+          <p data-about-banner-subtitle="5" data-vi-subtitle="ĐƯỢC HƯỚNG DẪN VÀ CHỈNH SỬA TỪNG ÂM">ĐƯỢC HƯỚNG DẪN VÀ CHỈNH SỬA TỪNG ÂM</p>
+        </div>
+      </article>
+      <article class="aboutBannerSlide" data-about-banner-slide="6" aria-hidden="true">
+        <img class="aboutBannerImage" src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1900&q=88" alt="Sách và tài liệu học tập" loading="lazy">
+        <div class="aboutBannerShade"></div>
+        <div class="aboutBannerCopy">
+          <span class="aboutBannerKicker">HOA NGỮ TỰ NHIÊN · NATURAL CHINESE</span>
+          <span class="aboutBannerCount">07 <i>/ 10</i></span>
+          <h1 data-about-banner-title="6" data-vi-title="LỘ TRÌNH XUYÊN SUỐT TỪ CƠ BẢN ĐẾN CHUYÊN SÂU">LỘ TRÌNH XUYÊN SUỐT TỪ CƠ BẢN ĐẾN CHUYÊN SÂU</h1>
+          <p data-about-banner-subtitle="6" data-vi-subtitle="GIAO TIẾP ĐỜI SỐNG – XÃ HỘI – CÔNG VIỆC">GIAO TIẾP ĐỜI SỐNG – XÃ HỘI – CÔNG VIỆC</p>
+        </div>
+      </article>
+      <article class="aboutBannerSlide" data-about-banner-slide="7" aria-hidden="true">
+        <img class="aboutBannerImage" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1900&q=88" alt="Học trực tuyến một kèm một" loading="lazy">
+        <div class="aboutBannerShade"></div>
+        <div class="aboutBannerCopy">
+          <span class="aboutBannerKicker">HOA NGỮ TỰ NHIÊN · NATURAL CHINESE</span>
+          <span class="aboutBannerCount">08 <i>/ 10</i></span>
+          <h1 data-about-banner-title="7" data-vi-title="KÈM RIÊNG 1-1 – HỌC ĐÚNG NHU CẦU">KÈM RIÊNG 1-1 – HỌC ĐÚNG NHU CẦU</h1>
+          <p data-about-banner-subtitle="7" data-vi-subtitle="DÀNH CHO NGƯỜI CẦN SỬ DỤNG TIẾNG TRUNG NGAY">DÀNH CHO NGƯỜI CẦN SỬ DỤNG TIẾNG TRUNG NGAY</p>
+        </div>
+      </article>
+      <article class="aboutBannerSlide" data-about-banner-slide="8" aria-hidden="true">
+        <img class="aboutBannerImage" src="https://images.unsplash.com/photo-1455390582262-044c622a8eef?auto=format&fit=crop&w=1900&q=88" alt="Viết và học tập" loading="lazy">
+        <div class="aboutBannerShade"></div>
+        <div class="aboutBannerCopy">
+          <span class="aboutBannerKicker">HOA NGỮ TỰ NHIÊN · NATURAL CHINESE</span>
+          <span class="aboutBannerCount">09 <i>/ 10</i></span>
+          <h1 data-about-banner-title="8" data-vi-title="NHẬN DIỆN MẶT CHỮ TỰ NHIÊN QUA QUÁ TRÌNH HỌC">NHẬN DIỆN MẶT CHỮ TỰ NHIÊN QUA QUÁ TRÌNH HỌC</h1>
+          <p data-about-banner-subtitle="8" data-vi-subtitle="KHÔNG CẦN GỒNG MÌNH GHI NHỚ TỪNG CHỮ">KHÔNG CẦN GỒNG MÌNH GHI NHỚ TỪNG CHỮ</p>
+        </div>
+      </article>
+      <article class="aboutBannerSlide" data-about-banner-slide="9" aria-hidden="true">
+        <img class="aboutBannerImage" src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1900&q=88" alt="Lớp học vui vẻ và hào hứng" loading="lazy">
+        <div class="aboutBannerShade"></div>
+        <div class="aboutBannerCopy">
+          <span class="aboutBannerKicker">HOA NGỮ TỰ NHIÊN · NATURAL CHINESE</span>
+          <span class="aboutBannerCount">10 <i>/ 10</i></span>
+          <h1 data-about-banner-title="9" data-vi-title="HỌC MỘT KHÓA – MÊ TIẾNG TRUNG NGAY!">HỌC MỘT KHÓA – MÊ TIẾNG TRUNG NGAY!</h1>
+          <p data-about-banner-subtitle="9" data-vi-subtitle="CÀNG HỌC CÀNG MUỐN NÓI – CÀNG NÓI CÀNG TỰ TIN">CÀNG HỌC CÀNG MUỐN NÓI – CÀNG NÓI CÀNG TỰ TIN</p>
+        </div>
+      </article>
+    </div>
+    <button class="aboutBannerArrow aboutBannerPrev" type="button" aria-label="Banner trước">‹</button>
+    <button class="aboutBannerArrow aboutBannerNext" type="button" aria-label="Banner tiếp theo">›</button>
+    <div class="aboutBannerControls" aria-label="Chọn thông điệp">
+      <div class="aboutBannerDots">
+        <button class="aboutBannerDot is-active" type="button" data-about-banner-to="0" aria-label="Thông điệp 1"></button>
+        <button class="aboutBannerDot" type="button" data-about-banner-to="1" aria-label="Thông điệp 2"></button>
+        <button class="aboutBannerDot" type="button" data-about-banner-to="2" aria-label="Thông điệp 3"></button>
+        <button class="aboutBannerDot" type="button" data-about-banner-to="3" aria-label="Thông điệp 4"></button>
+        <button class="aboutBannerDot" type="button" data-about-banner-to="4" aria-label="Thông điệp 5"></button>
+        <button class="aboutBannerDot" type="button" data-about-banner-to="5" aria-label="Thông điệp 6"></button>
+        <button class="aboutBannerDot" type="button" data-about-banner-to="6" aria-label="Thông điệp 7"></button>
+        <button class="aboutBannerDot" type="button" data-about-banner-to="7" aria-label="Thông điệp 8"></button>
+        <button class="aboutBannerDot" type="button" data-about-banner-to="8" aria-label="Thông điệp 9"></button>
+        <button class="aboutBannerDot" type="button" data-about-banner-to="9" aria-label="Thông điệp 10"></button>
+      </div>
+      <span class="aboutBannerStatus" aria-live="polite">01 / 10</span>
     </div>
   </div>
   <div class="container aboutArticle">
@@ -1788,6 +1944,27 @@ function applyLanguage(lang){
     final:"NATURAL CHINESE — Learn to communicate, practise to put it into use, connect with confidence and open up opportunities in education, work and life."
   };
   document.querySelectorAll("[data-about]").forEach(el=>{const key=el.dataset.about;if(currentLanguage==="en"&&aboutEN[key])el.innerHTML=aboutEN[key];else if(currentLanguage==="vi")el.innerHTML=el.dataset.viOriginal||el.innerHTML;});
+   const aboutBannerEN=[
+     ["Native Chinese-speaking teachers","20 years of teaching experience"],
+     ["Dedicated to every learner","Personalised teaching · Close progress support"],
+     ["Learn to communicate in real life","No rote learning · No dry theory"],
+     ["Speak continuously · Build natural responses","Use the words you learn to express ideas in many ways"],
+     ["No one-way listening","Interact and practise throughout every lesson"],
+     ["Build accurate pronunciation from day one","Get guidance and correction for every sound"],
+     ["A learning path from beginner to advanced","Everyday · Social · Workplace communication"],
+     ["One-to-one tutoring · Learn what you need","For learners who need to use Chinese right away"],
+     ["Recognise Chinese characters naturally as you learn","No need to force yourself to memorise every character"],
+     ["Fall in love with Chinese from the very first course","The more you learn, the more you want to speak — and the more confident you become"]
+   ];
+   document.querySelectorAll("[data-about-banner-title]").forEach(el=>{
+     const i=Number(el.dataset.aboutBannerTitle);
+     el.textContent=currentLanguage==="en"?(aboutBannerEN[i]?.[0]||el.dataset.viTitle):el.dataset.viTitle;
+   });
+   document.querySelectorAll("[data-about-banner-subtitle]").forEach(el=>{
+     const i=Number(el.dataset.aboutBannerSubtitle);
+     el.textContent=currentLanguage==="en"?(aboutBannerEN[i]?.[1]||el.dataset.viSubtitle):el.dataset.viSubtitle;
+   });
+
   renderCourses(document.querySelector(".tab.active")?.dataset.filter||"all");
   if(selectedCourse)openCourse(selectedCourse.id);
 }
@@ -2062,6 +2239,48 @@ document.addEventListener('click', (event) => {
      if(!input.value.trim())form.classList.remove('is-open');
    }
  });
+})();
+</script>
+
+
+<script id="about-banner-carousel-script">
+(function(){
+ const root=document.getElementById('aboutBannerCarousel');
+ if(!root)return;
+ const slides=[...root.querySelectorAll('.aboutBannerSlide')];
+ const dots=[...root.querySelectorAll('.aboutBannerDot')];
+ const status=root.querySelector('.aboutBannerStatus');
+ if(!slides.length)return;
+ let active=0,timer=null,touchStartX=0;
+ function show(index){
+   active=(index+slides.length)%slides.length;
+   slides.forEach((slide,i)=>{
+     const on=i===active;
+     slide.classList.toggle('is-active',on);
+     slide.setAttribute('aria-hidden',String(!on));
+   });
+   dots.forEach((dot,i)=>{
+     dot.classList.toggle('is-active',i===active);
+     dot.setAttribute('aria-current',i===active?'true':'false');
+   });
+   if(status)status.textContent=String(active+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+ }
+ function stop(){if(timer){clearInterval(timer);timer=null}}
+ function start(){stop();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>show(active+1),6000)}
+ root.querySelector('.aboutBannerPrev')?.addEventListener('click',()=>{show(active-1);start()});
+ root.querySelector('.aboutBannerNext')?.addEventListener('click',()=>{show(active+1);start()});
+ dots.forEach(dot=>dot.addEventListener('click',()=>{show(Number(dot.dataset.aboutBannerTo));start()}));
+ root.addEventListener('mouseenter',stop);
+ root.addEventListener('mouseleave',start);
+ root.addEventListener('focusin',stop);
+ root.addEventListener('focusout',start);
+ root.addEventListener('touchstart',e=>{touchStartX=e.changedTouches[0].clientX},{passive:true});
+ root.addEventListener('touchend',e=>{
+   const dx=e.changedTouches[0].clientX-touchStartX;
+   if(Math.abs(dx)>45){show(active+(dx<0?1:-1));start()}
+ },{passive:true});
+ document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+ show(0);start();
 })();
 </script>
 
