@@ -881,7 +881,17 @@ body.course-only #course-menu-content .slider-shell{margin-top:0;border-top-left
           <a href="#contact" data-i18n="selfVip">Thành viên VIP</a>
         </div>
       </div>
-      <a href="#faq" data-i18n="navFaq">Câu hỏi thường gặp</a><a href="#contact" data-i18n="navContact">Liên hệ</a>
+      <div class="navDropdown selfNavDropdown materialsNavDropdown" id="materialsNavDropdown">
+        <button class="navDropToggle selfNavToggle" id="materialsNavToggle" type="button" aria-expanded="false" aria-controls="materialsNavMenu">
+          <span data-i18n="navMaterials">Học liệu</span><span class="chevron" aria-hidden="true">⌄</span>
+        </button>
+        <div class="selfNavMenu materialsNavMenu" id="materialsNavMenu">
+          <a href="#method" data-i18n="materialsFree">Miễn phí</a>
+          <a href="#courses" data-i18n="materialsAdvanced">Nâng cao (có phí)</a>
+          <a href="#contact" data-i18n="materialsVip">Thành viên VIP</a>
+        </div>
+      </div>
+      <a href="#contact" data-i18n="navContact">Liên hệ</a>
     </nav>
     <button class="menuBtn" id="menuBtn" aria-label="Mở menu">☰</button>
     </div>
@@ -1471,7 +1481,8 @@ const languageCopy = {
   vi: {
     topContact:"Liên hệ / Contact", navHome:"Trang chủ", navAbout:"Giới thiệu",
     navMethod:"Tự luyện", selfFree:"Miễn phí", selfAdvanced:"Nâng cao (có phí)", selfVip:"Thành viên VIP",
-    navFaq:"Câu hỏi thường gặp", navContact:"Liên hệ",
+    navMaterials:"Học liệu", materialsFree:"Miễn phí", materialsAdvanced:"Nâng cao (có phí)", materialsVip:"Thành viên VIP",
+    navContact:"Liên hệ",
     navCta:"Chọn khóa học", courseMenu:"Khóa học", menuEyebrow:"CHƯƠNG TRÌNH ĐÀO TẠO",
     menuTitle:"Chọn đúng lộ trình, học đúng mục tiêu.", menuDescription:"Dù bạn mới bắt đầu hay đã học tiếng Trung nhưng kiến thức chưa vững, thiếu thực hành, Hoa Ngữ Tự Nhiên sẽ thiết kế lộ trình phù hợp với trình độ và mục tiêu của bạn. Từng bước củng cố kiến thức, hoàn thiện kỹ năng và nâng cao năng lực giao tiếp, từ nền tảng đến thành thạo.", menuMethod:"GIẢM LÝ THUYẾT – TĂNG THỰC HÀNH",
     menuDaily:"Giao tiếp đời sống hằng ngày", menuDailySub:"Dành cho người muốn giao tiếp tự nhiên trong sinh hoạt và các tình huống xã hội.",
@@ -1544,8 +1555,10 @@ const languageCopy = {
     cardButton:"Xem chi tiết & đăng ký →", durationLabel:"Dự kiến"
   },
   en: {
-    topContact:"Contact us", navHome:"Home", navAbout:"About", navMethod:"Our Approach",
-    navFaq:"FAQs", navContact:"Contact", navCta:"Find a Course", courseMenu:"Courses",
+    topContact:"Contact us", navHome:"Home", navAbout:"About", navMethod:"Self-study",
+    navMaterials:"Learning Materials", materialsFree:"Free", materialsAdvanced:"Advanced (paid)", materialsVip:"VIP Members",
+    selfFree:"Free", selfAdvanced:"Advanced (paid)", selfVip:"VIP Members",
+    navContact:"Contact", navCta:"Find a Course", courseMenu:"Courses",
     menuEyebrow:"CHINESE LANGUAGE PROGRAMMES", menuTitle:"Choose the right path,<br>set the right goal.",
     menuDescription:"Whether you are just starting out or have studied Chinese but feel your knowledge needs strengthening and more practice, Natural Chinese will design a learning path suited to your level and goals. Step by step, build a stronger foundation, develop your skills and improve your communication ability—from the basics to confident use.", menuMethod:"LESS THEORY – MORE PRACTICE",
     menuDaily:"Everyday Chinese Communication", menuDailySub:"For learners who want to communicate naturally in daily life and social situations.",
@@ -1868,6 +1881,25 @@ const courseNavDropdown = document.getElementById('courseNavDropdown');
 const selfNavToggle = document.getElementById('selfNavToggle');
 const selfNavMenu = document.getElementById('selfNavMenu');
 const selfNavDropdown = document.getElementById('selfNavDropdown');
+const materialsNavToggle = document.getElementById('materialsNavToggle');
+const materialsNavMenu = document.getElementById('materialsNavMenu');
+const materialsNavDropdown = document.getElementById('materialsNavDropdown');
+materialsNavToggle?.addEventListener('click', (event) => {
+  event.stopPropagation();
+  const isOpen = materialsNavMenu.classList.toggle('open');
+  materialsNavToggle.setAttribute('aria-expanded', String(isOpen));
+});
+materialsNavMenu?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+  materialsNavMenu.classList.remove('open');
+  materialsNavToggle.setAttribute('aria-expanded', 'false');
+  document.getElementById('navlinks')?.classList.remove('show');
+}));
+document.addEventListener('click', event => {
+  if (materialsNavDropdown && !materialsNavDropdown.contains(event.target)) {
+    materialsNavMenu?.classList.remove('open');
+    materialsNavToggle?.setAttribute('aria-expanded', 'false');
+  }
+});
 selfNavToggle?.addEventListener('click', (event) => {
   event.stopPropagation();
   const isOpen = selfNavMenu.classList.toggle('open');
