@@ -698,6 +698,41 @@ body.course-only #course-menu-content .slider-shell{margin-top:0;border-top-left
 }
 </style>
 
+
+<style id="header-search-cart-next-to-contact">
+/* Đưa tìm kiếm và giỏ hàng lên hàng logo/Contact Us; bỏ cụm social lớn tại vị trí cũ */
+.headerTopInner{display:flex;align-items:center;gap:clamp(12px,1.6vw,24px)}
+.headerTopInner .headerContact{flex:0 0 auto}
+.headerTopInner .navActions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:0 0 auto;margin:0 0 0 2px;position:relative}
+.headerTopInner .navSearch{width:42px;height:42px;flex:0 0 42px}
+.headerTopInner .navSearch>button{width:42px;height:42px;flex:0 0 42px;color:#173d2b!important}
+.headerTopInner .navSearch>button svg{width:25px;height:25px}
+.headerTopInner .cartIcon{width:42px;height:42px;flex:0 0 42px;color:#173d2b}
+.headerTopInner .cartIcon svg{width:28px;height:28px}
+.headerTopInner .navSearch.is-open{width:min(280px,27vw);flex-basis:min(280px,27vw)}
+.headerTopInner .navSearch .searchResults{top:calc(100% + 9px);left:auto;right:0;width:min(340px,82vw)}
+@media(min-width:761px) and (max-width:1050px){
+ .headerTopInner{gap:10px}
+ .headerTopInner .contactUsButton{min-width:145px;padding:11px 16px;font-size:16px}
+ .headerTopInner .navActions{gap:4px}
+ .headerTopInner .navSearch,.headerTopInner .cartIcon,
+ .headerTopInner .navSearch>button{width:36px;height:36px;flex-basis:36px}
+ .headerTopInner .cartIcon svg{width:24px;height:24px}
+}
+@media(max-width:760px){
+ .headerTopInner{justify-content:center;gap:8px}
+ .headerTopInner .brand.logoBrand{flex:1 1 100%;justify-content:center}
+ .headerTopInner .headerContact{margin:0 4px 0 0}
+ .headerTopInner .contactUsButton{min-width:132px;min-height:40px;padding:9px 15px;font-size:14px}
+ .headerTopInner .navActions{margin:0 0 0 4px;gap:4px}
+ .headerTopInner .navSearch,.headerTopInner .cartIcon,
+ .headerTopInner .navSearch>button{width:36px;height:36px;flex-basis:36px}
+ .headerTopInner .navSearch>button svg{width:22px;height:22px}
+ .headerTopInner .cartIcon svg{width:24px;height:24px}
+ .headerTopInner .navSearch.is-open{position:absolute;right:40px;top:0;z-index:70;width:min(230px,calc(100vw - 145px));flex-basis:min(230px,calc(100vw - 145px))}
+}
+</style>
+
 </head>
 <body>
 <div class="topline">
@@ -736,14 +771,23 @@ body.course-only #course-menu-content .slider-shell{margin-top:0;border-top-left
       <div class="headerContact">
         <a class="contactUsButton" href="tel:0903123123" aria-label="Contact Us - gọi điện tư vấn">Contact Us</a>
       </div>
-
-      <div class="headerSocial" aria-label="Mạng xã hội">
-        <a class="socialCircle facebook" href="#contact" aria-label="Facebook">f</a>
-        <a class="socialCircle zalo" href="#contact" aria-label="Zalo">Zalo</a>
-        <a class="socialCircle instagram" href="#contact" aria-label="Instagram">◎</a>
-        <a class="socialCircle youtube" href="#contact" aria-label="YouTube">▶</a>
-      </div>
+      <div class="navActions" aria-label="Công cụ">
+      <form class="siteSearch navSearch" id="siteSearch" role="search">
+        <input id="siteSearchInput" type="search" placeholder="Tìm kiếm nội dung..." aria-label="Tìm kiếm nội dung trên website">
+        <button type="submit" aria-label="Tìm kiếm">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+        </button>
+        <div class="searchResults" id="searchResults" role="listbox" aria-label="Kết quả tìm kiếm"></div>
+      </form>
+      <a class="cartIcon" href="#courses" aria-label="Giỏ hàng" title="Giỏ hàng">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 8H6"></path>
+          <path d="M9 19.2h.01M18 19.2h.01"></path>
+          <path d="M9 8V5.8a3 3 0 0 1 6 0V8"></path>
+        </svg>
+      </a>
     </div>
+      </div>
   </div>
   <div class="container navinner">
     <div class="navrow">
@@ -797,22 +841,6 @@ body.course-only #course-menu-content .slider-shell{margin-top:0;border-top-left
       </div>
       <a href="#method" data-i18n="navMethod">Phương pháp</a><a href="#faq" data-i18n="navFaq">Câu hỏi thường gặp</a><a href="#contact" data-i18n="navContact">Liên hệ</a>
     </nav>
-    <div class="navActions" aria-label="Công cụ">
-      <form class="siteSearch navSearch" id="siteSearch" role="search">
-        <input id="siteSearchInput" type="search" placeholder="Tìm kiếm nội dung..." aria-label="Tìm kiếm nội dung trên website">
-        <button type="submit" aria-label="Tìm kiếm">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
-        </button>
-        <div class="searchResults" id="searchResults" role="listbox" aria-label="Kết quả tìm kiếm"></div>
-      </form>
-      <a class="cartIcon" href="#courses" aria-label="Giỏ hàng" title="Giỏ hàng">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 8H6"></path>
-          <path d="M9 19.2h.01M18 19.2h.01"></path>
-          <path d="M9 8V5.8a3 3 0 0 1 6 0V8"></path>
-        </svg>
-      </a>
-    </div>
     <button class="menuBtn" id="menuBtn" aria-label="Mở menu">☰</button>
     </div>
   </div>
