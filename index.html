@@ -1639,6 +1639,51 @@ a{text-decoration-color:#075BC8}
 }
 </style>
 
+<style id="remove-left-yellow-banner-border">
+
+/* Remove the decorative yellow strip from the left edge of every About banner */
+#aboutBannerCarousel .aboutBannerSlide::after{
+  display:none !important;
+  content:none !important;
+}
+#aboutBannerCarousel .aboutBannerSlide .aboutBannerImage{
+  border-left:0 !important;
+}
+@media(max-width:760px){
+  #aboutBannerCarousel .aboutBannerSlide .aboutBannerImage{
+    border-left:0 !important;
+    border-top:0 !important;
+  }
+}
+
+</style>
+<style id="round-left-banner-corners">
+
+/* Match the left banner corners to the already-rounded right corners */
+#aboutBannerCarousel{
+  overflow:hidden !important;
+  border-radius:22px !important;
+}
+#aboutBannerCarousel .aboutBannerSlide{
+  overflow:hidden !important;
+  border-radius:22px !important;
+}
+#aboutBannerCarousel .aboutBannerSlide .aboutBannerImage,
+#aboutBannerCarousel .aboutBannerSlide .aboutBannerGraphic{
+  border-radius:22px !important;
+}
+@media(max-width:760px){
+  #aboutBannerCarousel,
+  #aboutBannerCarousel .aboutBannerSlide{
+    border-radius:20px !important;
+  }
+  #aboutBannerCarousel .aboutBannerSlide .aboutBannerImage,
+  #aboutBannerCarousel .aboutBannerSlide .aboutBannerGraphic{
+    border-radius:20px !important;
+  }
+}
+
+</style>
 </head>
 <body>
 <div class="topline">
