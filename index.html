@@ -1697,6 +1697,48 @@ a{text-decoration-color:#075BC8}
 }
 
 </style>
+
+<style id="course-carousel-light-blue-refresh">
+/* Banner khóa học: tông xanh dương nhẹ, sạch và dễ đọc */
+.courseCarousel{background:#eaf4ff!important;}
+.courseSlide{color:#123f78!important;background:#eaf4ff!important;}
+.courseSlide:after{
+  background:linear-gradient(90deg,
+    rgba(235,245,255,.98) 0%,
+    rgba(224,239,255,.96) 43%,
+    rgba(195,221,249,.70) 66%,
+    rgba(25,91,160,.12) 100%)!important;
+}
+.courseSlideCopy{position:relative;z-index:1;}
+.courseSlide h3{color:#123f78!important;}
+.courseSlideLead{color:#315b86!important;}
+.coursePainPoint{
+  color:#174879!important;
+  background:rgba(255,255,255,.72)!important;
+  border:1px solid rgba(41,112,184,.35)!important;
+  box-shadow:0 2px 8px rgba(31,91,151,.06);
+}
+.coursePainPoint:hover,.coursePainPoint:focus-visible{
+  background:#d5eaff!important;color:#104d8d!important;border-color:#4d94d8!important;
+}
+.courseSlideActions .btn{background:#1769c2!important;color:#fff!important;}
+.courseSlideActions .btn:hover{background:#0f559f!important;}
+.courseSlideCount{color:#315b86!important;}
+.courseCarouselArrowSide{background:rgba(20,91,158,.72)!important;color:#fff!important;}
+.courseCarouselArrowSide:hover{background:#1769c2!important;color:#fff!important;}
+.courseSlidePhotoLabel{background:rgba(20,91,158,.78)!important;color:#fff!important;}
+@media(max-width:760px){
+  .courseSlide:after{
+    background:linear-gradient(180deg,
+      rgba(235,245,255,.97) 0%,
+      rgba(224,239,255,.96) 48%,
+      rgba(205,228,250,.82) 72%,
+      rgba(25,91,160,.22) 100%)!important;
+  }
+  .courseSlideCopy{padding-top:26px!important;}
+}
+</style>
+
 </head>
 <body>
 <div class="topline">
@@ -1846,7 +1888,6 @@ a{text-decoration-color:#075BC8}
   <div class="courseCarousel" aria-label="5 nhóm khóa học Hoa Ngữ Tự Nhiên">
    <article class="courseSlide active" data-slide="0" style="--slide-image:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1500&q=85')">
     <div class="courseSlideCopy">
-     <div class="courseSlideEyebrow">01 / GIAO TIẾP ĐỜI SỐNG HẰNG NGÀY</div>
      <h3>Muốn nói tiếng Trung tự nhiên trong cuộc sống?</h3>
      <p class="courseSlideLead">Dành cho người muốn sử dụng tiếng Trung trong những tình huống gần gũi mỗi ngày.</p>
      <div class="coursePainPoints">
@@ -1860,7 +1901,6 @@ a{text-decoration-color:#075BC8}
    </article>
    <article class="courseSlide" data-slide="1" style="--slide-image:url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1500&q=85')">
     <div class="courseSlideCopy">
-     <div class="courseSlideEyebrow">02 / GIAO TIẾP TRONG CÔNG VIỆC</div>
      <h3>Cần tiếng Trung để làm việc và phát triển sự nghiệp?</h3>
      <p class="courseSlideLead">Luyện cách trao đổi rõ ràng, lịch sự và đúng ngữ cảnh trong môi trường chuyên nghiệp.</p>
      <div class="coursePainPoints">
@@ -1874,7 +1914,6 @@ a{text-decoration-color:#075BC8}
    </article>
    <article class="courseSlide" data-slide="2" style="--slide-image:url('https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1500&q=85')">
     <div class="courseSlideCopy">
-     <div class="courseSlideEyebrow">03 / GIAO TIẾP NÂNG CAO</div>
      <h3>Đã có nền tảng nhưng vẫn chưa thể diễn đạt trôi chảy?</h3>
      <p class="courseSlideLead">Phát triển khả năng diễn đạt linh hoạt, kể chuyện, trình bày và trao đổi những chủ đề chuyên sâu.</p>
      <div class="coursePainPoints">
@@ -1888,7 +1927,6 @@ a{text-decoration-color:#075BC8}
    </article>
    <article class="courseSlide" data-slide="3" style="--slide-image:url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1500&q=85')">
     <div class="courseSlideCopy">
-     <div class="courseSlideEyebrow">04 / GIAO TIẾP HSK & HSKK</div>
      <h3>Cần chứng chỉ nhưng cũng muốn sử dụng được tiếng Trung?</h3>
      <p class="courseSlideLead">Kết hợp củng cố kiến thức, luyện kỹ năng làm bài và thực hành giao tiếp theo mục tiêu.</p>
      <div class="coursePainPoints">
@@ -1902,7 +1940,6 @@ a{text-decoration-color:#075BC8}
    </article>
    <article class="courseSlide" data-slide="4" style="--slide-image:url('https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1500&q=85')">
     <div class="courseSlideCopy">
-     <div class="courseSlideEyebrow">05 / TIẾNG TRUNG TRẺ EM</div>
      <h3>Cho trẻ làm quen tiếng Trung một cách tự nhiên và vui vẻ.</h3>
      <p class="courseSlideLead">Hoạt động trực quan, tương tác và phù hợp với từng độ tuổi để xây nền tảng nghe – nói.</p>
      <div class="coursePainPoints">
