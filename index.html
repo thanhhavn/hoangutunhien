@@ -1445,6 +1445,99 @@ a{text-decoration-color:#075BC8}
 }
 
 </style>
+
+<style id="about-banner-clean-mobile-final">
+/* Clean banner surface: remove decorative yellow frame and keep a calm, uncluttered canvas */
+#aboutBannerCarousel.aboutBannerCarousel{
+  background:#F7F8F5 !important;
+  border:0 !important;
+  outline:0 !important;
+  box-shadow:none !important;
+  overflow:hidden !important;
+}
+#aboutBannerCarousel .aboutBannerTrack,
+#aboutBannerCarousel .aboutBannerSlide{
+  background:#F7F8F5 !important;
+  border:0 !important;
+  outline:0 !important;
+  box-shadow:none !important;
+}
+#aboutBannerCarousel .aboutBannerImage{
+  border:0 !important;
+  outline:0 !important;
+}
+@media(max-width:760px){
+  #aboutBannerCarousel.aboutBannerCarousel{
+    width:100% !important; max-width:100% !important;
+    margin:0 !important; border-radius:0 !important;
+    min-height:520px !important; height:520px !important;
+    background:#F7F8F5 !important;
+  }
+  #aboutBannerCarousel .aboutBannerTrack,
+  #aboutBannerCarousel .aboutBannerSlide{
+    min-height:520px !important; height:520px !important;
+    border-radius:0 !important; background:#F7F8F5 !important;
+  }
+  #aboutBannerCarousel .aboutBannerSlide.is-active{
+    display:flex !important; align-items:flex-start !important;
+  }
+  /* Let the Chinese learners span the right side, softened behind the text */
+  #aboutBannerCarousel .aboutBannerImage{
+    left:0 !important; right:0 !important; top:0 !important; bottom:0 !important;
+    width:100% !important; height:100% !important;
+    object-fit:cover !important; object-position:70% center !important;
+    opacity:.38 !important; filter:saturate(.88) contrast(.96) !important;
+    transform:none !important;
+  }
+  #aboutBannerCarousel .aboutBannerShade{
+    background:linear-gradient(90deg,
+      rgba(247,248,245,.99) 0%,
+      rgba(247,248,245,.94) 38%,
+      rgba(247,248,245,.76) 66%,
+      rgba(247,248,245,.48) 100%) !important;
+  }
+  #aboutBannerCarousel .aboutBannerCopy{
+    width:calc(100% - 76px) !important; max-width:560px !important;
+    margin:0 0 0 24px !important; padding:76px 0 100px !important;
+    align-self:flex-start !important;
+  }
+  #aboutBannerCarousel .aboutBannerCopy h1{
+    max-width:100% !important; color:#075BC8 !important;
+    font-size:clamp(27px,7.2vw,36px) !important;
+    font-weight:800 !important; line-height:1.22 !important;
+    letter-spacing:-.45px !important; text-shadow:none !important;
+    margin:0 0 18px !important;
+  }
+  #aboutBannerCarousel .aboutBannerCopy p{
+    max-width:100% !important; color:#075BC8 !important;
+    font-family:'Manrope','Be Vietnam Pro',sans-serif !important;
+    font-size:clamp(16px,4.5vw,20px) !important;
+    font-weight:700 !important; line-height:1.5 !important;
+    text-shadow:none !important;
+  }
+  #aboutBannerCarousel .aboutBannerArrow{
+    top:auto !important; bottom:24px !important;
+    width:42px !important; height:52px !important;
+  }
+  #aboutBannerCarousel .aboutBannerPrev{left:10px !important}
+  #aboutBannerCarousel .aboutBannerNext{right:10px !important}
+  #aboutBannerCarousel .aboutBannerArrow::before{
+    width:19px !important; height:19px !important;
+    border-color:rgba(7,91,200,.7) !important;
+  }
+  #aboutBannerCarousel .aboutBannerControls{bottom:40px !important}
+  #aboutBannerCarousel .aboutBannerDot{background:rgba(7,91,200,.22) !important}
+  #aboutBannerCarousel .aboutBannerDot.is-active{background:#FFC928 !important}
+}
+@media(max-width:390px){
+  #aboutBannerCarousel.aboutBannerCarousel,
+  #aboutBannerCarousel .aboutBannerTrack,
+  #aboutBannerCarousel .aboutBannerSlide{min-height:490px !important;height:490px !important}
+  #aboutBannerCarousel .aboutBannerCopy{width:calc(100% - 68px) !important;margin-left:22px !important;padding-top:68px !important}
+  #aboutBannerCarousel .aboutBannerCopy h1{font-size:27px !important}
+}
+</style>
+
 </head>
 <body>
 <div class="topline">
