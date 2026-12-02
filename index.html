@@ -1205,6 +1205,246 @@ a{text-decoration-color:#075BC8}
 }
 
 </style>
+<style id="about-two-new-banner-slides">
+
+/* Two additional About carousel slides are complete graphic banners */
+#aboutBannerCarousel .aboutBannerSlide:has(.aboutBannerGraphic) .aboutBannerShade,
+#aboutBannerCarousel .aboutBannerSlide:has(.aboutBannerGraphic) .aboutBannerCopy{
+  display:none !important;
+}
+#aboutBannerCarousel .aboutBannerGraphic{
+  width:100% !important;height:100% !important;
+  object-fit:cover !important;object-position:center center !important;
+}
+.aboutMainHeading{
+  margin:30px auto 24px !important;
+  text-align:center !important;
+  color:#075BC8 !important;
+  font-size:clamp(25px,3vw,36px) !important;
+  line-height:1.2 !important;
+  font-weight:850 !important;
+}
+@media(max-width:760px){
+  .aboutMainHeading{margin:22px auto 18px !important;font-size:26px !important}
+}
+
+</style>
+<style id="unified-about-banner-style">
+
+/* Unified About carousel: clean blue-and-yellow educational banner system */
+#aboutBannerCarousel{
+  width:min(1400px,calc(100% - 36px)) !important;
+  margin:12px auto 0 !important;
+  min-height:480px !important;
+  border-radius:18px !important;
+  overflow:hidden !important;
+  background:#F8F7F1 !important;
+  box-shadow:0 16px 38px rgba(7,45,112,.16) !important;
+}
+#aboutBannerCarousel .aboutBannerTrack,
+#aboutBannerCarousel .aboutBannerSlide{
+  min-height:480px !important;
+  height:480px !important;
+}
+#aboutBannerCarousel .aboutBannerSlide:not(:has(.aboutBannerGraphic)){
+  display:none;
+  align-items:center !important;
+  background:linear-gradient(110deg,#F8F7F1 0%,#FFFFFF 58%,#EAF2FC 100%) !important;
+}
+#aboutBannerCarousel .aboutBannerSlide:not(:has(.aboutBannerGraphic)).is-active{
+  display:flex !important;
+}
+#aboutBannerCarousel .aboutBannerSlide:not(:has(.aboutBannerGraphic))::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  left:0;right:0;bottom:0;
+  height:24%;
+  background:#075BC8;
+  clip-path:polygon(0 35%,28% 0,58% 34%,100% 8%,100% 100%,0 100%);
+}
+#aboutBannerCarousel .aboutBannerSlide:not(:has(.aboutBannerGraphic))::after{
+  content:"";
+  position:absolute;
+  z-index:1;
+  left:0;top:0;bottom:0;
+  width:8px;
+  background:#FFC928;
+}
+#aboutBannerCarousel .aboutBannerSlide:not(:has(.aboutBannerGraphic)) .aboutBannerImage{
+  position:absolute !important;
+  inset:0 0 0 auto !important;
+  width:43% !important;
+  height:100% !important;
+  object-fit:cover !important;
+  object-position:center 38% !important;
+  z-index:0 !important;
+  border-left:8px solid #FFC928;
+  transform:none !important;
+}
+#aboutBannerCarousel .aboutBannerSlide:not(:has(.aboutBannerGraphic)) .aboutBannerShade{
+  z-index:1 !important;
+  inset:0 !important;
+  background:linear-gradient(90deg,
+    rgba(248,247,241,1) 0%,
+    rgba(248,247,241,.99) 48%,
+    rgba(248,247,241,.90) 55%,
+    rgba(248,247,241,0) 75%) !important;
+}
+#aboutBannerCarousel .aboutBannerSlide:not(:has(.aboutBannerGraphic)) .aboutBannerCopy{
+  position:relative !important;
+  z-index:2 !important;
+  width:62% !important;
+  max-width:none !important;
+  margin:0 !important;
+  padding:58px 4% 84px 7% !important;
+}
+#aboutBannerCarousel .aboutBannerSlide:not(:has(.aboutBannerGraphic)) .aboutBannerCount{
+  color:#075BC8 !important;
+  font-size:12px !important;
+  letter-spacing:2px !important;
+  margin-bottom:14px !important;
+}
+#aboutBannerCarousel .aboutBannerSlide:not(:has(.aboutBannerGraphic)) .aboutBannerCopy h1{
+  color:#073B91 !important;
+  max-width:720px !important;
+  font-size:clamp(30px,3.35vw,48px) !important;
+  font-weight:900 !important;
+  line-height:1.17 !important;
+  letter-spacing:-.6px !important;
+  text-shadow:none !important;
+  margin:0 0 20px !important;
+}
+#aboutBannerCarousel .aboutBannerSlide:not(:has(.aboutBannerGraphic)) .aboutBannerCopy p{
+  display:inline-block !important;
+  max-width:680px !important;
+  padding:11px 20px !important;
+  border-radius:8px !important;
+  background:#FFC928 !important;
+  color:#073B91 !important;
+  font-family:'Be Vietnam Pro',sans-serif !important;
+  font-style:normal !important;
+  font-size:clamp(16px,1.65vw,22px) !important;
+  font-weight:900 !important;
+  line-height:1.35 !important;
+  text-shadow:none !important;
+}
+#aboutBannerCarousel .aboutBannerSlide:has(.aboutBannerGraphic){
+  background:#F8F7F1 !important;
+}
+#aboutBannerCarousel .aboutBannerGraphic{
+  width:100% !important;
+  height:100% !important;
+  object-fit:contain !important;
+  object-position:center !important;
+  background:#F8F7F1 !important;
+}
+#aboutBannerCarousel .aboutBannerArrow{
+  z-index:5 !important;
+  background:rgba(7,75,180,.88) !important;
+  border:2px solid #fff !important;
+  box-shadow:0 3px 12px rgba(0,0,0,.18) !important;
+}
+#aboutBannerCarousel .aboutBannerArrow:hover{
+  background:#FFC928 !important;
+  color:#073B91 !important;
+}
+#aboutBannerCarousel .aboutBannerControls{
+  z-index:6 !important;
+  bottom:16px !important;
+}
+#aboutBannerCarousel .aboutBannerDot{background:rgba(7,75,180,.28) !important}
+#aboutBannerCarousel .aboutBannerDot.is-active{background:#FFC928 !important}
+@media(max-width:760px){
+  #aboutBannerCarousel{
+    width:calc(100% - 20px) !important;
+    min-height:420px !important;
+    border-radius:14px !important;
+  }
+  #aboutBannerCarousel .aboutBannerTrack,
+  #aboutBannerCarousel .aboutBannerSlide{
+    min-height:420px !important;
+    height:420px !important;
+  }
+  #aboutBannerCarousel .aboutBannerSlide:not(:has(.aboutBannerGraphic)){
+    align-items:flex-start !important;
+    background:#F8F7F1 !important;
+  }
+  #aboutBannerCarousel .aboutBannerSlide:not(:has(.aboutBannerGraphic)) .aboutBannerImage{
+    top:auto !important;
+    bottom:0 !important;
+    left:auto !important;
+    right:0 !important;
+    width:58% !important;
+    height:54% !important;
+    border-left:5px solid #FFC928 !important;
+    border-top:5px solid #FFC928 !important;
+    object-position:center 34% !important;
+  }
+  #aboutBannerCarousel .aboutBannerSlide:not(:has(.aboutBannerGraphic)) .aboutBannerShade{
+    background:linear-gradient(180deg,#F8F7F1 0%,rgba(248,247,241,.98) 42%,rgba(248,247,241,.1) 78%,rgba(7,91,200,.10) 100%) !important;
+  }
+  #aboutBannerCarousel .aboutBannerSlide:not(:has(.aboutBannerGraphic))::before{
+    height:20%;
+  }
+  #aboutBannerCarousel .aboutBannerSlide:not(:has(.aboutBannerGraphic)) .aboutBannerCopy{
+    width:100% !important;
+    padding:34px 24px 0 28px !important;
+  }
+  #aboutBannerCarousel .aboutBannerSlide:not(:has(.aboutBannerGraphic)) .aboutBannerCopy h1{
+    max-width:100% !important;
+    font-size:clamp(25px,6.3vw,34px) !important;
+    line-height:1.15 !important;
+    margin-bottom:12px !important;
+  }
+  #aboutBannerCarousel .aboutBannerSlide:not(:has(.aboutBannerGraphic)) .aboutBannerCopy p{
+    max-width:95% !important;
+    padding:8px 12px !important;
+    font-size:14px !important;
+    line-height:1.3 !important;
+  }
+  #aboutBannerCarousel .aboutBannerGraphic{
+    object-fit:contain !important;
+  }
+}
+@media(max-width:430px){
+  #aboutBannerCarousel,
+  #aboutBannerCarousel .aboutBannerTrack,
+  #aboutBannerCarousel .aboutBannerSlide{
+    min-height:400px !important;
+    height:400px !important;
+  }
+  #aboutBannerCarousel .aboutBannerSlide:not(:has(.aboutBannerGraphic)) .aboutBannerCopy{
+    padding:28px 18px 0 23px !important;
+  }
+  #aboutBannerCarousel .aboutBannerSlide:not(:has(.aboutBannerGraphic)) .aboutBannerCopy h1{
+    font-size:24px !important;
+  }
+}
+
+</style>
+<style id="normalize-two-message-banner-frames">
+
+/* Normalize the two illustrated message banners to the same frame as the carousel */
+#aboutBannerCarousel .aboutBannerSlide:has(.aboutBannerGraphic){
+  background:#F8F7F1 !important;
+}
+#aboutBannerCarousel .aboutBannerGraphic{
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  object-fit:cover !important;
+  object-position:center center !important;
+  background:#F8F7F1 !important;
+}
+@media(max-width:760px){
+  #aboutBannerCarousel .aboutBannerGraphic{
+    object-fit:cover !important;
+    object-position:center center !important;
+  }
+}
+
+</style>
 </head>
 <body>
 <div class="topline">
@@ -1549,6 +1789,7 @@ a{text-decoration-color:#075BC8}
     </div>
   </div>
   <div class="container aboutArticle">
+    <h2 class="aboutMainHeading">Về chúng tôi</h2>
     <div class="aboutOpening">
       <p data-about="intro1" data-vi-original="Trung Tâm Gia Sư Hoa Ngữ Tự Nhiên được thành lập với định hướng đào tạo tiếng Trung thực tiễn, giúp học viên từng bước xây dựng khả năng nghe, nói và giao tiếp tự nhiên trong đời sống, công việc và kinh doanh.">Trung Tâm Gia Sư Hoa Ngữ Tự Nhiên được thành lập với định hướng đào tạo tiếng Trung thực tiễn, giúp học viên từng bước xây dựng khả năng nghe, nói và giao tiếp tự nhiên trong đời sống, công việc và kinh doanh.</p>
       <p data-about="intro2" data-vi-original="Chúng tôi hiểu rằng, biết nhiều từ vựng hay nắm vững ngữ pháp chưa đồng nghĩa với việc có thể giao tiếp tốt. Không ít người đã học tiếng Trung trong thời gian dài nhưng vẫn gặp khó khăn khi diễn đạt ý tưởng, phản xạ chậm hoặc lúng túng khi đối thoại với người bản xứ.">Chúng tôi hiểu rằng, biết nhiều từ vựng hay nắm vững ngữ pháp chưa đồng nghĩa với việc có thể giao tiếp tốt. Không ít người đã học tiếng Trung trong thời gian dài nhưng vẫn gặp khó khăn khi diễn đạt ý tưởng, phản xạ chậm hoặc lúng túng khi đối thoại với người bản xứ.</p>
