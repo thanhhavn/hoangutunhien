@@ -1739,6 +1739,180 @@ a{text-decoration-color:#075BC8}
 }
 </style>
 
+<style id="homepage-arrows-match-about-banner">
+
+/* Match homepage hero navigation arrows to the About-page banner arrows */
+.slider-shell .slider-controls.banner-side-controls #prev,
+.slider-shell .slider-controls.banner-side-controls #next{
+  width:48px !important;
+  height:48px !important;
+  min-width:48px !important;
+  min-height:48px !important;
+  border:1px solid rgba(255,255,255,.72) !important;
+  border-radius:50% !important;
+  background:rgba(7,91,200,.58) !important;
+  color:#fff !important;
+  font-size:31px !important;
+  line-height:1 !important;
+  display:grid !important;
+  place-items:center !important;
+  box-shadow:0 3px 14px rgba(0,35,90,.18) !important;
+  backdrop-filter:blur(5px);
+  transition:background .2s ease,border-color .2s ease,transform .2s ease;
+}
+.slider-shell .slider-controls.banner-side-controls #prev:hover,
+.slider-shell .slider-controls.banner-side-controls #next:hover{
+  background:#075BC8 !important;
+  border-color:#fff !important;
+}
+@media(max-width:760px){
+  .slider-shell .slider-controls.banner-side-controls #prev,
+  .slider-shell .slider-controls.banner-side-controls #next{
+    width:36px !important;
+    height:36px !important;
+    min-width:36px !important;
+    min-height:36px !important;
+    font-size:24px !important;
+  }
+}
+
+</style>
+<style id="homepage-arrows-reference-chevron">
+
+/* Homepage banner arrows: match the user's reference — slim grey chevrons, no circle */
+.slider-shell .slider-controls.banner-side-controls #prev,
+.slider-shell .slider-controls.banner-side-controls #next{
+  width:72px !important;
+  height:112px !important;
+  min-width:72px !important;
+  min-height:112px !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  outline:0 !important;
+  background:transparent !important;
+  color:#a7a7a2 !important;
+  font-family:Arial,sans-serif !important;
+  font-size:76px !important;
+  font-weight:200 !important;
+  line-height:1 !important;
+  box-shadow:none !important;
+  backdrop-filter:none !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  opacity:.9;
+  transition:color .18s ease,opacity .18s ease;
+}
+.slider-shell .slider-controls.banner-side-controls #prev:hover,
+.slider-shell .slider-controls.banner-side-controls #next:hover{
+  background:transparent !important;
+  border:0 !important;
+  color:#075BC8 !important;
+  opacity:1;
+}
+@media(max-width:760px){
+  .slider-shell .slider-controls.banner-side-controls #prev,
+  .slider-shell .slider-controls.banner-side-controls #next{
+    width:42px !important;
+    height:76px !important;
+    min-width:42px !important;
+    min-height:76px !important;
+    font-size:56px !important;
+  }
+}
+
+</style>
+<style id="course-banner-white-chevron-arrows">
+
+/* Course/home banner arrows: change blue circular buttons to clean white chevrons */
+.courseMenuPage .banner-side-controls .round{
+  width:64px !important;
+  height:88px !important;
+  min-width:64px !important;
+  min-height:88px !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  color:#fff !important;
+  font-family:Arial,sans-serif !important;
+  font-size:72px !important;
+  font-weight:200 !important;
+  line-height:1 !important;
+  box-shadow:none !important;
+  text-shadow:0 1px 7px rgba(0,35,90,.35) !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+}
+.courseMenuPage .banner-side-controls .round:hover,
+.courseMenuPage .banner-side-controls .round:focus-visible{
+  background:transparent !important;
+  color:#fff !important;
+  border:0 !important;
+  box-shadow:none !important;
+  transform:scale(1.06);
+}
+@media(max-width:760px){
+  .courseMenuPage .banner-side-controls .round{
+    width:42px !important;
+    height:66px !important;
+    min-width:42px !important;
+    min-height:66px !important;
+    font-size:54px !important;
+  }
+}
+
+</style>
+<style id="homepage-course-carousel-slim-grey-arrows">
+
+/* Homepage main course banner arrows: match the supplied slim grey chevron sample */
+.courseCarousel .courseCarouselArrowSide{
+  width:72px !important;
+  height:112px !important;
+  min-width:72px !important;
+  min-height:112px !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  color:#a7a7a2 !important;
+  font-family:Arial,sans-serif !important;
+  font-size:78px !important;
+  font-weight:200 !important;
+  line-height:1 !important;
+  box-shadow:none !important;
+  backdrop-filter:none !important;
+  text-shadow:none !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  opacity:.95 !important;
+  transition:color .18s ease,opacity .18s ease !important;
+}
+.courseCarousel .courseCarouselArrowSide:hover,
+.courseCarousel .courseCarouselArrowSide:focus-visible{
+  background:transparent !important;
+  color:#7f8fa6 !important;
+  border:0 !important;
+  box-shadow:none !important;
+  transform:translateY(-50%) !important;
+  opacity:1 !important;
+}
+.courseCarousel .courseCarouselArrowPrev{left:16px !important}
+.courseCarousel .courseCarouselArrowNext{right:16px !important}
+@media(max-width:760px){
+  .courseCarousel .courseCarouselArrowSide{
+    width:42px !important;height:76px !important;
+    min-width:42px !important;min-height:76px !important;
+    font-size:56px !important;
+  }
+  .courseCarousel .courseCarouselArrowPrev{left:5px !important}
+  .courseCarousel .courseCarouselArrowNext{right:5px !important}
+}
+
+</style>
 </head>
 <body>
 <div class="topline">
