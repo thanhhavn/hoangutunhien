@@ -1702,7 +1702,6 @@ a{text-decoration-color:#075BC8}
 <div class="topline">
   <div class="container utilityInner">
     <div class="topbarLanguages" aria-label="Chuyển đổi ngôn ngữ">
-      <button type="button" class="topbarFlag topbarFlagComing" title="Phiên bản tiếng Trung đang được phát triển" aria-label="Tiếng Trung, sắp ra mắt" disabled>🇨🇳</button>
       <button type="button" class="topbarFlag" data-lang="en" title="English" aria-label="English">🇬🇧</button>
       <button type="button" class="topbarFlag active" data-lang="vi" title="Tiếng Việt" aria-label="Tiếng Việt">🇻🇳</button>
     </div>
@@ -3134,29 +3133,43 @@ document.addEventListener('click', (event) => {
 \n
 <script id="header-search-expand">
 (function(){
- const form=document.getElementById('siteSearch');
- const input=document.getElementById('siteSearchInput');
- const button=form?.querySelector('button[type="submit"]');
- if(!form||!input||!button)return;
- button.addEventListener('click',function(event){
-   if(!form.classList.contains('is-open')){
-     event.preventDefault();
-     form.classList.add('is-open');
-     window.setTimeout(()=>input.focus(),30);
-   }
- });
- document.addEventListener('keydown',function(event){
-   if(event.key==='Escape'&&form.classList.contains('is-open')){
-     form.classList.remove('is-open');
-     input.value='';
-     document.getElementById('searchResults')?.classList.remove('open');
-   }
- });
- document.addEventListener('click',function(event){
-   if(!form.contains(event.target)&&!form.querySelector('#searchResults')?.contains(event.target)){
-     if(!input.value.trim())form.classList.remove('is-open');
-   }
- });
+  const form=document.getElementById('siteSearch');
+  const input=document.getElementById('siteSearchInput');
+  const button=form?.querySelector('button[type="submit"]');
+  const panel=document.getElementById('searchResults');
+  if(!form||!input||!button)return;
+
+  function openSearch(){
+    form.classList.add('is-open');
+    window.setTimeout(()=>input.focus(),30);
+  }
+  function closeSearch(){
+    form.classList.remove('is-open');
+    if(panel){panel.classList.remove('open');panel.innerHTML='';}
+    input.value='';
+  }
+
+  button.addEventListener('click',function(event){
+    if(!form.classList.contains('is-open')){
+      event.preventDefault();
+      openSearch();
+    }else{
+      event.preventDefault();
+      closeSearch();
+    }
+  });
+
+  document.addEventListener('keydown',function(event){
+    if(event.key==='Escape'&&form.classList.contains('is-open')){
+      closeSearch();
+    }
+  });
+
+  document.addEventListener('click',function(event){
+    if(form.classList.contains('is-open')&&!form.contains(event.target)){
+      closeSearch();
+    }
+  });
 })();
 </script>
 
