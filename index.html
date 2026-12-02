@@ -1538,6 +1538,107 @@ a{text-decoration-color:#075BC8}
 }
 </style>
 
+
+<style id="mobile-about-banner-clean-redesign">
+/* Mobile-only cleanup: remove decorative gold frame and create a calm, readable banner */
+@media (max-width:760px){
+  #aboutBannerCarousel.aboutBannerCarousel{
+    width:100vw !important; max-width:100vw !important;
+    margin:0 calc(50% - 50vw) !important;
+    min-height:500px !important; height:500px !important;
+    border:0 !important; outline:0 !important;
+    border-radius:0 !important; box-shadow:none !important;
+    background:#F8F7F2 !important; overflow:hidden !important;
+  }
+  #aboutBannerCarousel .aboutBannerTrack,
+  #aboutBannerCarousel .aboutBannerSlide{
+    min-height:500px !important; height:500px !important;
+    border:0 !important; border-radius:0 !important;
+    background:#F8F7F2 !important; overflow:hidden !important;
+  }
+  #aboutBannerCarousel .aboutBannerSlide::before,
+  #aboutBannerCarousel .aboutBannerSlide::after,
+  #aboutBannerCarousel::before,
+  #aboutBannerCarousel::after{
+    content:none !important; display:none !important;
+    border:0 !important; box-shadow:none !important;
+  }
+  #aboutBannerCarousel .aboutBannerImage{
+    position:absolute !important; inset:0 !important;
+    width:100% !important; height:100% !important;
+    object-fit:cover !important; object-position:center center !important;
+    opacity:.22 !important; filter:saturate(.78) contrast(.94) !important;
+    transform:none !important; z-index:-2 !important;
+  }
+  #aboutBannerCarousel .aboutBannerShade{
+    position:absolute !important; inset:0 !important; z-index:-1 !important;
+    background:linear-gradient(180deg,
+      rgba(248,247,242,.98) 0%,
+      rgba(248,247,242,.94) 43%,
+      rgba(248,247,242,.72) 72%,
+      rgba(248,247,242,.54) 100%) !important;
+  }
+  #aboutBannerCarousel .aboutBannerSlide.is-active{
+    display:flex !important; align-items:flex-start !important;
+  }
+  #aboutBannerCarousel .aboutBannerCopy{
+    position:relative !important; z-index:2 !important;
+    width:100% !important; max-width:none !important;
+    margin:0 !important; padding:54px 28px 110px !important;
+    box-sizing:border-box !important;
+  }
+  #aboutBannerCarousel .aboutBannerCopy h1{
+    max-width:100% !important; margin:0 0 18px !important;
+    color:#064FA8 !important; font-family:'Manrope','Be Vietnam Pro',sans-serif !important;
+    font-size:clamp(25px,6.4vw,32px) !important;
+    line-height:1.22 !important; letter-spacing:-.55px !important;
+    font-weight:800 !important; text-transform:uppercase !important;
+    text-shadow:none !important; text-wrap:balance !important;
+  }
+  #aboutBannerCarousel .aboutBannerCopy p{
+    display:inline-block !important; max-width:100% !important;
+    margin:0 !important; padding:12px 16px !important;
+    border-radius:12px !important; box-sizing:border-box !important;
+    background:#FFC928 !important; color:#064FA8 !important;
+    font-family:'Manrope','Be Vietnam Pro',sans-serif !important;
+    font-size:clamp(15px,4.1vw,18px) !important;
+    font-style:normal !important; font-weight:800 !important;
+    line-height:1.35 !important; letter-spacing:0 !important;
+    text-shadow:none !important;
+  }
+  #aboutBannerCarousel .aboutBannerArrow{
+    top:auto !important; bottom:72px !important;
+    width:38px !important; height:46px !important;
+    background:rgba(255,255,255,.82) !important;
+    border:1px solid rgba(6,79,168,.12) !important;
+    border-radius:12px !important; opacity:.9 !important;
+    box-shadow:0 3px 12px rgba(20,50,90,.08) !important;
+    transform:none !important;
+  }
+  #aboutBannerCarousel .aboutBannerArrow::before{
+    width:17px !important; height:17px !important;
+    border-color:#075BC8 !important; filter:none !important;
+  }
+  #aboutBannerCarousel .aboutBannerPrev{left:14px !important}
+  #aboutBannerCarousel .aboutBannerNext{right:14px !important}
+  #aboutBannerCarousel .aboutBannerControls{
+    bottom:24px !important; left:50% !important;
+    padding:8px 12px !important; border-radius:30px !important;
+    background:rgba(255,255,255,.78) !important;
+    backdrop-filter:blur(8px) !important;
+  }
+  #aboutBannerCarousel .aboutBannerDot{background:rgba(7,91,200,.24) !important}
+  #aboutBannerCarousel .aboutBannerDot.is-active{background:#FFC928 !important}
+}
+@media(max-width:390px){
+  #aboutBannerCarousel.aboutBannerCarousel,
+  #aboutBannerCarousel .aboutBannerTrack,
+  #aboutBannerCarousel .aboutBannerSlide{min-height:470px !important;height:470px !important}
+  #aboutBannerCarousel .aboutBannerCopy{padding:44px 22px 100px !important}
+  #aboutBannerCarousel .aboutBannerCopy h1{font-size:25px !important}
+}
+</style>
+
 </head>
 <body>
 <div class="topline">
