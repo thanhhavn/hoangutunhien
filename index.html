@@ -2689,5 +2689,30 @@ document.addEventListener('click', (event) => {
 })();
 </script>
 
+
+<script id="about-menu-open-at-page-top">
+(function(){
+  function openAboutAtTop(){
+    var aboutLink = document.querySelector('.navlinks a[href="#about"]');
+    if(!aboutLink) return;
+    aboutLink.addEventListener('click', function(event){
+      event.preventDefault();
+      document.body.classList.remove('course-only');
+      document.body.classList.add('about-only');
+      if(window.location.hash !== '#about'){
+        history.pushState(null, '', '#about');
+      }
+      document.getElementById('navlinks')?.classList.remove('show');
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', openAboutAtTop);
+  }else{
+    openAboutAtTop();
+  }
+})();
+</script>
+
 </body>
 </html>
