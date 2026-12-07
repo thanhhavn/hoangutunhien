@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ENGLISH CONVERSATION – A FUN PHOTO SESSION">
+<title>ENGLISH CONVERSATION – A FUN PHOTO SESSION</title>
+<style>
+:root{--ink:#172334;--muted:#5d6878;--line:#dbe3ec;--blue:#155eef;--pale:#f3f7fc;--green:#137547;--gold:#fff7e6}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f9;color:var(--ink);font:16px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{max-width:900px;margin:auto;padding:16px}
+header{background:linear-gradient(135deg,#12365b,#175cd3);color:white;padding:27px 23px;border-radius:18px;margin:4px 0 18px}
+.kicker{font-size:13px;letter-spacing:.09em;font-weight:800;opacity:.9}
+h1{font-size:clamp(27px,5vw,38px);line-height:1.18;margin:9px 0}
+header p{margin:9px 0 0;color:#e6efff}
+.notice{background:var(--gold);border:1px solid #f2d28a;border-radius:12px;padding:13px 15px;margin:14px 0 22px}
+h2{font-size:23px;line-height:1.25;margin:28px 0 12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;margin:14px 0;box-shadow:0 2px 8px #17233408}
+.role{font-size:13px;font-weight:900;letter-spacing:.07em;margin-bottom:9px;color:var(--blue)}
+.role.staff{color:var(--green)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 8px}
+.meaning-controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.meaning-toggle{background:#eaf7ef;color:#12633a;border:1px solid #b7e1c5}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:999px;padding:9px 13px;font-size:14px;font-weight:750;display:inline-flex;align-items:center;gap:6px}
+.primary{background:var(--blue);color:white}
+.secondary{background:#eaf1ff;color:#174ea6;border:1px solid #c7d7fe}
+.audio-word{background:#eaf7ef;color:#12633a;border:1px solid #b7e1c5;border-radius:999px;padding:4px 9px;font-size:12px;white-space:nowrap}
+.translation{margin:12px 0 2px}
+.chinese{color:var(--muted);margin:3px 0 12px}
+.hidden-english{display:none;border-left:4px solid var(--blue);background:var(--pale);padding:12px 13px;border-radius:8px;margin:12px 0}
+.hidden-english.show{display:block}
+.sentence{font-size:22px;font-weight:800;line-height:1.4;margin:0}
+.small-label{font-size:13px;color:#344054;font-weight:850;text-transform:uppercase;letter-spacing:.045em;margin-bottom:7px}
+h3{font-size:17px;margin:18px 0 8px}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:14px}
+th,td{text-align:left;border:1px solid var(--line);padding:8px;vertical-align:middle}
+th{background:var(--pale)}
+td:first-child{min-width:120px}
+.vocab-en{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:650}
+.explain{background:#f7f9fc;border-radius:10px;padding:11px 13px;margin-top:9px}
+.explain p{margin:5px 0}
+.practice .card{box-shadow:none}
+.status{font-size:13px;color:var(--muted);margin-top:7px}
+footer{font-size:13px;color:var(--muted);padding:22px 2px}
+@media(max-width:560px){main{padding:10px}.card{padding:13px}.sentence{font-size:19px}table{font-size:12px}th,td{padding:6px}td:first-child{min-width:0}.audio-word{font-size:11px;padding:4px 6px}}
+
+/* Audience-specific layout */
+body.role-en .chinese, body.role-en .translation {display:block}
+body.role-en .translation,body.role-en .chinese{display:none!important} body.role-en table td:nth-child(2),body.role-en table td:nth-child(3),body.role-en table th:nth-child(2),body.role-en table th:nth-child(3){display:none} body.role-en .explain p:nth-child(2),body.role-en .explain p:nth-child(3){display:none} body.role-en .explain p:nth-child(1){display:block} body.role-en .role{letter-spacing:.02em}
+
+body.role-en .target-meaning{display:table-cell} body.role-en table th:nth-child(4){display:table-cell}
+body.role-en table td:nth-child(2),body.role-en table td:nth-child(3),body.role-en table th:nth-child(2),body.role-en table th:nth-child(3){display:none}
+
+#phraseTable th:nth-child(2),#phraseTable td:nth-child(2){display:table-cell!important}
+#phraseTable th:nth-child(3),#phraseTable td:nth-child(3){display:table-cell!important}
+
+.target-meaning-line{display:block!important}
+.meaning-text{display:none;margin:8px 0 0;padding:10px 12px;background:#f0faf5;border-radius:8px}.meaning-text.show{display:block}.meaning-toggle{margin-left:0;background:#eaf7ef!important;color:#17633a!important;border:1px solid #b7e1c5!important}.unused-meaning{display:none!important}
+
+body.role-vi .unused-meaning, body.role-vi .chinese {display:none!important}
+body.role-vi table td:nth-child(3), body.role-vi table th:nth-child(3){display:none!important}
+#dialogues table th:nth-child(n+3), #dialogues table td:nth-child(n+3) {display:none!important}
+#phraseTable th:nth-child(2), #phraseTable td:nth-child(2), #phraseTable th:nth-child(3), #phraseTable td:nth-child(3) {display:table-cell!important}
+.target-meaning-line {display:block!important}
+.meaning-text{display:none;margin:8px 0 0;padding:10px 12px;background:#f0faf5;border-radius:8px}.meaning-text.show{display:block}.meaning-toggle{margin-left:0;background:#eaf7ef!important;color:#17633a!important;border:1px solid #b7e1c5!important}
+
+.back-wrap{max-width:1100px;margin:18px auto 0;padding:0 18px}.back-link{display:inline-flex;align-items:center;gap:9px;padding:11px 17px;border:1px solid #cbd8ee;border-radius:999px;background:#fff;color:#155eef;font-weight:800;text-decoration:none;box-shadow:0 3px 10px #1723340a;transition:background .2s,transform .2s}.back-link:hover{background:#edf4ff;transform:translateY(-1px)}.back-link:focus-visible{outline:3px solid #9bbcff;outline-offset:3px}@media(max-width:600px){.back-wrap{margin-top:12px;padding:0 14px}.back-link{font-size:14px;padding:10px 14px}}
+
+/* Harmonious study highlights */
+:root{--accent-coral:#f08a5d;--accent-teal:#168b8b;--soft-blue:#edf4ff;--soft-mint:#eaf8f1;--soft-peach:#fff2e9}
+body{background:linear-gradient(180deg,#f4f7fc 0%,#fbfcff 44%,#f5f8fc 100%)}
+header{box-shadow:0 12px 28px rgba(21,94,239,.13);border:1px solid rgba(255,255,255,.3)}
+.notice{background:linear-gradient(135deg,#fff8e8,#fff3dc);border:1px solid #f6d28b;box-shadow:0 4px 12px rgba(190,135,28,.06)}
+h2{border-left:5px solid var(--accent-teal);padding:8px 0 8px 13px;background:linear-gradient(90deg,#e9f8f5 0%,rgba(233,248,245,0) 92%);border-radius:0 10px 10px 0}
+.card{border:1px solid #dce7f6;box-shadow:0 5px 16px rgba(23,35,52,.045);transition:box-shadow .2s,border-color .2s}
+.card:hover{border-color:#b9cff9;box-shadow:0 8px 20px rgba(21,94,239,.08)}
+.role{display:inline-block;padding:4px 10px;border-radius:7px;background:#eaf1ff;color:#155eef}
+.role.staff{background:#e8f7ef;color:#137547}
+.small-label{display:inline-block;background:#fff0e6;color:#a94c22;border-radius:7px;padding:4px 9px;margin:2px 0 9px;letter-spacing:.02em}
+.target-meaning-line{background:#f0faf5;border-left:4px solid #54b78b;border-radius:8px;padding:10px 12px}
+h3{color:#2453a6}
+th{background:#eaf2ff;color:#214b91}
+tr:nth-child(even) td{background:#fbfdff}
+.explain{background:linear-gradient(135deg,#f0f8ff,#f0faf5);border:1px solid #e1eee9}
+.hidden-english.show{background:#edf4ff;border-left-color:#f08a5d}
+.btn.primary{background:linear-gradient(135deg,#155eef,#397cf6);box-shadow:0 3px 8px rgba(21,94,239,.15)}
+.btn.secondary{background:#edf3ff;border-color:#c9d9ff}
+.audio-word{background:#eaf8f1;border-color:#b8e4cd;color:#137547}
+.back-link{background:#fff5ed;border-color:#f7d2bd;color:#a94c22}
+@media(max-width:560px){h2{font-size:21px}.target-meaning-line{padding:9px 10px}}
+
+
+/* Per-sentence voice recording controls */
+.recording-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 4px}
+.recording-tools .btn{font-size:13px;padding:8px 11px}
+.record-start{background:#fff4e8;color:#9a4b16;border:1px solid #f3c99e}
+.record-stop{background:#fff0f0;color:#b42318;border:1px solid #f3b6b6}
+.record-play{background:#eaf7ef;color:#137547;border:1px solid #b7e1c5}
+.record-download{background:#eef4ff;color:#174ea6;border:1px solid #c7d7fe}\n.record-delete{background:#fef3f2;color:#111111;border:1px solid #fecdca}
+.record-status{font-size:12px;color:var(--muted);width:100%;margin:0 2px}
+.recording-tools button:disabled{opacity:.45;cursor:not-allowed}
+
+.meaning-audio{background:#eaf7ef!important;color:#17633a!important;border:1px solid #b7e1c5!important;border-radius:999px!important;min-width:42px;justify-content:center;padding:9px 12px}
+.recording-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 4px}
+.recording-tools .btn{font-size:13px;padding:8px 11px}
+.record-start{background:#fff4e8;color:#9a4b16;border:1px solid #f3c99e}
+.record-stop{background:#fff0f0;color:#b42318;border:1px solid #f3b6b6}
+.record-play{background:#eaf7ef;color:#137547;border:1px solid #b7e1c5}
+.record-download{background:#eef4ff;color:#174ea6;border:1px solid #c7d7fe}
+.record-delete{background:#fef3f2;color:#111;border:1px solid #fecdca}
+.record-status{font-size:12px;color:var(--muted);width:100%;margin:0 2px}
+.recording-tools button:disabled{opacity:.45;cursor:not-allowed}
+.meaning-toggle{background:#eaf7ef;color:#17633a;border:1px solid #b7e1c5}
+.meaning-text{display:none;margin:8px 0 0;padding:10px 12px;background:#f0faf5;border-radius:8px}
+.meaning-text.show{display:block}
+</style>
+</head>
+<body class="role-en">
+<div class="back-wrap"><a class="back-link" href="./" aria-label="← Back to Lessons">← Back to Lessons</a></div>
+<main>
+<header><div class="kicker">ENGLISH PRACTICE</div><h1>ENGLISH CONVERSATION – A FUN PHOTO SESSION</h1><p>A short, lively conversation during a photo session.</p></header>
+<div class="notice"><strong>How to study:</strong> English sentences are hidden at first. Select “Show English sentence” to reveal each line, or select the speaker button to hear American English pronunciation. Record your own voice, play it back, download it, or delete it for each sentence.</div>
+<h2>Part 1. Dialogue and sentence-by-sentence listening</h2>
+<div id="dialogues"></div>
+<h2>Part 2. Important vocabulary and useful expressions</h2>
+<table id="vocabTable"></table>
+<table id="phraseTable"></table>
+<h2>Part 3. Practise the full conversation</h2>
+<p><strong>Practice: Listen to each sentence, repeat it aloud, then try speaking without looking at the English text.</strong></p>
+<div id="fullRoleplay"></div>
+<footer><strong>ENGLISH CONVERSATION – A FUN PHOTO SESSION</strong><br>Study tip: Listen to each sentence two or three times, repeat aloud, and practise the conversation with a partner.</footer>
+</main>
+<script>
+const DATA = [{"role": "SPEAKER", "en": "There you go.", "grammar_en": "A natural phrase used when handing something to someone.", "vocab": [["there you go", "Used when giving or handing something to another person."]], "part": 1}, {"role": "SPEAKER", "en": "Thank you.", "grammar_en": "A polite expression used to show gratitude.", "vocab": [["thank you", "A common and polite way to express thanks."]], "part": 1}, {"role": "SPEAKER", "en": "What are you doing?", "grammar_en": "A question used to ask about an action happening now.", "vocab": [["what are you doing", "The present continuous asks about an action in progress."]], "part": 1}, {"role": "SPEAKER", "en": "Sorry ma’am.", "grammar_en": "A polite apology addressed to a woman.", "vocab": [["ma’am", "A respectful way to address a woman."]], "part": 1}, {"role": "SPEAKER", "en": "Here you go.", "grammar_en": "A natural expression used when giving something to someone.", "vocab": [["here you go", "Used when passing or presenting something to another person."]], "part": 1}, {"role": "SPEAKER", "en": "Yep, over there.", "grammar_en": "An informal way to confirm and point out a location.", "vocab": [["over there", "Refers to a place at some distance from the speaker."]], "part": 1}, {"role": "SPEAKER", "en": "Try this angle—", "grammar_en": "A suggestion to test a different position or viewpoint.", "vocab": [["angle", "The position or viewpoint used for a photograph."]], "part": 1}, {"role": "SPEAKER", "en": "Don’t you EVER do that again.", "grammar_en": "A very strong warning telling someone not to repeat an action.", "vocab": [["ever", "In this sentence, EVER adds strong emphasis to the warning."]], "part": 1}, {"role": "SPEAKER", "en": "Oh, oh, wait, wait, wait…", "grammar_en": "An urgent way to ask someone to pause immediately.", "vocab": [["wait", "Repeated to make the request sound urgent."]], "part": 1}, {"role": "SPEAKER", "en": "Try this.", "grammar_en": "A short, natural suggestion to test or use something.", "vocab": [["try", "A verb used to suggest testing or using something."]], "part": 1}, {"role": "SPEAKER", "en": "Oh, that’s perfect.", "grammar_en": "An enthusiastic way to show approval or satisfaction.", "vocab": [["perfect", "Means exactly right or as good as needed."]], "part": 1}];
+const PHRASES = [["There you go.", "A natural phrase used when handing something to someone."], ["Thank you.", "A polite expression used to show gratitude."], ["What are you doing?", "A question used to ask about an action happening now."], ["Sorry ma’am.", "A polite apology addressed to a woman."], ["Here you go.", "A natural expression used when giving something to someone."], ["Yep, over there.", "An informal way to confirm and point out a location."], ["Try this angle—", "A suggestion to test a different position or viewpoint."], ["Don’t you EVER do that again.", "A very strong warning telling someone not to repeat an action."], ["Oh, oh, wait, wait, wait…", "An urgent way to ask someone to pause immediately."], ["Try this.", "A short, natural suggestion to test or use something."], ["Oh, that’s perfect.", "An enthusiastic way to show approval or satisfaction."]];
+const LANG = "en";
+const UI = {"title": "ENGLISH CONVERSATION – A FUN PHOTO SESSION", "subtitle": "A short, lively conversation during a photo session.", "back": "← Back to Lessons", "how": "How to study:", "howtext": "English sentences are hidden at first. Reveal each line, listen to the pronunciation, and record your own voice.", "part1": "1. Dialogue and sentence-by-sentence practice", "part2": "Useful vocabulary and expressions", "part3": "Practise the full conversation", "tip": "Practice tip: Listen to each sentence, repeat it aloud, and then try saying it without looking at the English sentence.", "role_w": "SPEAKER", "role_m": "SPEAKER", "line": "Sentence", "show": "👁 Show English sentence", "hide": "🙈 Hide English sentence", "listen": "🔊 Listen to sentence", "meaning": "Translation", "meaningToggle": "👁 Show translation", "meaningHide": "🙈 Hide translation", "vocab": "Vocabulary in this sentence", "vhead": "English word / phrase", "vmeaning": "Meaning", "phrase": "Key expression:", "grammar": "Note:", "record": "🎙 Record my voice", "stop": "⏹ Stop recording", "again": "🎙 Record again", "play": "▶ Play my recording", "download": "⬇ Download recording", "delete": "🗑 Delete recording", "empty": "No recording yet.", "recording": "Recording… Please speak now.", "saving": "Saving recording…", "ready": "Recording saved. You can play, download, or record again.", "deleted": "Recording deleted.", "permission": "Please allow microphone access in your browser settings.", "unsupported": "This browser does not support audio recording.", "failed": "Could not record. Please check your microphone and try again.", "confirm": "Delete this recording?", "audioError": "Text-to-speech is not supported in this browser.", "phraseHead": "English expression", "phraseDesc": "Meaning", "listenHead": "Listen", "footer": "Review the 11 sentences regularly. Listen, repeat, and practise speaking naturally.", "role_s": "SPEAKER"};
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function roleName(role){return role==="SPEAKER"?UI.role_s:role==="WOMAN"?UI.role_w:UI.role_m;}
+function say(text,langCode="en-US"){
+ if(!("speechSynthesis" in window)){alert(UI.audioError);return;}
+ window.speechSynthesis.cancel();
+ const utter=new SpeechSynthesisUtterance(text);
+ utter.lang=langCode; utter.rate=0.92;
+ const voices=window.speechSynthesis.getVoices();
+ const prefix=langCode.toLowerCase().split("-")[0];
+ const voice=voices.find(v=>v.lang.toLowerCase().startsWith(prefix));
+ if(voice) utter.voice=voice;
+ window.speechSynthesis.speak(utter);
+}
+function translationFor(x){return x.grammar_en;}
+function grammarFor(x){return x.grammar_en;}
+function phraseFor(x,i){return x.vocab.map(v=>v[0]).slice(0,2).join(" · ");}
+const root=document.getElementById("dialogues");
+DATA.forEach((x,i)=>{
+ const c=document.createElement("section");c.className="card";
+ const vocab=x.vocab.map(v=>`<tr><td><div class="vocab-en"><span>${esc(v[0])}</span><button class="audio-word" type="button" data-say="${esc(v[0])}">🔊</button></div></td><td>${esc(LANG==="en"?v[0]:LANG==="zh"?v[2]:v[1])}</td></tr>`).join("");
+ const translation=translationFor(x);
+ c.innerHTML=`<div class="small-label">${esc(UI.line)} ${i+1}</div>
+ <div class="hidden-english" id="sentence${i}"><p class="sentence">${esc(x.en)}</p></div>
+ <div class="controls"><button class="btn secondary" type="button" data-toggle="sentence${i}">${esc(UI.show)}</button><button class="btn primary" type="button" data-say="${esc(x.en)}">${esc(UI.listen)} ${i+1}</button></div>
+ <div class="recording-tools">
+ <button type="button" class="btn record-start" data-rec-toggle="${i}">${esc(UI.record)}</button>
+ <button type="button" class="btn record-stop" data-rec-stop="${i}" disabled>${esc(UI.stop)}</button>
+ <button type="button" class="btn record-play" data-rec-play="${i}" disabled>${esc(UI.play)}</button>
+ <button type="button" class="btn record-download" data-rec-download="${i}" disabled>${esc(UI.download)}</button>
+ <button type="button" class="btn record-delete" data-rec-delete="${i}" disabled>${esc(UI.delete)}</button>
+ <span class="record-status" data-rec-status="${i}">${esc(UI.empty)}</span></div>
+ <div class="meaning-controls"><button class="btn meaning-toggle" type="button" data-meaning-toggle="meaning${i}">${esc(UI.meaningToggle)}</button><button type="button" class="btn meaning-audio" data-say-meaning="${esc(translation)}" data-meaning-lang="${"en-US"}" title="${esc(UI.meaning)}">🔊</button></div>
+ <div class="meaning-text" id="meaning${i}">${esc(translation)}</div>
+ <h3>${esc(UI.vocab)}</h3><table><tr><th>${esc(UI.vhead)}</th><th>${esc(UI.vmeaning)}</th></tr>${vocab}</table>
+ <div class="explain"><p><strong>${esc(UI.phrase)}</strong> ${esc(phraseFor(x,i))}</p><p><strong>${esc(UI.grammar)}</strong> ${esc(grammarFor(x))}</p></div>`;
+ root.appendChild(c);
+});
+const VOCAB=[
+["there you go","Used when handing something to someone."],
+["thank you","A polite way to express gratitude."],
+["what are you doing?","A question about an action happening now."],
+["ma’am","A respectful way to address a woman."],
+["here you go","Used when giving something to another person."],
+["over there","A place at some distance from the speaker."],
+["angle","The position or viewpoint used for a photograph."],
+["ever","Adds strong emphasis to a warning."],
+["wait","A request to pause or stop briefly."],
+["try","To test or use something to see how it works."],
+["perfect","Exactly right; as good as needed."]
+];
+const vocabTable=document.getElementById("vocabTable");
+vocabTable.innerHTML=`<tr><th>English word or phrase</th><th>English meaning</th></tr>`+
+VOCAB.map(v=>`<tr><td><div class="vocab-en"><span>${esc(v[0])}</span><button class="audio-word" type="button" data-say="${esc(v[0])}">🔊</button></div></td><td>${esc(v[1])}</td></tr>`).join("");
+const phraseTable=document.getElementById("phraseTable");
+phraseTable.innerHTML=`<tr><th>English expression</th><th>Explanation in English</th><th>Listen</th></tr>`+
+PHRASES.map(p=>`<tr><td>${esc(p[0])}</td><td>${esc(p[1])}</td><td><button class="audio-word" type="button" data-say="${esc(p[0])}">🔊</button></td></tr>`).join("");
+
+const full=document.getElementById("fullRoleplay");
+DATA.forEach((x,i)=>{
+ const c=document.createElement("section");c.className="card";
+ const translation=translationFor(x);
+ c.innerHTML=`<div class="role ${x.role==="WOMAN"?"staff":""}">${esc(roleName(x.role))}</div>
+ <div class="small-label">${esc(UI.line)} ${i+1}</div>
+ <div class="hidden-english" id="full${i}"><p class="sentence">${esc(x.en)}</p></div>
+ <div class="controls"><button class="btn secondary" type="button" data-toggle="full${i}">${esc(UI.show)}</button><button class="btn primary" type="button" data-say="${esc(x.en)}">${esc(UI.listen)} ${i+1}</button></div>
+ <p class="target-meaning-line">${esc(translation)}</p>`;
+ full.appendChild(c);
+});
+document.addEventListener("click",e=>{
+ const toggle=e.target.closest("[data-toggle]");
+ if(toggle){const el=document.getElementById(toggle.dataset.toggle);if(el){el.classList.toggle("show");toggle.textContent=el.classList.contains("show")?UI.hide:UI.show;}return;}
+ const meaning=e.target.closest("[data-meaning-toggle]");
+ if(meaning){const el=document.getElementById(meaning.dataset.meaningToggle);if(el){el.classList.toggle("show");meaning.textContent=el.classList.contains("show")?UI.meaningHide:UI.meaningToggle;}return;}
+ const audio=e.target.closest("[data-say]");
+ if(audio){say(audio.dataset.say,"en-US");return;}
+ const meaningAudio=e.target.closest("[data-say-meaning]");
+ if(meaningAudio){say(meaningAudio.dataset.sayMeaning,meaningAudio.dataset.meaningLang||"vi-VN");return;}
+});
+/* Personal sentence recordings – one recording per line, stored locally in this browser. */
+const DB_NAME="shanghai-telephone-consultation-recordings";
+const STORE="sentence-recordings";
+let dbPromise=null, active=null, currentAudio=null;
+const blobs=new Map();
+function openDB(){
+ if(!("indexedDB" in window))return Promise.reject(new Error("IndexedDB unavailable"));
+ if(dbPromise)return dbPromise;
+ dbPromise=new Promise((resolve,reject)=>{
+  const req=indexedDB.open(DB_NAME,1);
+  req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(STORE))db.createObjectStore(STORE);};
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+ });
+ return dbPromise;
+}
+async function getBlob(i){const db=await openDB();return new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).get("line-"+i);r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>reject(r.error);});}
+async function saveBlob(i,blob){const db=await openDB();return new Promise((resolve,reject)=>{const r=db.transaction(STORE,"readwrite").objectStore(STORE).put(blob,"line-"+i);r.onsuccess=resolve;r.onerror=()=>reject(r.error);});}
+async function deleteBlob(i){const db=await openDB();return new Promise((resolve,reject)=>{const r=db.transaction(STORE,"readwrite").objectStore(STORE).delete("line-"+i);r.onsuccess=resolve;r.onerror=()=>reject(r.error);});}
+function status(i,msg){const el=document.querySelector(`[data-rec-status="${i}"]`);if(el)el.textContent=msg;}
+function controls(i,has){["play","download","delete"].forEach(k=>{const b=document.querySelector(`[data-rec-${k}="${i}"]`);if(b)b.disabled=!has;});const start=document.querySelector(`[data-rec-toggle="${i}"]`);if(start)start.textContent=has?UI.again:UI.record;}
+async function refresh(i){try{const b=await getBlob(i);controls(i,!!b);}catch(e){status(i,UI.failed);}}
+async function startRecording(i){
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){status(i,UI.unsupported);return;}
+ if(active){status(i,"Please stop the current recording first.");return;}
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  const opts={};
+  // Prefer MP4/AAC on iPhone Safari so the saved file can be a genuine M4A.
+  if(MediaRecorder.isTypeSupported?.("audio/mp4"))opts.mimeType="audio/mp4";
+  else if(MediaRecorder.isTypeSupported?.("audio/webm;codecs=opus"))opts.mimeType="audio/webm;codecs=opus";
+  else if(MediaRecorder.isTypeSupported?.("audio/webm"))opts.mimeType="audio/webm";
+  const recorder=new MediaRecorder(stream,opts),chunks=[];
+  active={i,stream,recorder,chunks};
+  recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+  recorder.onerror=()=>{stream.getTracks().forEach(t=>t.stop());active=null;status(i,UI.failed);};
+  recorder.onstop=async()=>{
+   const type=recorder.mimeType||chunks[0]?.type||"application/octet-stream";
+   const blob=new Blob(chunks,{type});
+   stream.getTracks().forEach(t=>t.stop());active=null;
+   if(!blob.size){status(i,UI.failed);return;}
+   try{await saveBlob(i,blob);controls(i,true);status(i,UI.ready);}catch(err){status(i,UI.failed);}
+  };
+  recorder.start();status(i,UI.recording);
+  const stop=document.querySelector(`[data-rec-stop="${i}"]`);if(stop)stop.disabled=false;
+  const start=document.querySelector(`[data-rec-toggle="${i}"]`);if(start)start.disabled=true;
+ }catch(err){status(i,UI.permission);}
+}
+async function stopRecording(i){
+ if(!active||active.i!==i)return;
+ const stop=document.querySelector(`[data-rec-stop="${i}"]`);if(stop)stop.disabled=true;
+ const start=document.querySelector(`[data-rec-toggle="${i}"]`);if(start)start.disabled=false;
+ status(i,UI.saving);active.recorder.stop();
+}
+async function playRecording(i){
+ try{
+  const blob=await getBlob(i);if(!blob){status(i,UI.empty);return;}
+  const button=document.querySelector(`[data-rec-play="${i}"]`);
+  if(currentAudio && currentAudio.dataset.line===String(i)){
+   if(!currentAudio.paused){currentAudio.pause();if(button)button.textContent=UI.play;return;}
+   await currentAudio.play();if(button)button.textContent="Ⅱ";return;
+  }
+  if(currentAudio){
+   currentAudio.pause();
+   const oldButton=document.querySelector(`[data-rec-play="${currentAudio.dataset.line}"]`);
+   if(oldButton)oldButton.textContent=UI.play;
+   if(currentAudio._objectUrl){URL.revokeObjectURL(currentAudio._objectUrl);currentAudio._objectUrl=null;}
+   currentAudio=null;
+  }
+  const url=URL.createObjectURL(blob),audio=new Audio(url);
+  audio.dataset.line=String(i);audio._objectUrl=url;currentAudio=audio;
+  if(button)button.textContent="Ⅱ";
+  const reset=()=>{
+   if(button)button.textContent=UI.play;
+   if(audio._objectUrl){URL.revokeObjectURL(audio._objectUrl);audio._objectUrl=null;}
+   if(currentAudio===audio)currentAudio=null;
+  };
+  audio.onended=reset;
+  audio.onpause=()=>{if(!audio.ended && button)button.textContent=UI.play;};
+  audio.onerror=()=>{reset();status(i,UI.failed);};
+  await audio.play();
+  if(button)button.textContent="Ⅱ";
+ }catch(e){
+  const button=document.querySelector(`[data-rec-play="${i}"]`);
+  if(button)button.textContent=UI.play;
+  status(i,UI.failed);
+ }
+}
+async function downloadRecording(i){
+ try{
+  const blob=await getBlob(i);if(!blob){status(i,UI.empty);return;}
+  const mime=blob.type||"";
+  const isMp4=/audio\/mp4|video\/mp4/i.test(mime);
+  const ext=isMp4?"m4a":/webm/i.test(mime)?"webm":"audio";
+  if(!isMp4){status(i,LANG==="vi"?"Bản thu này không phải M4A; trình duyệt đã ghi ở định dạng khác. Hãy dùng Safari trên iPhone và thu lại.":LANG==="zh"?" M4A ； iPhone Safari 。":"This recording is not M4A. Use Safari on iPhone and record again.");}
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download=`shanghai-telephone-consultation-${i+1}.${ext}`;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+ }catch(e){status(i,UI.failed);}
+}
+async function removeRecording(i){
+ if(!confirm(UI.confirm))return;
+ try{await deleteBlob(i);controls(i,false);status(i,UI.deleted);}catch(e){status(i,UI.failed);}
+}
+document.addEventListener("click",e=>{
+ const start=e.target.closest("[data-rec-toggle]");if(start){startRecording(Number(start.dataset.recToggle));return;}
+ const stop=e.target.closest("[data-rec-stop]");if(stop){stopRecording(Number(stop.dataset.recStop));return;}
+ const play=e.target.closest("[data-rec-play]");if(play){playRecording(Number(play.dataset.recPlay));return;}
+ const download=e.target.closest("[data-rec-download]");if(download){downloadRecording(Number(download.dataset.recDownload));return;}
+ const del=e.target.closest("[data-rec-delete]");if(del){removeRecording(Number(del.dataset.recDelete));return;}
+});
+DATA.forEach((_,i)=>refresh(i));
+</script>
+
+</body></html>
