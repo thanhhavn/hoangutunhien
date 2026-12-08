@@ -2366,7 +2366,6 @@ a{text-decoration-color:#075BC8}
     <button class="courseCarouselDot" type="button" data-slide-to="4" aria-label="Banner 5"></button>
    </div>
   </div>
-  <p class="courseShowcaseSlogan">GIẢM LÝ THUYẾT – TĂNG THỰC HÀNH</p>
  </div>
 </section>
 <section class="trustbar"><div class="container trustgrid">
@@ -2506,7 +2505,7 @@ a{text-decoration-color:#075BC8}
     </div>
     <section class="aboutPhilosophy" aria-labelledby="aboutPhilosophyTitle">
       <h2 id="aboutPhilosophyTitle">Triết lý đào tạo</h2>
-      <p class="aboutPhilosophyLead">Không đặt nặng ghi chép, không học thuộc máy móc.</p>
+      
       <p>Học viên được khuyến khích liên tục mở miệng nói, thực hành và lặp lại kiến thức qua nhiều lần, nhiều tình huống và ngữ cảnh khác nhau.</p>
       <p>Mục tiêu không phải là ghi nhớ kiến thức trong trang vở, mà là đưa kiến thức vào trí nhớ dài hạn, biến thành phản xạ tự nhiên và có thể vận dụng thành thạo trong đời sống thực tế.</p>
       <div class="aboutPhilosophyPillars">
@@ -3690,6 +3689,56 @@ document.addEventListener('click', (event) => {
   }else{
     openAboutAtTop();
   }
+})();
+</script>
+
+<style id="nav-active-menu-colors">
+  #navlinks > a, #navlinks .navDropToggle { color:#111 !important; }
+  #navlinks > a:hover, #navlinks .navDropToggle:hover { color:#111 !important; }
+  #navlinks > a.active, #navlinks .navDropToggle.active { color:#075BC8 !important; }
+  #navlinks > a:first-child:after { display:none !important; }
+  #navlinks > a.active:after { display:block !important; background:#075BC8 !important; }
+</style>
+
+
+<script id="nav-active-menu-script">
+(function(){
+  var nav=document.getElementById('navlinks');
+  if(!nav) return;
+  function clearActive(){
+    nav.querySelectorAll('a, .navDropToggle').forEach(function(el){
+      el.classList.remove('active'); el.removeAttribute('aria-current');
+    });
+  }
+  function syncActiveNav(){
+    var hash=(window.location.hash || '#home').toLowerCase();
+    if(hash==='#') hash='#home';
+    clearActive();
+    var match=Array.from(nav.querySelectorAll('a[href^="#"]')).find(function(link){
+      return (link.getAttribute('href') || '').toLowerCase()===hash;
+    });
+    if(match){
+      match.classList.add('active'); match.setAttribute('aria-current','page');
+      var parentToggle=match.closest('.navDropdown')?.querySelector(':scope > .navDropToggle');
+      if(parentToggle){ parentToggle.classList.add('active'); parentToggle.setAttribute('aria-current','page'); }
+    } else if(hash==='#courses'){
+      var courseToggle=document.getElementById('courseNavToggle');
+      if(courseToggle){ courseToggle.classList.add('active'); courseToggle.setAttribute('aria-current','page'); }
+    }
+  }
+  nav.addEventListener('click',function(event){
+    var link=event.target.closest('a[href^="#"]');
+    var toggle=event.target.closest('.navDropToggle');
+    if(link){
+      clearActive(); link.classList.add('active'); link.setAttribute('aria-current','page');
+      var parentToggle=link.closest('.navDropdown')?.querySelector(':scope > .navDropToggle');
+      if(parentToggle){ parentToggle.classList.add('active'); parentToggle.setAttribute('aria-current','page'); }
+    } else if(toggle){
+      clearActive(); toggle.classList.add('active'); toggle.setAttribute('aria-current','page');
+    }
+  });
+  window.addEventListener('hashchange',syncActiveNav);
+  syncActiveNav();
 })();
 </script>
 
