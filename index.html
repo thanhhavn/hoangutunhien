@@ -2301,6 +2301,94 @@ a{text-decoration-color:#075BC8}
 }
 </style>
 
+
+<style id="course-menu-uppercase-emphasis">
+/* Make the seven direct course links visually consistent with the Tự luyện menu */
+#courseMegaMenu .megaGroups .megaParent.megaDirectItem{
+  display:block;
+  width:100%;
+  padding:13px 16px;
+  border:0;
+  border-radius:9px;
+  background:transparent;
+  color:#172b40;
+  text-align:left;
+  font-family:inherit;
+  font-size:12.5px;
+  font-weight:850;
+  line-height:1.4;
+  letter-spacing:.18px;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:background .18s ease,color .18s ease;
+}
+#courseMegaMenu .megaGroups .megaParent.megaDirectItem:hover,
+#courseMegaMenu .megaGroups .megaParent.megaDirectItem:focus-visible{
+  background:#EEF3F8;
+  color:#075BC8;
+  outline:none;
+}
+@media(max-width:760px){
+  #courseMegaMenu .megaGroups .megaParent.megaDirectItem{
+    padding:12px 11px;
+    font-size:11.5px;
+    line-height:1.4;
+  }
+}
+</style>
+
+
+
+
+
+<style id="all-submenus-sentence-case">
+/* Keep submenu labels in natural Vietnamese sentence case, consistent across dropdowns. */
+#courseMegaMenu .megaGroups.megaSevenList .megaParent.megaDirectItem{
+  text-transform:none !important;
+  font-weight:700 !important;
+  letter-spacing:0 !important;
+}
+#selfNavMenu .selfPracticeText strong,
+#selfNavMenu .selfPracticeLevels a{
+  text-transform:none !important;
+}
+@media(max-width:760px){
+  #courseMegaMenu .megaGroups.megaSevenList .megaParent.megaDirectItem{
+    text-transform:none !important;
+  }
+}
+</style>
+
+
+<style id="self-practice-remove-icons">
+/* Remove decorative icons from the Tự luyện submenu and reclaim their space. */
+#selfNavMenu .selfPracticeIcon{
+  display:none !important;
+}
+#selfNavMenu .selfPracticeGroupToggle{
+  grid-template-columns:minmax(0,1fr) 18px !important;
+  column-gap:10px !important;
+}
+@media(max-width:760px){
+  #selfNavMenu .selfPracticeGroupToggle{
+    grid-template-columns:minmax(0,1fr) 18px !important;
+  }
+}
+</style>
+
+
+<style id="self-practice-font-size-match-course-menu">
+/* Match the main submenu label size in Tự luyện to the Khóa học submenu. */
+#selfNavMenu .selfPracticeText strong{
+  font-size:12.5px !important;
+}
+@media(max-width:760px){
+  #selfNavMenu .selfPracticeText strong{
+    font-size:11.5px !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="topline">
