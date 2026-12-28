@@ -2389,6 +2389,55 @@ a{text-decoration-color:#075BC8}
 }
 </style>
 
+
+<style id="self-practice-group-standalone-page">
+body.self-practice-page-open>main,body.self-practice-page-open>.footer{display:none!important}
+.selfPracticeGroupPage{min-height:calc(100vh - 150px);background:linear-gradient(180deg,#f4f8fd 0%,#fff 420px);padding:14px 20px 60px}
+.selfPracticeGroupPage[hidden]{display:none!important}
+.selfPracticePageHero{max-width:900px;margin:0 auto 20px;text-align:center;padding:34px 28px 30px;background:#fff;border:1px solid #e4ebf3;border-radius:20px;box-shadow:0 12px 36px rgba(24,55,88,.07);position:relative;overflow:hidden}
+.selfPracticePageHero:before{display:none!important}
+.selfPracticePageEyebrow{font-size:11px;font-weight:800;letter-spacing:1.7px;color:#b18a36;margin-bottom:10px}
+.selfPracticePageHero h1{margin:0;color:#123d70;font-size:clamp(25px,4vw,36px);line-height:1.25;font-weight:750}
+.selfPracticePageHero p{margin:12px auto 0;max-width:680px;color:#627286;font-size:15px;line-height:1.7}
+.selfPracticePageContent{max-width:1000px;margin:0 auto}
+.selfPracticePageToolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
+.selfPracticeBackButton{border:1px solid #d9e3ee;background:#fff;color:#174a7e;border-radius:9px;padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.selfPracticeBackButton:hover{background:#edf5ff;border-color:#b8d0eb}
+.selfPracticeLessonCount{font-size:13px;font-weight:700;color:#64758a}
+.selfLessonGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.selfLessonItem{min-width:0;display:flex;align-items:center;gap:13px;padding:14px 15px;border:1px solid #e4eaf1;border-radius:12px;background:#fff;color:#26384d;text-decoration:none;box-shadow:0 3px 12px rgba(20,50,80,.035);min-height:62px}
+a.selfLessonItem.is-available{cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+a.selfLessonItem.is-available:hover{transform:translateY(-2px);border-color:#9fc2e8;box-shadow:0 8px 20px rgba(20,70,120,.09)}
+.selfLessonNumber{flex:0 0 34px;width:34px;height:34px;border-radius:9px;background:#edf4fc;color:#075BC8;display:grid;place-items:center;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+.selfLessonTitle{flex:1;min-width:0;font-size:14px;font-weight:650;line-height:1.45}
+.selfLessonAction{color:#075BC8;font-size:19px;font-weight:700}
+.selfLessonStatus{font-size:10px;white-space:nowrap;color:#9aa6b4;background:#f5f7f9;padding:4px 7px;border-radius:20px}
+.selfPracticePageNote{margin:18px 2px 0;color:#7a8795;font-size:12px;line-height:1.6}
+@media(max-width:700px){.selfPracticeGroupPage{padding:10px 13px 40px}.selfPracticePageHero{padding:28px 18px 24px;border-radius:15px;margin-bottom:22px}.selfPracticePageHero p{font-size:13px}.selfLessonGrid{grid-template-columns:1fr;gap:8px}.selfLessonItem{padding:11px 12px;min-height:58px}.selfLessonTitle{font-size:13px}.selfLessonStatus{font-size:9px}.selfPracticePageToolbar{margin-bottom:12px}}
+body.self-practice-page-open .navlinks>a:first-child:after,body.self-practice-page-open .navlinks .active:after{display:none!important}
+</style>
+
+
+<style id="remove-home-nav-underline-on-lesson-pages">
+/* Remove the blue active-tab underline shown above the Group 1 lesson page. */
+body.self-practice-page-open .navlinks>a:first-child:after,
+body.self-practice-page-open .navlinks .active:after { display:none !important; content:none !important; }
+</style>
+
+
+<style id="remove-home-menu-underline-permanently">
+/* Remove the horizontal active underline under the Home menu on every page. */
+.navlinks > a:first-child::after,
+.navlinks > a:first-child::before {
+  display: none !important;
+  content: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+</style>
+
 </head>
 <body>
 <div class="topline">
@@ -2481,17 +2530,14 @@ a{text-decoration-color:#075BC8}
         </button>
         <div class="selfNavMenu selfPracticeMenu" id="selfNavMenu" aria-label="Danh mục tự luyện tiếng Trung">
           <div class="selfPracticeGroup">
-            <button class="selfPracticeGroupToggle" type="button" aria-expanded="false" aria-label="Mở Nhóm 1. Làm quen và giới thiệu bản thân">
+            <button class="selfPracticeGroupToggle" type="button" aria-expanded="false" aria-label="Mở trang bài học Nhóm 1. Làm quen và giới thiệu bản thân">
               <span class="selfPracticeText"><strong>Nhóm 1. Làm quen và giới thiệu bản thân</strong></span>
-              <span class="selfPracticeArrow" aria-hidden="true">＋</span>
+              <span class="selfPracticeArrow" aria-hidden="true">→</span>
             </button>
-            <div class="selfPracticeLevels" aria-label="Bài học Nhóm 1">
-              <a href="Bai_1.html" target="_blank" rel="noopener noreferrer">Bài 1 Chào hỏi lần đầu gặp mặt</a>
-            </div>
           </div>
         </div>
       </div>
-      <div class="navDropdown selfNavDropdown materialsNavDropdown id="materialsNavDropdown">
+      <div class="navDropdown selfNavDropdown materialsNavDropdown" id="materialsNavDropdown">
         <button class="navDropToggle selfNavToggle" id="materialsNavToggle" type="button" aria-expanded="false" aria-controls="materialsNavMenu">
           <span data-i18n="navMaterials">Học liệu</span><span class="chevron" aria-hidden="true">⌄</span>
         </button>
@@ -2507,6 +2553,68 @@ a{text-decoration-color:#075BC8}
     </div>
   </div>
 </header>
+<section id="selfPracticeGroupPage" class="selfPracticeGroupPage" aria-labelledby="selfPracticePageTitle" hidden>
+  <div class="selfPracticePageHero">
+    <h1 id="selfPracticePageTitle">Làm quen và giới thiệu bản thân</h1>
+    <p>50 bài học giao tiếp thực tế giúp bạn tự tin bắt chuyện, giới thiệu bản thân và kết nối với mọi người.</p>
+  </div>
+  <div class="selfPracticePageContent">
+        <div class="selfLessonGrid">
+      <a class="selfLessonItem is-available" href="Bai_1.html"><span class="selfLessonNumber">01</span><span class="selfLessonTitle">Chào hỏi lần đầu gặp mặt</span><span class="selfLessonAction" aria-hidden="true">→</span></a>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 02. Giới thiệu tên và tuổi"><span class="selfLessonNumber">02</span><span class="selfLessonTitle">Giới thiệu tên và tuổi</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 03. Giới thiệu quê quán"><span class="selfLessonNumber">03</span><span class="selfLessonTitle">Giới thiệu quê quán</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 04. Giới thiệu nơi đang sinh sống"><span class="selfLessonNumber">04</span><span class="selfLessonTitle">Giới thiệu nơi đang sinh sống</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 05. Giới thiệu quốc tịch"><span class="selfLessonNumber">05</span><span class="selfLessonTitle">Giới thiệu quốc tịch</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 06. Giới thiệu nghề nghiệp"><span class="selfLessonNumber">06</span><span class="selfLessonTitle">Giới thiệu nghề nghiệp</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 07. Giới thiệu công việc hiện tại"><span class="selfLessonNumber">07</span><span class="selfLessonTitle">Giới thiệu công việc hiện tại</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 08. Giới thiệu trình độ học vấn"><span class="selfLessonNumber">08</span><span class="selfLessonTitle">Giới thiệu trình độ học vấn</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 09. Giới thiệu gia đình"><span class="selfLessonNumber">09</span><span class="selfLessonTitle">Giới thiệu gia đình</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 10. Giới thiệu sở thích cá nhân"><span class="selfLessonNumber">10</span><span class="selfLessonTitle">Giới thiệu sở thích cá nhân</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 11. Nói về tính cách của bản thân"><span class="selfLessonNumber">11</span><span class="selfLessonTitle">Nói về tính cách của bản thân</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 12. Nói về ưu điểm và khuyết điểm"><span class="selfLessonNumber">12</span><span class="selfLessonTitle">Nói về ưu điểm và khuyết điểm</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 13. Giới thiệu tình trạng hôn nhân"><span class="selfLessonNumber">13</span><span class="selfLessonTitle">Giới thiệu tình trạng hôn nhân</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 14. Giới thiệu khả năng ngoại ngữ"><span class="selfLessonNumber">14</span><span class="selfLessonTitle">Giới thiệu khả năng ngoại ngữ</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 15. Nói về lý do học tiếng Trung"><span class="selfLessonNumber">15</span><span class="selfLessonTitle">Nói về lý do học tiếng Trung</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 16. Giới thiệu một ngày của bản thân"><span class="selfLessonNumber">16</span><span class="selfLessonTitle">Giới thiệu một ngày của bản thân</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 17. Nói về nơi mình từng sống"><span class="selfLessonNumber">17</span><span class="selfLessonTitle">Nói về nơi mình từng sống</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 18. Giới thiệu bạn thân"><span class="selfLessonNumber">18</span><span class="selfLessonTitle">Giới thiệu bạn thân</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 19. Giới thiệu người mình ngưỡng mộ"><span class="selfLessonNumber">19</span><span class="selfLessonTitle">Giới thiệu người mình ngưỡng mộ</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 20. Nói về những điều mình yêu thích"><span class="selfLessonNumber">20</span><span class="selfLessonTitle">Nói về những điều mình yêu thích</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 21. Nói về những điều mình không thích"><span class="selfLessonNumber">21</span><span class="selfLessonTitle">Nói về những điều mình không thích</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 22. Giới thiệu phong cách sống"><span class="selfLessonNumber">22</span><span class="selfLessonTitle">Giới thiệu phong cách sống</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 23. Nói về thói quen cá nhân"><span class="selfLessonNumber">23</span><span class="selfLessonTitle">Nói về thói quen cá nhân</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 24. Nói về mục tiêu trong cuộc sống"><span class="selfLessonNumber">24</span><span class="selfLessonTitle">Nói về mục tiêu trong cuộc sống</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 25. Nói về ước mơ của bản thân"><span class="selfLessonNumber">25</span><span class="selfLessonTitle">Nói về ước mơ của bản thân</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 26. Kể về một trải nghiệm đáng nhớ"><span class="selfLessonNumber">26</span><span class="selfLessonTitle">Kể về một trải nghiệm đáng nhớ</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 27. Nói về những thay đổi của bản thân"><span class="selfLessonNumber">27</span><span class="selfLessonTitle">Nói về những thay đổi của bản thân</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 28. Nói về điểm mạnh trong giao tiếp"><span class="selfLessonNumber">28</span><span class="selfLessonTitle">Nói về điểm mạnh trong giao tiếp</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 29. Nói về điều khiến mình tự hào"><span class="selfLessonNumber">29</span><span class="selfLessonTitle">Nói về điều khiến mình tự hào</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 30. Nói về điều mình muốn cải thiện"><span class="selfLessonNumber">30</span><span class="selfLessonTitle">Nói về điều mình muốn cải thiện</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 31. Hỏi thăm thông tin cá nhân"><span class="selfLessonNumber">31</span><span class="selfLessonTitle">Hỏi thăm thông tin cá nhân</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 32. Hỏi về quê hương của người khác"><span class="selfLessonNumber">32</span><span class="selfLessonTitle">Hỏi về quê hương của người khác</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 33. Hỏi về công việc của người mới quen"><span class="selfLessonNumber">33</span><span class="selfLessonTitle">Hỏi về công việc của người mới quen</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 34. Hỏi về sở thích của đối phương"><span class="selfLessonNumber">34</span><span class="selfLessonTitle">Hỏi về sở thích của đối phương</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 35. Hỏi về gia đình của người khác"><span class="selfLessonNumber">35</span><span class="selfLessonTitle">Hỏi về gia đình của người khác</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 36. Bắt chuyện với người lạ"><span class="selfLessonNumber">36</span><span class="selfLessonTitle">Bắt chuyện với người lạ</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 37. Duy trì cuộc trò chuyện lần đầu"><span class="selfLessonNumber">37</span><span class="selfLessonTitle">Duy trì cuộc trò chuyện lần đầu</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 38. Tìm điểm chung khi làm quen"><span class="selfLessonNumber">38</span><span class="selfLessonTitle">Tìm điểm chung khi làm quen</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 39. Trao đổi thông tin liên lạc"><span class="selfLessonNumber">39</span><span class="selfLessonTitle">Trao đổi thông tin liên lạc</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 40. Kết thúc cuộc gặp đầu tiên"><span class="selfLessonNumber">40</span><span class="selfLessonTitle">Kết thúc cuộc gặp đầu tiên</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 41. Chào hỏi người quen trên đường"><span class="selfLessonNumber">41</span><span class="selfLessonTitle">Chào hỏi người quen trên đường</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 42. Gặp lại bạn cũ sau nhiều năm"><span class="selfLessonNumber">42</span><span class="selfLessonTitle">Gặp lại bạn cũ sau nhiều năm</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 43. Giới thiệu một người với người khác"><span class="selfLessonNumber">43</span><span class="selfLessonTitle">Giới thiệu một người với người khác</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 44. Làm quen trong một buổi tiệc"><span class="selfLessonNumber">44</span><span class="selfLessonTitle">Làm quen trong một buổi tiệc</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 45. Làm quen tại lớp học"><span class="selfLessonNumber">45</span><span class="selfLessonTitle">Làm quen tại lớp học</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 46. Làm quen tại nơi làm việc"><span class="selfLessonNumber">46</span><span class="selfLessonTitle">Làm quen tại nơi làm việc</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 47. Làm quen khi đi du lịch"><span class="selfLessonNumber">47</span><span class="selfLessonTitle">Làm quen khi đi du lịch</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 48. Làm quen với hàng xóm mới"><span class="selfLessonNumber">48</span><span class="selfLessonTitle">Làm quen với hàng xóm mới</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 49. Giới thiệu bản thân trong nhóm đông người"><span class="selfLessonNumber">49</span><span class="selfLessonTitle">Giới thiệu bản thân trong nhóm đông người</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+      <div class="selfLessonItem is-upcoming" aria-label="Bài 50. Tự tin trò chuyện với người nước ngoài"><span class="selfLessonNumber">50</span><span class="selfLessonTitle">Tự tin trò chuyện với người nước ngoài</span><span class="selfLessonStatus">Đang cập nhật</span></div>
+    </div>
+    <p class="selfPracticePageNote">Bài 01 đã sẵn sàng. Các bài tiếp theo sẽ được mở khi nội dung bài học được đăng tải.</p>
+  </div>
+</section>
+
 <main>
 <section class="courseShowcase" id="home">
  <span id="course-showcase" aria-hidden="true"></span>
@@ -3996,31 +4104,7 @@ document.addEventListener('click', (event) => {
     .selfPracticeGroupToggle{white-space:normal;padding:10px 12px}
   }
 </style>
-<script id="self-practice-menu-script">
-(function(){
-  var menu=document.getElementById('selfNavMenu');
-  if(!menu) return;
-  menu.querySelectorAll('.selfPracticeGroupToggle').forEach(function(button){
-    button.addEventListener('click',function(event){
-      event.stopPropagation();
-      var group=button.closest('.selfPracticeGroup');
-      var willOpen=!group.classList.contains('expanded');
-      menu.querySelectorAll('.selfPracticeGroup').forEach(function(item){
-        item.classList.remove('expanded');
-        item.querySelector('.selfPracticeGroupToggle')?.setAttribute('aria-expanded','false');
-        var arrow=item.querySelector('.selfPracticeArrow');
-        if(arrow) arrow.textContent='＋';
-      });
-      if(willOpen){
-        group.classList.add('expanded');
-        button.setAttribute('aria-expanded','true');
-        var arrow=button.querySelector('.selfPracticeArrow');
-        if(arrow) arrow.textContent='−';
-      }
-    });
-  });
-})();
-</script>
+<script id="self-practice-menu-script">/* Nhóm Tự luyện mở trang danh sách bài học riêng; không xổ bài trong thanh menu. */</script>
 
 
 <style id="self-practice-menu-polished">
@@ -4154,5 +4238,161 @@ document.addEventListener('click', (event) => {
 })();
 </script>
 
+
+<script id="self-practice-group-page-navigation">
+(function(){
+  const page=document.getElementById('selfPracticeGroupPage');
+  const main=document.querySelector('body>main');
+  const footer=document.querySelector('body>.footer');
+  const menu=document.getElementById('selfNavMenu');
+  const menuToggle=document.getElementById('selfNavToggle');
+  const groupButton=menu?.querySelector('.selfPracticeGroupToggle');
+  const back=document.getElementById('selfPracticeBackButton');
+  if(!page||!groupButton) return;
+  function openPage(updateHistory=true){
+    page.hidden=false;
+    document.body.classList.add('self-practice-page-open');
+    menu?.classList.remove('open');
+    menuToggle?.setAttribute('aria-expanded','false');
+    document.getElementById('navlinks')?.classList.remove('show');
+    if(updateHistory && location.hash!=='#tu-luyen-nhom-1') history.pushState({selfPracticeGroup:1},'', '#tu-luyen-nhom-1');
+    window.scrollTo({top:0,behavior:'instant'});
+  }
+  function closePage(updateHistory=true){
+    page.hidden=true;
+    document.body.classList.remove('self-practice-page-open');
+    if(updateHistory && location.hash==='#tu-luyen-nhom-1') history.pushState({},'',location.pathname+location.search);
+    window.scrollTo({top:0,behavior:'instant'});
+  }
+  groupButton.addEventListener('click',function(event){event.preventDefault();event.stopPropagation();openPage(true);});
+  back?.addEventListener('click',()=>closePage(true));
+  window.addEventListener('popstate',()=>{
+    if(location.hash==='#tu-luyen-nhom-1') openPage(false); else closePage(false);
+  });
+  if(location.hash==='#tu-luyen-nhom-1') openPage(false);
+  // Only lesson 01 has a published destination at this time.
+  page.querySelectorAll('.selfLessonItem.is-upcoming').forEach(item=>item.setAttribute('aria-disabled','true'));
+})();
+</script>
+
+
+<style id="final-navigation-single-row-uppercase">
+/* Keep every top-level navigation item in one aligned horizontal row. */
+@media (min-width: 761px) {
+  .navinner .navrow { display:flex !important; align-items:center !important; justify-content:space-between !important; width:100% !important; gap:12px !important; }
+  .navinner #navlinks { display:flex !important; flex:1 1 100% !important; flex-direction:row !important; flex-wrap:nowrap !important; align-items:center !important; justify-content:space-between !important; gap:clamp(10px,1.5vw,24px) !important; width:100% !important; min-width:0 !important; white-space:nowrap !important; position:static !important; padding:0 !important; }
+  .navinner #navlinks > a,
+  .navinner #navlinks > .navDropdown { display:flex !important; flex:0 0 auto !important; align-items:center !important; white-space:nowrap !important; }
+  .navinner #navlinks > a,
+  .navinner #navlinks > .navDropdown > .navDropToggle { text-transform:uppercase !important; }
+  .navinner #navlinks > .navDropdown > .navDropToggle { width:auto !important; justify-content:center !important; }
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  .navinner #navlinks { gap:10px !important; font-size:12px !important; }
+  .navinner #navlinks > .navDropdown > .navDropToggle { font-size:12px !important; }
+}
+@media (max-width:760px) {
+  .navinner #navlinks.show { display:flex !important; flex-direction:column !important; align-items:stretch !important; flex-wrap:nowrap !important; }
+  .navinner #navlinks > a,
+  .navinner #navlinks > .navDropdown > .navDropToggle { text-transform:uppercase !important; }
+}
+</style>
 </body>
 </html>
+
+<style id="restore-reference-navigation-layout">
+/* Restore the desktop navigation layout shown in the user's reference image. */
+@media (min-width: 761px) {
+  .navinner .navrow {
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    width:100% !important;
+    min-height:60px !important;
+    gap:0 !important;
+  }
+  .navinner #navlinks {
+    display:grid !important;
+    grid-template-columns:repeat(6, minmax(0, 1fr)) !important;
+    align-items:center !important;
+    justify-items:stretch !important;
+    justify-content:stretch !important;
+    flex:1 1 100% !important;
+    width:100% !important;
+    min-width:0 !important;
+    gap:0 !important;
+    position:static !important;
+    padding:0 !important;
+    margin:0 !important;
+    white-space:nowrap !important;
+  }
+  .navinner #navlinks > a,
+  .navinner #navlinks > .navDropdown {
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    width:100% !important;
+    min-width:0 !important;
+    margin:0 !important;
+    white-space:nowrap !important;
+  }
+  .navinner #navlinks > a,
+  .navinner #navlinks > .navDropdown > .navDropToggle {
+    min-height:60px !important;
+    width:100% !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:8px !important;
+    padding:0 6px !important;
+    font-size:clamp(12px, 1vw, 15px) !important;
+    font-weight:600 !important;
+    text-transform:uppercase !important;
+    white-space:nowrap !important;
+  }
+  .navinner #navlinks > .navDropdown { position:relative !important; }
+  .navinner #navlinks .courseMegaMenu,
+  .navinner #navlinks .selfNavMenu { text-align:left !important; }
+  .navinner .menuBtn { display:none !important; }
+}
+@media (max-width:760px) {
+  .navinner #navlinks { grid-template-columns:1fr !important; }
+}
+</style>
+
+
+<style id="self-practice-dropdown-compact-final">
+/* Compact Nhóm 1 dropdown: fit the label, remove the unused right-side space and arrow. */
+@media (min-width:761px){
+  #selfNavMenu.selfPracticeMenu{
+    width:max-content!important; min-width:0!important;
+    max-width:min(420px,92vw)!important;
+    height:auto!important; max-height:none!important;
+    padding:5px 10px!important;
+    overflow:visible!important;
+  }
+  #selfNavMenu .selfPracticeGroup{
+    width:max-content!important; max-width:100%;
+    border:0!important;
+  }
+  #selfNavMenu .selfPracticeGroupToggle{
+    display:flex!important; width:max-content!important;
+    max-width:100%; min-height:0!important;
+    justify-content:flex-start!important; gap:0!important;
+    padding:8px 10px!important; white-space:nowrap;
+  }
+  #selfNavMenu .selfPracticeArrow{display:none!important}
+}
+@media (max-width:760px){
+  #selfNavMenu.selfPracticeMenu{
+    width:100%!important; min-width:0!important; max-width:100%!important;
+    padding:5px 8px!important;
+  }
+  #selfNavMenu .selfPracticeGroup{border:0!important}
+  #selfNavMenu .selfPracticeGroupToggle{
+    display:flex!important; justify-content:flex-start!important;
+    gap:0!important; padding:9px 10px!important;
+  }
+  #selfNavMenu .selfPracticeArrow{display:none!important}
+}
+</style>
