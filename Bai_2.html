@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BÀI 02 | 你今年多大？ - Hoa Ngữ Tự Nhiên</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 12px;
+      background-color: #F3F4F6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #1F2937;
+      line-height: 1.55;
+    }
+    .page-container {
+      max-width: 860px;
+      margin: 0 auto;
+      background-color: #FFFFFF;
+      background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzODAiIGhlaWdodD0iMjYwIiB2aWV3Qm94PSIwIDAgMzgwIDI2MCI+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTkwLCAxMzApIHJvdGF0ZSgtMjgpIHRyYW5zbGF0ZSgtMTkwLCAtMTMwKSIgb3BhY2l0eT0iMC4wOCI+CiAgICA8dGV4dCB4PSIxOTAiIHk9IjEyNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI0E5MzIyNiI+SE9BIE5H4buuIFThu7AgTkhJw4pOPC90ZXh0PgogICAgPHRleHQgeD0iMTkwIiB5PSIxNDgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMyRjYzNTgiIGxldHRlci1zcGFjaW5nPSIyIj5OQVRVUkFMIENISU5FU0U8L3RleHQ+CiAgPC9nPgo8L3N2Zz4=");
+      background-repeat: repeat;
+      background-position: center top;
+      padding: 36px 44px 44px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      border-radius: 4px;
+    }
+    .lesson-title-wrap {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .lesson-title {
+      color: #A93226;
+      font-size: 26px;
+      font-weight: 800;
+      margin: 0 0 6px;
+      letter-spacing: 0.3px;
+    }
+    .lesson-subtitle {
+      color: #1F2937;
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .section-bar {
+      background-color: #F6E6E4;
+      color: #A93226;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      margin: 26px 0 14px;
+      letter-spacing: 0.3px;
+    }
+    .situation-box {
+      font-style: italic;
+      color: #374151;
+      font-size: 14.5px;
+      margin-bottom: 16px;
+    }
+    .dlg-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+    .dlg-spk {
+      color: #A93226;
+      font-weight: 800;
+      font-size: 16px;
+      width: 26px;
+      flex-shrink: 0;
+      padding-top: 1px;
+    }
+    .dlg-content {
+      flex: 1;
+    }
+    .dlg-zh {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #1F2937;
+    }
+    .dlg-py {
+      font-size: 14.5px;
+      font-style: italic;
+      color: #2F6358;
+      margin: 1px 0;
+    }
+    .dlg-vi {
+      font-size: 14.5px;
+      color: #1F2937;
+    }
+    .btn-audio {
+      background-color: #F6E6E4;
+      color: #A93226;
+      border: 1px solid #C89690;
+      border-radius: 50%;
+      width: 26px;
+      height: 26px;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 6px;
+      vertical-align: middle;
+      transition: all 0.18s ease;
+      padding: 0;
+    }
+    .btn-audio:hover {
+      background-color: #A93226;
+      color: #FFFFFF;
+    }
+    .btn-audio.playing {
+      background-color: #2F6358;
+      color: #FFFFFF;
+      border-color: #2F6358;
+      transform: scale(1.08);
+    }
+    .gram-item {
+      margin-bottom: 16px;
+      font-size: 14.5px;
+    }
+    .gram-title {
+      font-weight: 700;
+      color: #1F2937;
+      margin-bottom: 3px;
+      font-size: 15px;
+    }
+    .gram-line {
+      padding-left: 14px;
+      color: #1F2937;
+      margin-bottom: 2px;
+    }
+    .vocab-intro {
+      font-style: italic;
+      font-size: 14px;
+      color: #374151;
+      margin-bottom: 12px;
+    }
+    .vocab-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      margin-bottom: 12px;
+    }
+    .vocab-table th {
+      background-color: #1C252C;
+      color: #FFFFFF;
+      text-align: left;
+      padding: 9px 12px;
+      font-weight: 700;
+      border: 1px solid #D1D5DB;
+    }
+    .vocab-table td {
+      padding: 7px 12px;
+      border: 1px solid #D1D5DB;
+    }
+    .vocab-table tr:nth-child(even) td {
+      background-color: rgba(249, 250, 251, 0.85);
+    }
+    .vocab-table tr:nth-child(odd) td {
+      background-color: rgba(255, 255, 255, 0.85);
+    }
+    .col-zh {
+      font-weight: 700;
+      font-size: 16px;
+      width: 24%;
+    }
+    .col-py {
+      width: 22%;
+      color: #1F2937;
+    }
+    .col-vi {
+      width: 32%;
+    }
+    .col-pos {
+      width: 22%;
+      color: #374151;
+    }
+    .sub-intro {
+      font-weight: 700;
+      font-size: 14.5px;
+      margin-bottom: 14px;
+    }
+    .sub-group {
+      margin-bottom: 16px;
+    }
+    .sub-header {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .sub-sep {
+      color: #A93226;
+      margin: 0 6px;
+      font-weight: 800;
+    }
+    .sub-label {
+      color: #A93226;
+    }
+    .sub-list {
+      margin: 0;
+      padding-left: 22px;
+      font-size: 14.5px;
+    }
+    .sub-list li {
+      margin-bottom: 5px;
+    }
+    .sub-zh {
+      font-weight: 600;
+      font-size: 15.5px;
+    }
+    .sub-py {
+      font-style: italic;
+      color: #2F6358;
+      margin-left: 4px;
+    }
+    .write-subhead {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .write-subhead span {
+      color: #A93226;
+    }
+    .write-desc {
+      font-style: italic;
+      font-size: 14px;
+      color: #374151;
+      margin-bottom: 12px;
+    }
+    .write-wrap {
+      overflow-x: auto;
+    }
+    .write-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+    .write-info {
+      width: 155px;
+      padding: 4px 6px;
+      vertical-align: middle;
+      border-bottom: 1px solid #E5E7EB;
+    }
+    .w-zh {
+      font-weight: 700;
+      font-size: 15px;
+      color: #1F2937;
+    }
+    .w-py {
+      font-size: 12.5px;
+      color: #374151;
+    }
+    .w-vi {
+      font-size: 12px;
+      color: #4B5563;
+    }
+    .grid-cell {
+      width: 36px;
+      height: 36px;
+      border: 1px solid #CBD5E1;
+      text-align: center;
+      vertical-align: middle;
+      font-size: 20px;
+      padding: 0;
+    }
+    .grid-cell.sample {
+      color: #1F2937;
+      font-weight: 500;
+    }
+    .grid-cell.trace {
+      color: #CBD5E1;
+      font-weight: 400;
+    }
+    .write-note {
+      font-style: italic;
+      font-size: 13.5px;
+      color: #4B5563;
+      margin-top: 8px;
+    }
+    .video-box {
+      border: 1.5px dashed #B9837C;
+      background-color: rgba(253, 248, 247, 0.9);
+      border-radius: 6px;
+      padding: 14px 18px;
+      font-size: 14.5px;
+      color: #1F2937;
+    }
+    .doc-footer {
+      margin-top: 32px;
+      padding-top: 12px;
+      border-top: 1px solid #E5E7EB;
+      text-align: center;
+      font-size: 12.5px;
+      color: #6B7280;
+    }
+    @media (max-width: 640px) {
+      .page-container {
+        padding: 20px 16px 28px;
+      }
+      .lesson-title {
+        font-size: 21px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <div class="lesson-title-wrap">
+      <h1 class="lesson-title">BÀI 02 | 你今年多大？</h1>
+      <p class="lesson-subtitle">Chủ đề: Giới thiệu tên và tuổi</p>
+    </div>
+
+    <div class="section-bar">PHẦN 1. ĐÀM THOẠI THỰC TẾ</div>
+    <div class="situation-box">Tình huống: Trương Vĩ và Lâm Na làm quen, hỏi thăm tên và tuổi của nhau cùng anh chị em trong gia đình.</div>
+    
+    <div class="dlg-item">
+      <div class="dlg-spk">A</div>
+      <div class="dlg-content">
+        <div class="dlg-zh">你好！请问你叫什么名字？ <button class="btn-audio" onclick="speakChinese(this, '你好！请问你叫什么名字？', 'female')" title="Nghe phát âm">🔊</button></div>
+        <div class="dlg-py">Nǐ hǎo! Qǐngwèn nǐ jiào shénme míngzi?</div>
+        <div class="dlg-vi">Xin chào! Xin hỏi bạn tên là gì?</div>
+      </div>
+    </div>
+    <div class="dlg-item">
+      <div class="dlg-spk">B</div>
+      <div class="dlg-content">
+        <div class="dlg-zh">你好！我叫张伟，今年二十岁。你呢？ <button class="btn-audio" onclick="speakChinese(this, '你好！我叫张伟，今年二十岁。你呢？', 'male')" title="Nghe phát âm">🔊</button></div>
+        <div class="dlg-py">Nǐ hǎo! Wǒ jiào Zhāng Wěi, jīnnián èrshí suì. Nǐ ne?</div>
+        <div class="dlg-vi">Xin chào! Tôi tên là Trương Vĩ, năm nay 20 tuổi. Còn bạn?</div>
+      </div>
+    </div>
+    <div class="dlg-item">
+      <div class="dlg-spk">A</div>
+      <div class="dlg-content">
+        <div class="dlg-zh">我叫林娜，今年二十二岁。 <button class="btn-audio" onclick="speakChinese(this, '我叫林娜，今年二十二岁。', 'female')" title="Nghe phát âm">🔊</button></div>
+        <div class="dlg-py">Wǒ jiào Lín Nà, jīnnián èrshí'èr suì.</div>
+        <div class="dlg-vi">Tôi tên là Lâm Na, năm nay 22 tuổi.</div>
+      </div>
+    </div>
+    <div class="dlg-item">
+      <div class="dlg-spk">B</div>
+      <div class="dlg-content">
+        <div class="dlg-zh">你比我大两岁。你弟弟今年几岁？ <button class="btn-audio" onclick="speakChinese(this, '你比我大两岁。你弟弟今年几岁？', 'male')" title="Nghe phát âm">🔊</button></div>
+        <div class="dlg-py">Nǐ bǐ wǒ dà liǎng suì. Nǐ dìdi jīnnián jǐ suì?</div>
+        <div class="dlg-vi">Bạn lớn hơn tôi hai tuổi. Em trai bạn năm nay mấy tuổi?</div>
+      </div>
+    </div>
+    <div class="dlg-item">
+      <div class="dlg-spk">A</div>
+      <div class="dlg-content">
+        <div class="dlg-zh">他今年八岁了。你妹妹多大？ <button class="btn-audio" onclick="speakChinese(this, '他今年八岁了。你妹妹多大？', 'female')" title="Nghe phát âm">🔊</button></div>
+        <div class="dlg-py">Tā jīnnián bā suì le. Nǐ mèimei duō dà?</div>
+        <div class="dlg-vi">Em ấy năm nay 8 tuổi rồi. Em gái bạn bao nhiêu tuổi?</div>
+      </div>
+    </div>
+    <div class="dlg-item">
+      <div class="dlg-spk">B</div>
+      <div class="dlg-content">
+        <div class="dlg-zh">她今年十六岁，是高中生。 <button class="btn-audio" onclick="speakChinese(this, '她今年十六岁，是高中生。', 'male')" title="Nghe phát âm">🔊</button></div>
+        <div class="dlg-py">Tā jīnnián shíliù suì, shì gāozhōngshēng.</div>
+        <div class="dlg-vi">Em ấy năm nay 16 tuổi, là học sinh cấp ba.</div>
+      </div>
+    </div>
+    <div class="dlg-item">
+      <div class="dlg-spk">A</div>
+      <div class="dlg-content">
+        <div class="dlg-zh">真好！很高兴认识你！ <button class="btn-audio" onclick="speakChinese(this, '真好！很高兴认识你！', 'female')" title="Nghe phát âm">🔊</button></div>
+        <div class="dlg-py">Zhēn hǎo! Hěn gāoxìng rènshi nǐ!</div>
+        <div class="dlg-vi">Thật tuyệt! Rất vui được làm quen với bạn!</div>
+      </div>
+    </div>
+    <div class="dlg-item">
+      <div class="dlg-spk">B</div>
+      <div class="dlg-content">
+        <div class="dlg-zh">我也很高兴认识你！ <button class="btn-audio" onclick="speakChinese(this, '我也很高兴认识你！', 'male')" title="Nghe phát âm">🔊</button></div>
+        <div class="dlg-py">Wǒ yě hěn gāoxìng rènshi nǐ!</div>
+        <div class="dlg-vi">Tôi cũng rất vui được làm quen với bạn!</div>
+      </div>
+    </div>
+
+    <div class="section-bar">PHẦN 2. MẪU CÂU VÀ GIẢI THÍCH CẤU TRÚC</div>
+    
+    <div class="gram-item">
+      <div class="gram-title">1. Chào hỏi cơ bản với 你好 (nǐ hǎo)</div>
+      <div class="gram-line">Câu trong hội thoại: 你好！ (Nǐ hǎo!)</div>
+      <div class="gram-line">Cấu trúc: 你好 (nǐ hǎo)!</div>
+      <div class="gram-line">Giải thích: 你好 (nǐ hǎo) nghĩa là “xin chào”, là câu chào thông dụng nhất khi gặp mặt lần đầu hoặc chào hỏi thường ngày.</div>
+    </div>
+    <div class="gram-item">
+      <div class="gram-title">2. Mở lời hỏi lịch sự với 请问 (qǐngwèn)</div>
+      <div class="gram-line">Câu trong hội thoại: 请问你叫什么名字？ (Qǐngwèn nǐ jiào shénme míngzi?)</div>
+      <div class="gram-line">Cấu trúc: 请问 (qǐngwèn) + câu hỏi</div>
+      <div class="gram-line">Giải thích: 请问 (qǐngwèn) nghĩa là “xin hỏi”, đặt ở đầu câu để mở lời một cách lịch sự, nhã nhặn trước khi đặt câu hỏi.</div>
+    </div>
+    <div class="gram-item">
+      <div class="gram-title">3. Hỏi tên với 叫什么名字 (jiào shénme míngzi)</div>
+      <div class="gram-line">Câu trong hội thoại: 你叫什么名字？ (Nǐ jiào shénme míngzi?)</div>
+      <div class="gram-line">Cấu trúc: Chủ ngữ + 叫 (jiào) + 什么 (shénme) + 名字 (míngzi)?</div>
+      <div class="gram-line">Giải thích: 叫 (jiào) là “tên là / gọi là”, 什么 (shénme) là “gì”, 名字 (míngzi) là “tên”. Cả cụm 叫什么名字 (jiào shénme míngzi) là cách hỏi tên chuẩn và phổ biến nhất.</div>
+    </div>
+    <div class="gram-item">
+      <div class="gram-title">4. Giới thiệu tên với 叫 (jiào)</div>
+      <div class="gram-line">Câu trong hội thoại: 我叫张伟。 (Wǒ jiào Zhāng Wěi.) / 我叫林娜。 (Wǒ jiào Lín Nà.)</div>
+      <div class="gram-line">Cấu trúc: Chủ ngữ + 叫 (jiào) + tên</div>
+      <div class="gram-line">Giải thích: Dùng động từ 叫 (jiào) kết hợp trực tiếp với tên riêng phía sau để giới thiệu tên của bản thân hoặc người khác.</div>
+    </div>
+    <div class="gram-item">
+      <div class="gram-title">5. Nói tuổi với 今年 (jīnnián) + số + 岁 (suì)</div>
+      <div class="gram-line">Câu trong hội thoại: 我今年二十岁。 (Wǒ jīnnián èrshí suì.) / 她今年十六岁。 (Tā jīnnián shíliù suì.)</div>
+      <div class="gram-line">Cấu trúc: Chủ ngữ + 今年 (jīnnián) + số tuổi + 岁 (suì)</div>
+      <div class="gram-line">Giải thích: 今年 (jīnnián) là “năm nay”, 岁 (suì) là “tuổi”. Khi nói tuổi trong tiếng Trung, số tuổi + 岁 (suì) đứng trực tiếp làm vị ngữ, không thêm động từ 是 (shì) ở giữa.</div>
+    </div>
+    <div class="gram-item">
+      <div class="gram-title">6. Hỏi tiếp / hỏi ngược lại với 呢 (ne)</div>
+      <div class="gram-line">Câu trong hội thoại: 你呢？ (Nǐ ne?)</div>
+      <div class="gram-line">Cấu trúc: Danh từ / Đại từ + 呢 (ne)?</div>
+      <div class="gram-line">Giải thích: Trợ từ 呢 (ne) đặt sau đại từ hoặc danh từ để hỏi ngược lại đối phương về chính nội dung vừa được nhắc đến trước đó (“Còn bạn thì sao?”).</div>
+    </div>
+    <div class="gram-item">
+      <div class="gram-title">7. So sánh hơn về tuổi tác với 比 (bǐ)</div>
+      <div class="gram-line">Câu trong hội thoại: 你比我大两岁。 (Nǐ bǐ wǒ dà liǎng suì.)</div>
+      <div class="gram-line">Cấu trúc: A + 比 (bǐ) + B + 大 (dà) / 小 (xiǎo) + số tuổi + 岁 (suì)</div>
+      <div class="gram-line">Giải thích: 比 (bǐ) là giới từ so sánh “hơn”. 大 (dà) nghĩa là lớn tuổi hơn, 小 (xiǎo) nghĩa là nhỏ tuổi hơn. Lưu ý dùng 两 (liǎng – hai) thay vì 二 (èr) trước lượng từ 岁 (suì).</div>
+    </div>
+    <div class="gram-item">
+      <div class="gram-title">8. Hỏi tuổi trẻ em với 几岁 (jǐ suì)</div>
+      <div class="gram-line">Câu trong hội thoại: 你弟弟今年几岁？ (Nǐ dìdi jīnnián jǐ suì?)</div>
+      <div class="gram-line">Cấu trúc: Chủ ngữ + 今年 (jīnnián) + 几岁 (jǐ suì)?</div>
+      <div class="gram-line">Giải thích: 几 (jǐ) dùng để hỏi số lượng ước chừng dưới 10; 几岁 (jǐ suì – mấy tuổi) thường dùng để hỏi tuổi của trẻ nhỏ.</div>
+    </div>
+    <div class="gram-item">
+      <div class="gram-title">9. Trợ từ ngữ khí 了 (le) chỉ sự thay đổi</div>
+      <div class="gram-line">Câu trong hội thoại: 他今年八岁了。 (Tā jīnnián bā suì le.)</div>
+      <div class="gram-line">Cấu trúc: Chủ ngữ + số tuổi + 岁 (suì) + 了 (le)</div>
+      <div class="gram-line">Giải thích: Đặt 了 (le) ở cuối câu chỉ tuổi để biểu thị sự thay đổi hoặc nhấn mạnh việc đã bước sang một độ tuổi mới (“đã 8 tuổi rồi”).</div>
+    </div>
+    <div class="gram-item">
+      <div class="gram-title">10. Hỏi tuổi người ngang hàng hoặc lớn hơn với 多大 (duō dà)</div>
+      <div class="gram-line">Câu trong hội thoại: 你妹妹多大？ (Nǐ mèimei duō dà?)</div>
+      <div class="gram-line">Cấu trúc: Chủ ngữ + 多大 (duō dà)?</div>
+      <div class="gram-line">Giải thích: 多大 (duō dà – bao nhiêu tuổi) là cách hỏi tuổi tự nhiên, lịch sự dành cho thanh thiếu niên và người cùng trang lứa.</div>
+    </div>
+    <div class="gram-item">
+      <div class="gram-title">11. Giới thiệu thân phận / nghề nghiệp với 是 (shì)</div>
+      <div class="gram-line">Câu trong hội thoại: 是高中生。 (Shì gāozhōngshēng.)</div>
+      <div class="gram-line">Cấu trúc: (Chủ ngữ) + 是 (shì) + danh từ chỉ thân phận / nghề nghiệp</div>
+      <div class="gram-line">Giải thích: Động từ 是 (shì – là) nối chủ ngữ với danh từ chỉ nghề nghiệp, cấp bậc học tập (như 高中生 (gāozhōngshēng) – học sinh cấp ba). Trong ngữ cảnh đã rõ chủ ngữ ở vế trước, chủ ngữ có thể được lược bỏ.</div>
+    </div>
+    <div class="gram-item">
+      <div class="gram-title">12. Cảm thán với 真 (zhēn) + tính từ</div>
+      <div class="gram-line">Câu trong hội thoại: 真好！ (Zhēn hǎo!)</div>
+      <div class="gram-line">Cấu trúc: 真 (zhēn) + tính từ</div>
+      <div class="gram-line">Giải thích: Phó từ 真 (zhēn – thật là / quá) đứng trước tính từ để bộc lộ cảm xúc khen ngợi, tán thưởng một cách tự nhiên.</div>
+    </div>
+    <div class="gram-item">
+      <div class="gram-title">13. Diễn đạt “rất vui được làm quen” với 很高兴认识 (hěn gāoxìng rènshi)</div>
+      <div class="gram-line">Câu trong hội thoại: 很高兴认识你！ (Hěn gāoxìng rènshi nǐ!)</div>
+      <div class="gram-line">Cấu trúc: 很高兴 (hěn gāoxìng) + 认识 (rènshi) + người</div>
+      <div class="gram-line">Giải thích: 很高兴 (hěn gāoxìng) là “rất vui”, 认识 (rènshi) là “quen biết / làm quen”. Đây là cụm giao tiếp cửa miệng khi mới gặp gỡ.</div>
+    </div>
+    <div class="gram-item">
+      <div class="gram-title">14. Dùng phó từ 也 (yě) để nói “cũng”</div>
+      <div class="gram-line">Câu trong hội thoại: 我也很高兴认识你！ (Wǒ yě hěn gāoxìng rènshi nǐ!)</div>
+      <div class="gram-line">Cấu trúc: Chủ ngữ + 也 (yě) + vị ngữ</div>
+      <div class="gram-line">Giải thích: 也 (yě) nghĩa là “cũng”, luôn đứng sau chủ ngữ và đứng trước phần vị ngữ (động từ hoặc phó từ 很 (hěn)) mà nó bổ nghĩa.</div>
+    </div>
+
+    <div class="section-bar">PHẦN 3. TỪ VỰNG</div>
+    <div class="vocab-intro">Tổng hợp 100% từ xuất hiện trong hội thoại (theo đúng trình tự câu) và từ mở rộng luyện tập, giúp người mới bắt đầu có thể tự tra cứu và học ngay.</div>
+    <table class="vocab-table">
+      <thead>
+        <tr>
+          <th>Chữ Hán</th>
+          <th>Pinyin</th>
+          <th>Nghĩa tiếng Việt</th>
+          <th>Từ loại / ghi chú</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+      <tr>
+        <td class="col-zh">你 <button class="btn-audio" onclick="speakChinese(this, '你', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">nǐ</td>
+        <td class="col-vi">bạn</td>
+        <td class="col-pos">Đại từ</td>
+      </tr>
+      <tr>
+        <td class="col-zh">好 <button class="btn-audio" onclick="speakChinese(this, '好', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">hǎo</td>
+        <td class="col-vi">tốt; khỏe; hay</td>
+        <td class="col-pos">Tính từ</td>
+      </tr>
+      <tr>
+        <td class="col-zh">你好 <button class="btn-audio" onclick="speakChinese(this, '你好', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">nǐ hǎo</td>
+        <td class="col-vi">xin chào</td>
+        <td class="col-pos">Cụm cố định</td>
+      </tr>
+      <tr>
+        <td class="col-zh">请问 <button class="btn-audio" onclick="speakChinese(this, '请问', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">qǐngwèn</td>
+        <td class="col-vi">xin hỏi</td>
+        <td class="col-pos">Động từ</td>
+      </tr>
+      <tr>
+        <td class="col-zh">叫 <button class="btn-audio" onclick="speakChinese(this, '叫', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">jiào</td>
+        <td class="col-vi">tên là; gọi là</td>
+        <td class="col-pos">Động từ</td>
+      </tr>
+      <tr>
+        <td class="col-zh">什么 <button class="btn-audio" onclick="speakChinese(this, '什么', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">shénme</td>
+        <td class="col-vi">gì; cái gì</td>
+        <td class="col-pos">Đại từ nghi vấn</td>
+      </tr>
+      <tr>
+        <td class="col-zh">名字 <button class="btn-audio" onclick="speakChinese(this, '名字', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">míngzi</td>
+        <td class="col-vi">tên</td>
+        <td class="col-pos">Danh từ</td>
+      </tr>
+      <tr>
+        <td class="col-zh">我 <button class="btn-audio" onclick="speakChinese(this, '我', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">wǒ</td>
+        <td class="col-vi">tôi</td>
+        <td class="col-pos">Đại từ</td>
+      </tr>
+      <tr>
+        <td class="col-zh">张伟 <button class="btn-audio" onclick="speakChinese(this, '张伟', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">Zhāng Wěi</td>
+        <td class="col-vi">Trương Vĩ</td>
+        <td class="col-pos">Tên riêng</td>
+      </tr>
+      <tr>
+        <td class="col-zh">今年 <button class="btn-audio" onclick="speakChinese(this, '今年', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">jīnnián</td>
+        <td class="col-vi">năm nay</td>
+        <td class="col-pos">Danh từ</td>
+      </tr>
+      <tr>
+        <td class="col-zh">二十 <button class="btn-audio" onclick="speakChinese(this, '二十', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">èrshí</td>
+        <td class="col-vi">hai mươi (20)</td>
+        <td class="col-pos">Số từ</td>
+      </tr>
+      <tr>
+        <td class="col-zh">岁 <button class="btn-audio" onclick="speakChinese(this, '岁', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">suì</td>
+        <td class="col-vi">tuổi</td>
+        <td class="col-pos">Lượng từ</td>
+      </tr>
+      <tr>
+        <td class="col-zh">呢 <button class="btn-audio" onclick="speakChinese(this, '呢', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">ne</td>
+        <td class="col-vi">còn... thì sao?</td>
+        <td class="col-pos">Trợ từ</td>
+      </tr>
+      <tr>
+        <td class="col-zh">林娜 <button class="btn-audio" onclick="speakChinese(this, '林娜', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">Lín Nà</td>
+        <td class="col-vi">Lâm Na</td>
+        <td class="col-pos">Tên riêng</td>
+      </tr>
+      <tr>
+        <td class="col-zh">二十二 <button class="btn-audio" onclick="speakChinese(this, '二十二', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">èrshí'èr</td>
+        <td class="col-vi">hai mươi hai (22)</td>
+        <td class="col-pos">Số từ</td>
+      </tr>
+      <tr>
+        <td class="col-zh">比 <button class="btn-audio" onclick="speakChinese(this, '比', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">bǐ</td>
+        <td class="col-vi">so với; hơn</td>
+        <td class="col-pos">Giới từ</td>
+      </tr>
+      <tr>
+        <td class="col-zh">大 <button class="btn-audio" onclick="speakChinese(this, '大', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">dà</td>
+        <td class="col-vi">lớn (tuổi)</td>
+        <td class="col-pos">Tính từ</td>
+      </tr>
+      <tr>
+        <td class="col-zh">两 <button class="btn-audio" onclick="speakChinese(this, '两', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">liǎng</td>
+        <td class="col-vi">hai (dùng trước lượng từ)</td>
+        <td class="col-pos">Số từ</td>
+      </tr>
+      <tr>
+        <td class="col-zh">弟弟 <button class="btn-audio" onclick="speakChinese(this, '弟弟', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">dìdi</td>
+        <td class="col-vi">em trai</td>
+        <td class="col-pos">Danh từ</td>
+      </tr>
+      <tr>
+        <td class="col-zh">几 <button class="btn-audio" onclick="speakChinese(this, '几', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">jǐ</td>
+        <td class="col-vi">mấy (hỏi số lượng dưới 10)</td>
+        <td class="col-pos">Đại từ nghi vấn</td>
+      </tr>
+      <tr>
+        <td class="col-zh">他 <button class="btn-audio" onclick="speakChinese(this, '他', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">tā</td>
+        <td class="col-vi">anh ấy; cậu ấy; em ấy (nam)</td>
+        <td class="col-pos">Đại từ</td>
+      </tr>
+      <tr>
+        <td class="col-zh">八 <button class="btn-audio" onclick="speakChinese(this, '八', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">bā</td>
+        <td class="col-vi">tám (8)</td>
+        <td class="col-pos">Số từ</td>
+      </tr>
+      <tr>
+        <td class="col-zh">了 <button class="btn-audio" onclick="speakChinese(this, '了', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">le</td>
+        <td class="col-vi">rồi (trợ từ ngữ khí)</td>
+        <td class="col-pos">Trợ từ</td>
+      </tr>
+      <tr>
+        <td class="col-zh">妹妹 <button class="btn-audio" onclick="speakChinese(this, '妹妹', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">mèimei</td>
+        <td class="col-vi">em gái</td>
+        <td class="col-pos">Danh từ</td>
+      </tr>
+      <tr>
+        <td class="col-zh">多 <button class="btn-audio" onclick="speakChinese(this, '多', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">duō</td>
+        <td class="col-vi">bao nhiêu; nhiều</td>
+        <td class="col-pos">Phó từ / Tính từ</td>
+      </tr>
+      <tr>
+        <td class="col-zh">多大 <button class="btn-audio" onclick="speakChinese(this, '多大', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">duō dà</td>
+        <td class="col-vi">bao nhiêu tuổi</td>
+        <td class="col-pos">Cụm nghi vấn</td>
+      </tr>
+      <tr>
+        <td class="col-zh">她 <button class="btn-audio" onclick="speakChinese(this, '她', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">tā</td>
+        <td class="col-vi">cô ấy; chị ấy; em ấy (nữ)</td>
+        <td class="col-pos">Đại từ</td>
+      </tr>
+      <tr>
+        <td class="col-zh">十六 <button class="btn-audio" onclick="speakChinese(this, '十六', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">shíliù</td>
+        <td class="col-vi">mười sáu (16)</td>
+        <td class="col-pos">Số từ</td>
+      </tr>
+      <tr>
+        <td class="col-zh">是 <button class="btn-audio" onclick="speakChinese(this, '是', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">shì</td>
+        <td class="col-vi">là</td>
+        <td class="col-pos">Động từ</td>
+      </tr>
+      <tr>
+        <td class="col-zh">高中生 <button class="btn-audio" onclick="speakChinese(this, '高中生', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">gāozhōngshēng</td>
+        <td class="col-vi">học sinh cấp ba (THPT)</td>
+        <td class="col-pos">Danh từ</td>
+      </tr>
+      <tr>
+        <td class="col-zh">真 <button class="btn-audio" onclick="speakChinese(this, '真', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">zhēn</td>
+        <td class="col-vi">thật; thật là</td>
+        <td class="col-pos">Phó từ</td>
+      </tr>
+      <tr>
+        <td class="col-zh">很 <button class="btn-audio" onclick="speakChinese(this, '很', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">hěn</td>
+        <td class="col-vi">rất</td>
+        <td class="col-pos">Phó từ</td>
+      </tr>
+      <tr>
+        <td class="col-zh">高兴 <button class="btn-audio" onclick="speakChinese(this, '高兴', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">gāoxìng</td>
+        <td class="col-vi">vui; vui mừng</td>
+        <td class="col-pos">Tính từ</td>
+      </tr>
+      <tr>
+        <td class="col-zh">认识 <button class="btn-audio" onclick="speakChinese(this, '认识', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">rènshi</td>
+        <td class="col-vi">quen biết; làm quen</td>
+        <td class="col-pos">Động từ</td>
+      </tr>
+      <tr>
+        <td class="col-zh">也 <button class="btn-audio" onclick="speakChinese(this, '也', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">yě</td>
+        <td class="col-vi">cũng</td>
+        <td class="col-pos">Phó từ</td>
+      </tr>
+      <tr>
+        <td class="col-zh">十八 <button class="btn-audio" onclick="speakChinese(this, '十八', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">shíbā</td>
+        <td class="col-vi">mười tám (18)</td>
+        <td class="col-pos">Số từ (mở rộng)</td>
+      </tr>
+      <tr>
+        <td class="col-zh">二十五 <button class="btn-audio" onclick="speakChinese(this, '二十五', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">èrshíwǔ</td>
+        <td class="col-vi">hai mươi lăm (25)</td>
+        <td class="col-pos">Số từ (mở rộng)</td>
+      </tr>
+      <tr>
+        <td class="col-zh">三十 <button class="btn-audio" onclick="speakChinese(this, '三十', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">sānshí</td>
+        <td class="col-vi">ba mươi (30)</td>
+        <td class="col-pos">Số từ (mở rộng)</td>
+      </tr>
+      <tr>
+        <td class="col-zh">哥哥 <button class="btn-audio" onclick="speakChinese(this, '哥哥', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">gēge</td>
+        <td class="col-vi">anh trai</td>
+        <td class="col-pos">Danh từ (mở rộng)</td>
+      </tr>
+      <tr>
+        <td class="col-zh">姐姐 <button class="btn-audio" onclick="speakChinese(this, '姐姐', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">jiějie</td>
+        <td class="col-vi">chị gái</td>
+        <td class="col-pos">Danh từ (mở rộng)</td>
+      </tr>
+      <tr>
+        <td class="col-zh">朋友 <button class="btn-audio" onclick="speakChinese(this, '朋友', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">péngyou</td>
+        <td class="col-vi">bạn bè</td>
+        <td class="col-pos">Danh từ (mở rộng)</td>
+      </tr>
+      <tr>
+        <td class="col-zh">小 <button class="btn-audio" onclick="speakChinese(this, '小', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">xiǎo</td>
+        <td class="col-vi">nhỏ; ít (tuổi)</td>
+        <td class="col-pos">Tính từ (mở rộng)</td>
+      </tr>
+      <tr>
+        <td class="col-zh">三 <button class="btn-audio" onclick="speakChinese(this, '三', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">sān</td>
+        <td class="col-vi">ba (3)</td>
+        <td class="col-pos">Số từ (mở rộng)</td>
+      </tr>
+      <tr>
+        <td class="col-zh">四 <button class="btn-audio" onclick="speakChinese(this, '四', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">sì</td>
+        <td class="col-vi">bốn (4)</td>
+        <td class="col-pos">Số từ (mở rộng)</td>
+      </tr>
+      <tr>
+        <td class="col-zh">大学生 <button class="btn-audio" onclick="speakChinese(this, '大学生', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">dàxuéshēng</td>
+        <td class="col-vi">sinh viên đại học</td>
+        <td class="col-pos">Danh từ (mở rộng)</td>
+      </tr>
+      <tr>
+        <td class="col-zh">小学生 <button class="btn-audio" onclick="speakChinese(this, '小学生', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">xiǎoxuéshēng</td>
+        <td class="col-vi">học sinh tiểu học</td>
+        <td class="col-pos">Danh từ (mở rộng)</td>
+      </tr>
+      <tr>
+        <td class="col-zh">老师 <button class="btn-audio" onclick="speakChinese(this, '老师', 'female')" title="Nghe phát âm">🔊</button></td>
+        <td class="col-py">lǎoshī</td>
+        <td class="col-vi">giáo viên</td>
+        <td class="col-pos">Danh từ (mở rộng)</td>
+      </tr>
+      </tbody>
+    </table>
+
+    <div class="section-bar">PHẦN 4. THAY THẾ TỪ VÀ MỞ RỘNG</div>
+    <div class="sub-intro">Thay một thành phần trong câu gốc để tạo câu mới. Đọc câu mẫu trước, sau đó đọc ba câu mở rộng.</div>
+    
+    <div class="sub-group">
+      <div class="sub-header">
+        <span class="sub-base">我今年二十岁。</span>
+        <button class="btn-audio" onclick="speakChinese(this, '我今年二十岁。', 'female')" title="Nghe phát âm">🔊</button>
+        <span class="sub-sep">|</span>
+        <span class="sub-label">Thay số tuổi</span>
+      </div>
+      <ul class="sub-list">
+        <li>
+          <span class="sub-zh">我今年十八岁。</span>
+          <button class="btn-audio" onclick="speakChinese(this, '我今年十八岁。', 'female')" title="Nghe phát âm">🔊</button>
+          <span class="sub-py">(Wǒ jīnnián shíbā suì.)</span> – <span class="sub-vi">Tôi năm nay 18 tuổi.</span>
+        </li>
+        <li>
+          <span class="sub-zh">我今年二十五岁。</span>
+          <button class="btn-audio" onclick="speakChinese(this, '我今年二十五岁。', 'female')" title="Nghe phát âm">🔊</button>
+          <span class="sub-py">(Wǒ jīnnián èrshíwǔ suì.)</span> – <span class="sub-vi">Tôi năm nay 25 tuổi.</span>
+        </li>
+        <li>
+          <span class="sub-zh">我今年三十岁。</span>
+          <button class="btn-audio" onclick="speakChinese(this, '我今年三十岁。', 'female')" title="Nghe phát âm">🔊</button>
+          <span class="sub-py">(Wǒ jīnnián sānshí suì.)</span> – <span class="sub-vi">Tôi năm nay 30 tuổi.</span>
+        </li>
+      </ul>
+    </div>
+    <div class="sub-group">
+      <div class="sub-header">
+        <span class="sub-base">你妹妹多大？</span>
+        <button class="btn-audio" onclick="speakChinese(this, '你妹妹多大？', 'female')" title="Nghe phát âm">🔊</button>
+        <span class="sub-sep">|</span>
+        <span class="sub-label">Thay người được hỏi tuổi</span>
+      </div>
+      <ul class="sub-list">
+        <li>
+          <span class="sub-zh">你哥哥多大？</span>
+          <button class="btn-audio" onclick="speakChinese(this, '你哥哥多大？', 'female')" title="Nghe phát âm">🔊</button>
+          <span class="sub-py">(Nǐ gēge duō dà?)</span> – <span class="sub-vi">Anh trai bạn bao nhiêu tuổi?</span>
+        </li>
+        <li>
+          <span class="sub-zh">你姐姐多大？</span>
+          <button class="btn-audio" onclick="speakChinese(this, '你姐姐多大？', 'female')" title="Nghe phát âm">🔊</button>
+          <span class="sub-py">(Nǐ jiějie duō dà?)</span> – <span class="sub-vi">Chị gái bạn bao nhiêu tuổi?</span>
+        </li>
+        <li>
+          <span class="sub-zh">你朋友多大？</span>
+          <button class="btn-audio" onclick="speakChinese(this, '你朋友多大？', 'female')" title="Nghe phát âm">🔊</button>
+          <span class="sub-py">(Nǐ péngyou duō dà?)</span> – <span class="sub-vi">Bạn của bạn bao nhiêu tuổi?</span>
+        </li>
+      </ul>
+    </div>
+    <div class="sub-group">
+      <div class="sub-header">
+        <span class="sub-base">你比我大两岁。</span>
+        <button class="btn-audio" onclick="speakChinese(this, '你比我大两岁。', 'female')" title="Nghe phát âm">🔊</button>
+        <span class="sub-sep">|</span>
+        <span class="sub-label">Thay mức độ chênh lệch tuổi</span>
+      </div>
+      <ul class="sub-list">
+        <li>
+          <span class="sub-zh">你比我大三岁。</span>
+          <button class="btn-audio" onclick="speakChinese(this, '你比我大三岁。', 'female')" title="Nghe phát âm">🔊</button>
+          <span class="sub-py">(Nǐ bǐ wǒ dà sān suì.)</span> – <span class="sub-vi">Bạn lớn hơn tôi ba tuổi.</span>
+        </li>
+        <li>
+          <span class="sub-zh">你比我小两岁。</span>
+          <button class="btn-audio" onclick="speakChinese(this, '你比我小两岁。', 'female')" title="Nghe phát âm">🔊</button>
+          <span class="sub-py">(Nǐ bǐ wǒ xiǎo liǎng suì.)</span> – <span class="sub-vi">Bạn nhỏ hơn tôi hai tuổi.</span>
+        </li>
+        <li>
+          <span class="sub-zh">你比我小四岁。</span>
+          <button class="btn-audio" onclick="speakChinese(this, '你比我小四岁。', 'female')" title="Nghe phát âm">🔊</button>
+          <span class="sub-py">(Nǐ bǐ wǒ xiǎo sì suì.)</span> – <span class="sub-vi">Bạn nhỏ hơn tôi bốn tuổi.</span>
+        </li>
+      </ul>
+    </div>
+    <div class="sub-group">
+      <div class="sub-header">
+        <span class="sub-base">她是高中生。</span>
+        <button class="btn-audio" onclick="speakChinese(this, '她是高中生。', 'female')" title="Nghe phát âm">🔊</button>
+        <span class="sub-sep">|</span>
+        <span class="sub-label">Thay thân phận / bậc học</span>
+      </div>
+      <ul class="sub-list">
+        <li>
+          <span class="sub-zh">她是大学生。</span>
+          <button class="btn-audio" onclick="speakChinese(this, '她是大学生。', 'female')" title="Nghe phát âm">🔊</button>
+          <span class="sub-py">(Tā shì dàxuéshēng.)</span> – <span class="sub-vi">Cô ấy là sinh viên đại học.</span>
+        </li>
+        <li>
+          <span class="sub-zh">她是小学生。</span>
+          <button class="btn-audio" onclick="speakChinese(this, '她是小学生。', 'female')" title="Nghe phát âm">🔊</button>
+          <span class="sub-py">(Tā shì xiǎoxuéshēng.)</span> – <span class="sub-vi">Em ấy là học sinh tiểu học.</span>
+        </li>
+        <li>
+          <span class="sub-zh">她是老师。</span>
+          <button class="btn-audio" onclick="speakChinese(this, '她是老师。', 'female')" title="Nghe phát âm">🔊</button>
+          <span class="sub-py">(Tā shì lǎoshī.)</span> – <span class="sub-vi">Cô ấy là giáo viên.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="section-bar">PHẦN 5. LUYỆN VIẾT MẶT CHỮ</div>
+    <div class="write-subhead">练习汉字书写 <span>| Luyện viết toàn bộ từ vựng Bài 02 (47 mục từ)</span></div>
+    <div class="write-desc">Quan sát mẫu chữ → tô theo chữ mờ → tự viết vào các ô trống. Mỗi ô vuông luyện một chữ Hán.</div>
+    <div class="write-wrap">
+      <table class="write-table">
+        <tbody>
+          
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">你</span> <span class="w-py">nǐ</span></div>
+          <div class="w-vi">bạn</div>
+        </td>
+        <td class="grid-cell sample">你</td><td class="grid-cell trace">你</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">好</span> <span class="w-py">hǎo</span></div>
+          <div class="w-vi">tốt; khỏe; hay</div>
+        </td>
+        <td class="grid-cell sample">好</td><td class="grid-cell trace">好</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">你好</span> <span class="w-py">nǐ hǎo</span></div>
+          <div class="w-vi">xin chào</div>
+        </td>
+        <td class="grid-cell sample">你</td><td class="grid-cell sample">好</td><td class="grid-cell trace">你</td><td class="grid-cell trace">好</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">请问</span> <span class="w-py">qǐngwèn</span></div>
+          <div class="w-vi">xin hỏi</div>
+        </td>
+        <td class="grid-cell sample">请</td><td class="grid-cell sample">问</td><td class="grid-cell trace">请</td><td class="grid-cell trace">问</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">叫</span> <span class="w-py">jiào</span></div>
+          <div class="w-vi">tên là; gọi là</div>
+        </td>
+        <td class="grid-cell sample">叫</td><td class="grid-cell trace">叫</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">什么</span> <span class="w-py">shénme</span></div>
+          <div class="w-vi">gì; cái gì</div>
+        </td>
+        <td class="grid-cell sample">什</td><td class="grid-cell sample">么</td><td class="grid-cell trace">什</td><td class="grid-cell trace">么</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">名字</span> <span class="w-py">míngzi</span></div>
+          <div class="w-vi">tên</div>
+        </td>
+        <td class="grid-cell sample">名</td><td class="grid-cell sample">字</td><td class="grid-cell trace">名</td><td class="grid-cell trace">字</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">我</span> <span class="w-py">wǒ</span></div>
+          <div class="w-vi">tôi</div>
+        </td>
+        <td class="grid-cell sample">我</td><td class="grid-cell trace">我</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">张伟</span> <span class="w-py">Zhāng Wěi</span></div>
+          <div class="w-vi">Trương Vĩ</div>
+        </td>
+        <td class="grid-cell sample">张</td><td class="grid-cell sample">伟</td><td class="grid-cell trace">张</td><td class="grid-cell trace">伟</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">今年</span> <span class="w-py">jīnnián</span></div>
+          <div class="w-vi">năm nay</div>
+        </td>
+        <td class="grid-cell sample">今</td><td class="grid-cell sample">年</td><td class="grid-cell trace">今</td><td class="grid-cell trace">年</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">二十</span> <span class="w-py">èrshí</span></div>
+          <div class="w-vi">hai mươi (20)</div>
+        </td>
+        <td class="grid-cell sample">二</td><td class="grid-cell sample">十</td><td class="grid-cell trace">二</td><td class="grid-cell trace">十</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">岁</span> <span class="w-py">suì</span></div>
+          <div class="w-vi">tuổi</div>
+        </td>
+        <td class="grid-cell sample">岁</td><td class="grid-cell trace">岁</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">呢</span> <span class="w-py">ne</span></div>
+          <div class="w-vi">còn... thì sao?</div>
+        </td>
+        <td class="grid-cell sample">呢</td><td class="grid-cell trace">呢</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">林娜</span> <span class="w-py">Lín Nà</span></div>
+          <div class="w-vi">Lâm Na</div>
+        </td>
+        <td class="grid-cell sample">林</td><td class="grid-cell sample">娜</td><td class="grid-cell trace">林</td><td class="grid-cell trace">娜</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">二十二</span> <span class="w-py">èrshí'èr</span></div>
+          <div class="w-vi">hai mươi hai (22)</div>
+        </td>
+        <td class="grid-cell sample">二</td><td class="grid-cell sample">十</td><td class="grid-cell sample">二</td><td class="grid-cell trace">二</td><td class="grid-cell trace">十</td><td class="grid-cell trace">二</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">比</span> <span class="w-py">bǐ</span></div>
+          <div class="w-vi">so với; hơn</div>
+        </td>
+        <td class="grid-cell sample">比</td><td class="grid-cell trace">比</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">大</span> <span class="w-py">dà</span></div>
+          <div class="w-vi">lớn (tuổi)</div>
+        </td>
+        <td class="grid-cell sample">大</td><td class="grid-cell trace">大</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">两</span> <span class="w-py">liǎng</span></div>
+          <div class="w-vi">hai (dùng trước lượng từ)</div>
+        </td>
+        <td class="grid-cell sample">两</td><td class="grid-cell trace">两</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">弟弟</span> <span class="w-py">dìdi</span></div>
+          <div class="w-vi">em trai</div>
+        </td>
+        <td class="grid-cell sample">弟</td><td class="grid-cell sample">弟</td><td class="grid-cell trace">弟</td><td class="grid-cell trace">弟</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">几</span> <span class="w-py">jǐ</span></div>
+          <div class="w-vi">mấy (hỏi số lượng dưới 10)</div>
+        </td>
+        <td class="grid-cell sample">几</td><td class="grid-cell trace">几</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">他</span> <span class="w-py">tā</span></div>
+          <div class="w-vi">anh ấy; cậu ấy; em ấy (nam)</div>
+        </td>
+        <td class="grid-cell sample">他</td><td class="grid-cell trace">他</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">八</span> <span class="w-py">bā</span></div>
+          <div class="w-vi">tám (8)</div>
+        </td>
+        <td class="grid-cell sample">八</td><td class="grid-cell trace">八</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">了</span> <span class="w-py">le</span></div>
+          <div class="w-vi">rồi (trợ từ ngữ khí)</div>
+        </td>
+        <td class="grid-cell sample">了</td><td class="grid-cell trace">了</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">妹妹</span> <span class="w-py">mèimei</span></div>
+          <div class="w-vi">em gái</div>
+        </td>
+        <td class="grid-cell sample">妹</td><td class="grid-cell sample">妹</td><td class="grid-cell trace">妹</td><td class="grid-cell trace">妹</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">多</span> <span class="w-py">duō</span></div>
+          <div class="w-vi">bao nhiêu; nhiều</div>
+        </td>
+        <td class="grid-cell sample">多</td><td class="grid-cell trace">多</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">多大</span> <span class="w-py">duō dà</span></div>
+          <div class="w-vi">bao nhiêu tuổi</div>
+        </td>
+        <td class="grid-cell sample">多</td><td class="grid-cell sample">大</td><td class="grid-cell trace">多</td><td class="grid-cell trace">大</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">她</span> <span class="w-py">tā</span></div>
+          <div class="w-vi">cô ấy; chị ấy; em ấy (nữ)</div>
+        </td>
+        <td class="grid-cell sample">她</td><td class="grid-cell trace">她</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">十六</span> <span class="w-py">shíliù</span></div>
+          <div class="w-vi">mười sáu (16)</div>
+        </td>
+        <td class="grid-cell sample">十</td><td class="grid-cell sample">六</td><td class="grid-cell trace">十</td><td class="grid-cell trace">六</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">是</span> <span class="w-py">shì</span></div>
+          <div class="w-vi">là</div>
+        </td>
+        <td class="grid-cell sample">是</td><td class="grid-cell trace">是</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">高中生</span> <span class="w-py">gāozhōngshēng</span></div>
+          <div class="w-vi">học sinh cấp ba (THPT)</div>
+        </td>
+        <td class="grid-cell sample">高</td><td class="grid-cell sample">中</td><td class="grid-cell sample">生</td><td class="grid-cell trace">高</td><td class="grid-cell trace">中</td><td class="grid-cell trace">生</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">真</span> <span class="w-py">zhēn</span></div>
+          <div class="w-vi">thật; thật là</div>
+        </td>
+        <td class="grid-cell sample">真</td><td class="grid-cell trace">真</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">很</span> <span class="w-py">hěn</span></div>
+          <div class="w-vi">rất</div>
+        </td>
+        <td class="grid-cell sample">很</td><td class="grid-cell trace">很</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">高兴</span> <span class="w-py">gāoxìng</span></div>
+          <div class="w-vi">vui; vui mừng</div>
+        </td>
+        <td class="grid-cell sample">高</td><td class="grid-cell sample">兴</td><td class="grid-cell trace">高</td><td class="grid-cell trace">兴</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">认识</span> <span class="w-py">rènshi</span></div>
+          <div class="w-vi">quen biết; làm quen</div>
+        </td>
+        <td class="grid-cell sample">认</td><td class="grid-cell sample">识</td><td class="grid-cell trace">认</td><td class="grid-cell trace">识</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">也</span> <span class="w-py">yě</span></div>
+          <div class="w-vi">cũng</div>
+        </td>
+        <td class="grid-cell sample">也</td><td class="grid-cell trace">也</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">十八</span> <span class="w-py">shíbā</span></div>
+          <div class="w-vi">mười tám (18)</div>
+        </td>
+        <td class="grid-cell sample">十</td><td class="grid-cell sample">八</td><td class="grid-cell trace">十</td><td class="grid-cell trace">八</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">二十五</span> <span class="w-py">èrshíwǔ</span></div>
+          <div class="w-vi">hai mươi lăm (25)</div>
+        </td>
+        <td class="grid-cell sample">二</td><td class="grid-cell sample">十</td><td class="grid-cell sample">五</td><td class="grid-cell trace">二</td><td class="grid-cell trace">十</td><td class="grid-cell trace">五</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">三十</span> <span class="w-py">sānshí</span></div>
+          <div class="w-vi">ba mươi (30)</div>
+        </td>
+        <td class="grid-cell sample">三</td><td class="grid-cell sample">十</td><td class="grid-cell trace">三</td><td class="grid-cell trace">十</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">哥哥</span> <span class="w-py">gēge</span></div>
+          <div class="w-vi">anh trai</div>
+        </td>
+        <td class="grid-cell sample">哥</td><td class="grid-cell sample">哥</td><td class="grid-cell trace">哥</td><td class="grid-cell trace">哥</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">姐姐</span> <span class="w-py">jiějie</span></div>
+          <div class="w-vi">chị gái</div>
+        </td>
+        <td class="grid-cell sample">姐</td><td class="grid-cell sample">姐</td><td class="grid-cell trace">姐</td><td class="grid-cell trace">姐</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">朋友</span> <span class="w-py">péngyou</span></div>
+          <div class="w-vi">bạn bè</div>
+        </td>
+        <td class="grid-cell sample">朋</td><td class="grid-cell sample">友</td><td class="grid-cell trace">朋</td><td class="grid-cell trace">友</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">小</span> <span class="w-py">xiǎo</span></div>
+          <div class="w-vi">nhỏ; ít (tuổi)</div>
+        </td>
+        <td class="grid-cell sample">小</td><td class="grid-cell trace">小</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">三</span> <span class="w-py">sān</span></div>
+          <div class="w-vi">ba (3)</div>
+        </td>
+        <td class="grid-cell sample">三</td><td class="grid-cell trace">三</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">四</span> <span class="w-py">sì</span></div>
+          <div class="w-vi">bốn (4)</div>
+        </td>
+        <td class="grid-cell sample">四</td><td class="grid-cell trace">四</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">大学生</span> <span class="w-py">dàxuéshēng</span></div>
+          <div class="w-vi">sinh viên đại học</div>
+        </td>
+        <td class="grid-cell sample">大</td><td class="grid-cell sample">学</td><td class="grid-cell sample">生</td><td class="grid-cell trace">大</td><td class="grid-cell trace">学</td><td class="grid-cell trace">生</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">小学生</span> <span class="w-py">xiǎoxuéshēng</span></div>
+          <div class="w-vi">học sinh tiểu học</div>
+        </td>
+        <td class="grid-cell sample">小</td><td class="grid-cell sample">学</td><td class="grid-cell sample">生</td><td class="grid-cell trace">小</td><td class="grid-cell trace">学</td><td class="grid-cell trace">生</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+      <tr>
+        <td class="write-info">
+          <div><span class="w-zh">老师</span> <span class="w-py">lǎoshī</span></div>
+          <div class="w-vi">giáo viên</div>
+        </td>
+        <td class="grid-cell sample">老</td><td class="grid-cell sample">师</td><td class="grid-cell trace">老</td><td class="grid-cell trace">师</td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td><td class="grid-cell"></td>
+      </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="write-note">Lưu ý: Viết đúng thứ tự nét, cân đối chữ trong ô và giữ khoảng cách giữa các chữ.</div>
+
+    <div class="section-bar">PHẦN 6. LUYỆN NGHE VIDEO THỰC TẾ</div>
+    <div class="video-box">
+      <strong>Hướng dẫn luyện nghe:</strong> Học viên xem video bài học của <em>Hoa Ngữ Tự Nhiên</em> bao gồm phần từ vựng, cấu trúc thay thế mở rộng và tình huống giao tiếp thực tế; chú ý lắng nghe và lặp lại theo ngữ điệu tự nhiên của người bản xứ để rèn luyện phản xạ phát âm chuẩn.
+    </div>
+
+    <div class="doc-footer">
+      HOA NGỮ TỰ NHIÊN • GIÁO TRÌNH GIAO TIẾP THỰC TẾ | Bài 02
+    </div>
+  </div>
+
+  <script>
+    function speakChinese(btn, text, gender) {
+      if (!('speechSynthesis' in window)) {
+        alert('Trình duyệt của bạn chưa hỗ trợ đọc giọng nói trực tiếp. Vui lòng mở bằng Chrome, Safari hoặc Edge.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      document.querySelectorAll('.btn-audio').forEach(b => b.classList.remove('playing'));
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'zh-CN';
+      utterance.rate = 0.92;
+
+      const voices = window.speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().includes('zh'));
+      if (voices.length > 0) {
+        if (gender === 'male') {
+          const maleVoice = voices.find(v => /yunxi|yunyang|kangkang|male|man|zhiwei/i.test(v.name));
+          if (maleVoice) utterance.voice = maleVoice;
+          else utterance.pitch = 0.88;
+        } else {
+          const femaleVoice = voices.find(v => /xiaoxiao|xiaoyi|tingting|yaoyao|female|woman|huihui/i.test(v.name));
+          if (femaleVoice) utterance.voice = femaleVoice;
+          else utterance.pitch = 1.05;
+        }
+      }
+
+      btn.classList.add('playing');
+      utterance.onend = () => btn.classList.remove('playing');
+      utterance.onerror = () => btn.classList.remove('playing');
+
+      window.speechSynthesis.speak(utterance);
+    }
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+  </script>
+</body>
+</html>
