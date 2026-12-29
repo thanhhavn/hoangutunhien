@@ -3186,7 +3186,7 @@ body.self-practice-page-open .navlinks .active:after { display:none !important; 
 <div class="field"><label for="fullName">Họ và tên *</label><input autocomplete="name" id="fullName" name="fullName" placeholder="Tên của bạn" required=""/></div>
 <div class="field"><label for="phone">Số điện thoại / Zalo *</label><input autocomplete="tel" id="phone" inputmode="tel" name="phone" placeholder="09xx xxx xxx" required=""/></div>
 <div class="field"><label for="studentAge">Độ tuổi người học</label><input id="studentAge" name="studentAge" placeholder="Ví dụ: 28 tuổi"/></div>
-<div class="field"><label for="level">Trình độ hiện tại</label><select id="level" name="level"><option value="">Chọn trình độ</option><option>Chưa từng học</option><option>Mới bắt đầu / Sơ cấp</option><option>Đã học nhưng giao tiếp yếu</option><option>Trung cấp</option><option>Nâng cao</option><option>Đang luyện thi HSK / HSKK</option></select></div>
+<div class="field"><label for="level">Trình độ hiện tại</label><select id="level" name="level"><option value="">Chọn trình độ</option><option>Chưa từng học</option><option>Đã học nhưng nghe nói kém</option><option>HSK 1–2</option><option>HSK 3–4</option><option>HSK 5–6</option><option>Chưa xác định – Cần tư vấn</option></select></div>
 <div class="field full"><label for="course">Khóa học quan tâm *</label><select id="course" name="course" required=""><option value="Giao tiếp đời sống hằng ngày">Giao tiếp đời sống hằng ngày</option><option value="Giao tiếp trong công việc">Giao tiếp trong công việc</option><option value="Giao tiếp nâng cao">Giao tiếp nâng cao</option><option value="Giao tiếp HSK &amp; HSKK">Giao tiếp HSK &amp; HSKK</option><option value="Tiếng Trung trẻ em">Tiếng Trung trẻ em</option></select></div>
 <div class="field"><label for="mode">Hình thức học</label><select id="mode" name="mode"><option value="">Chưa xác định</option><option>Online</option><option>Offline</option><option>Cả hai đều được</option></select></div>
 <div class="field"><label for="schedule">Thời gian thuận tiện</label><select id="schedule" name="schedule"><option value="">Chọn thời gian</option><option>Buổi sáng</option><option>Buổi chiều</option><option>Buổi tối</option><option>Cuối tuần</option><option>Linh hoạt</option></select></div>
@@ -3337,12 +3337,11 @@ root.querySelector("#" + "registrationForm").addEventListener("submit",e=>{
         <form id="enrollForm"><div class="formgrid">
           <div class="field full"><label for="studentName">Họ và tên *</label><input id="studentName" name="studentName" required autocomplete="name" placeholder="Nhập họ tên của bạn"></div>
           <div class="field"><label for="phone">Số điện thoại / Zalo *</label><input id="phone" name="phone" required autocomplete="tel" type="tel" placeholder="Số điện thoại hoặc Zalo"></div>
-          <div class="field"><label for="studentAge">Độ tuổi người học</label><input id="studentAge" name="studentAge" type="text" inputmode="numeric" placeholder="Ví dụ: 12 tuổi"></div>
-          <div class="field"><label for="email">Email (nếu có)</label><input id="email" name="email" type="email" autocomplete="email" placeholder="ban@email.com"></div>
-          <div class="field"><label for="level">Trình độ hiện tại</label><select id="level" name="level"><option>Mới bắt đầu</option><option>Biết cơ bản</option><option>Trung cấp</option><option>Nâng cao</option><option>Chưa xác định</option></select></div>
-          <div class="field"><label for="format">Hình thức học mong muốn</label><select id="format" name="format"><option>Online 1-1</option><option>Offline</option><option>Nhóm nhỏ</option><option>Cần tư vấn</option></select></div>
-          <div class="field full"><label for="schedule">Thời gian có thể học</label><input id="schedule" name="schedule" placeholder="Ví dụ: tối các ngày trong tuần"></div>
-          <div class="field full"><label for="goal">Mục tiêu hoặc yêu cầu riêng</label><textarea id="goal" name="goal" placeholder="Bạn muốn sử dụng tiếng Trung trong tình huống nào? Bạn đang gặp khó khăn gì?"></textarea></div>
+          <div class="field"><label for="studentAge">Độ tuổi người học</label><input id="studentAge" name="studentAge" type="text" inputmode="numeric" placeholder="Ví dụ: 25 tuổi"></div>
+          <div class="field"><label for="level">Trình độ tiếng Trung hiện tại</label><select id="level" name="level"><option value="">Chọn trình độ hiện tại</option><option>Chưa từng học</option><option>Đã học nhưng nghe nói kém</option><option>HSK 1–2</option><option>HSK 3–4</option><option>HSK 5–6</option><option>Chưa xác định – Cần tư vấn</option></select></div>
+          <div class="field"><label for="format">Hình thức học mong muốn</label><select id="format" name="format"><option value="">Chọn hình thức học</option><option>Online 1-1</option><option>Online nhóm nhỏ</option><option>Học trực tiếp 1-1</option><option>Học trực tiếp nhóm nhỏ</option><option>Linh hoạt – Cần tư vấn</option></select></div>
+          <div class="field"><label for="schedule">Thời gian có thể học</label><select id="schedule" name="schedule"><option value="">Chọn khung giờ</option><option>Buổi sáng</option><option>Buổi chiều</option><option>Buổi tối</option></select></div>
+          <div class="field full"><label for="goal">Mục tiêu hoặc yêu cầu riêng</label><textarea id="goal" name="goal" placeholder="Bạn muốn sử dụng tiếng Trung trong tình huống nào? Bạn đang muốn cải thiện kỹ năng gì?"></textarea></div>
         </div>
         <div class="notice">Bản demo hiện chưa gửi dữ liệu đến trung tâm và chưa thu tiền. Cần kết nối biểu mẫu có lưu dữ liệu, chính sách quyền riêng tư và cổng thanh toán trước khi nhận đăng ký thật.</div>
         <div class="formActions"><button class="btn" type="submit">Đăng ký</button></div><div class="demoMsg" id="demoMsg" role="status"></div>
@@ -3418,8 +3417,8 @@ const languageCopy = {
     detailContent:"Nội dung chính", detailAudience:"Đối tượng phù hợp", detailDuration:"Thời lượng dự kiến",
     detailFee:"Học phí", feeText:"Sẽ được trung tâm xác nhận theo lộ trình và hình thức học.",
     enrollTitle:"Đăng ký tư vấn khóa học", enrollHint:"Điền thông tin để trung tâm xác nhận trình độ, lịch học và học phí trước khi thanh toán.",
-    studentName:"Họ và tên *", namePlaceholder:"Nhập họ tên của bạn", phone:"Số điện thoại *",
-    phonePlaceholder:"Số điện thoại liên hệ", email:"Email (nếu có)", level:"Trình độ hiện tại",
+    studentName:"Họ và tên *", namePlaceholder:"Nhập họ tên của bạn", phone:"Số điện thoại / Zalo *",
+    phonePlaceholder:"Số điện thoại liên hệ", age:"Độ tuổi người học", agePlaceholder:"Ví dụ: 25 tuổi", level:"Trình độ tiếng Trung hiện tại",
     format:"Hình thức học mong muốn", schedule:"Thời gian có thể học",
     schedulePlaceholder:"Ví dụ: tối các ngày trong tuần", goal:"Mục tiêu hoặc yêu cầu riêng",
     goalPlaceholder:"Bạn muốn sử dụng tiếng Trung trong tình huống nào? Bạn đang gặp khó khăn gì?",
@@ -3498,8 +3497,8 @@ const languageCopy = {
     feeText:"The centre will confirm the fee based on your learning plan and course format.",
     enrollTitle:"Enquire about this course",
     enrollHint:"Share your details so the centre can confirm your level, schedule and course fees before payment.",
-    studentName:"Full name *", namePlaceholder:"Enter your full name", phone:"Phone number *",
-    phonePlaceholder:"Your contact number", email:"Email (optional)", level:"Current Chinese level",
+    studentName:"Full name *", namePlaceholder:"Enter your full name", phone:"Phone / Zalo number *",
+    phonePlaceholder:"Your contact number", age:"Learner age", agePlaceholder:"e.g. 25 years old", level:"Current Chinese level",
     format:"Preferred learning format", schedule:"When are you available?",
     schedulePlaceholder:"e.g. weekday evenings", goal:"Your goals or specific requirements",
     goalPlaceholder:"How would you like to use Chinese?",
@@ -3612,10 +3611,11 @@ function applyLanguage(lang){
   const footerHeads=document.querySelectorAll(".footerGrid h4");if(footerHeads[0])footerHeads[0].textContent=copy("footerCourses");if(footerHeads[1])footerHeads[1].textContent=copy("footerInfo");
   const footerLinks=document.querySelectorAll(".footerLinks a");const footerLabels=currentLanguage==="en"?["Everyday Chinese","Workplace Chinese","Advanced Chinese","HSK & Exam Preparation","Chinese for Children","About us","Our approach","FAQs","Course enquiries"]:["Giao tiếp đời sống","Giao tiếp công việc","Nâng cao","HSK & kỳ thi","Tiếng Trung trẻ em","Giới thiệu","Phương pháp học","Câu hỏi thường gặp","Đăng ký khóa học"];footerLinks.forEach((a,i)=>{if(footerLabels[i])a.textContent=footerLabels[i]});
   const footerPs=document.querySelectorAll(".footerGrid > div > p");if(footerPs[1])footerPs[1].textContent=copy("footerContact");
-  const formLabels=document.querySelectorAll("#enrollForm label");const labelKeys=["studentName","phone","email","level","format","schedule","goal"];formLabels.forEach((el,i)=>{if(labelKeys[i])el.textContent=copy(labelKeys[i])});
-  const placeholders={studentName:"namePlaceholder",phone:"phonePlaceholder",schedule:"schedulePlaceholder",goal:"goalPlaceholder"};Object.entries(placeholders).forEach(([id,k])=>{const el=document.getElementById(id);if(el)el.placeholder=copy(k)});
-  const selects=document.querySelectorAll("#level option");const levelEN=["Beginner","Basic","Intermediate","Advanced","Not sure yet"];const levelVI=["Mới bắt đầu","Biết cơ bản","Trung cấp","Nâng cao","Chưa xác định"];selects.forEach((o,i)=>o.textContent=(currentLanguage==="en"?levelEN:levelVI)[i]||o.textContent);
-  const formatOptions=document.querySelectorAll("#format option");const formatEN=["Online 1-to-1","In person","Small group","I’d like advice"];const formatVI=["Online 1-1","Offline","Nhóm nhỏ","Cần tư vấn"];formatOptions.forEach((o,i)=>o.textContent=(currentLanguage==="en"?formatEN:formatVI)[i]||o.textContent);
+  const formLabels=document.querySelectorAll("#enrollForm label");const labelKeys=["studentName","phone","age","level","format","schedule","goal"];formLabels.forEach((el,i)=>{if(labelKeys[i])el.textContent=copy(labelKeys[i])});
+  const placeholders={studentName:"namePlaceholder",phone:"phonePlaceholder",studentAge:"agePlaceholder",goal:"goalPlaceholder"};Object.entries(placeholders).forEach(([id,k])=>{const el=document.getElementById(id);if(el)el.placeholder=copy(k)});
+  const levelOptions=document.querySelectorAll("#level option");const levelEN=["Choose current level","Never studied Chinese","Have studied, but weak in listening and speaking","HSK 1–2","HSK 3–4","HSK 5–6","Not sure – I need advice"];const levelVI=["Chọn trình độ hiện tại","Chưa từng học","Đã học nhưng nghe nói kém","HSK 1–2","HSK 3–4","HSK 5–6","Chưa xác định – Cần tư vấn"];levelOptions.forEach((o,i)=>o.textContent=(currentLanguage==="en"?levelEN:levelVI)[i]||o.textContent);
+  const formatOptions=document.querySelectorAll("#format option");const formatEN=["Choose learning format","Online 1-to-1","Online small group","In-person 1-to-1","In-person small group","Flexible – I need advice"];const formatVI=["Chọn hình thức học","Online 1-1","Online nhóm nhỏ","Học trực tiếp 1-1","Học trực tiếp nhóm nhỏ","Linh hoạt – Cần tư vấn"];formatOptions.forEach((o,i)=>o.textContent=(currentLanguage==="en"?formatEN:formatVI)[i]||o.textContent);
+  const scheduleOptions=document.querySelectorAll("#schedule option");const scheduleEN=["Choose a time slot","Morning","Afternoon","Evening"];const scheduleVI=["Chọn khung giờ","Buổi sáng","Buổi chiều","Buổi tối"];scheduleOptions.forEach((o,i)=>o.textContent=(currentLanguage==="en"?scheduleEN:scheduleVI)[i]||o.textContent);
   setText("#detailFee","feeText");
   const aboutEN={
     title:"ABOUT US<br><span>NATURAL CHINESE TUTORING CENTER</span>",
