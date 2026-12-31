@@ -3186,7 +3186,7 @@ body.self-practice-page-open .navlinks .active:after { display:none !important; 
 <div class="field"><label for="fullName">Họ và tên *</label><input autocomplete="name" id="fullName" name="fullName" placeholder="Tên của bạn" required=""/></div>
 <div class="field"><label for="phone">Số điện thoại / Zalo *</label><input autocomplete="tel" id="phone" inputmode="tel" name="phone" placeholder="09xx xxx xxx" required=""/></div>
 <div class="field"><label for="studentAge">Độ tuổi người học</label><input id="studentAge" name="studentAge" placeholder="Ví dụ: 28 tuổi"/></div>
-<div class="field"><label for="level">Trình độ hiện tại</label><select id="level" name="level"><option value="">Chọn trình độ</option><option>Chưa từng học</option><option>Đã học nhưng nghe nói kém</option><option>HSK 1–2</option><option>HSK 3–4</option><option>HSK 5–6</option><option>Chưa xác định – Cần tư vấn</option></select></div>
+<div class="field"><label for="level">Trình độ hiện tại</label><select id="level" name="level"><option value="">Chọn trình độ</option><option>Chưa từng học</option><option>Đã học nhưng nghe nói kém</option><option>HSK 1–2</option><option>HSK 3–4</option><option>HSK 5–6</option><option>Chưa xác định</option></select></div>
 <div class="field full"><label for="course">Khóa học quan tâm *</label><select id="course" name="course" required=""><option value="Giao tiếp đời sống hằng ngày">Giao tiếp đời sống hằng ngày</option><option value="Giao tiếp trong công việc">Giao tiếp trong công việc</option><option value="Giao tiếp nâng cao">Giao tiếp nâng cao</option><option value="Giao tiếp HSK &amp; HSKK">Giao tiếp HSK &amp; HSKK</option><option value="Tiếng Trung trẻ em">Tiếng Trung trẻ em</option></select></div>
 <div class="field"><label for="mode">Hình thức học</label><select id="mode" name="mode"><option value="">Chưa xác định</option><option>Online</option><option>Offline</option><option>Cả hai đều được</option></select></div>
 <div class="field"><label for="schedule">Thời gian thuận tiện</label><select id="schedule" name="schedule"><option value="">Chọn thời gian</option><option>Buổi sáng</option><option>Buổi chiều</option><option>Buổi tối</option><option>Cuối tuần</option><option>Linh hoạt</option></select></div>
@@ -3265,18 +3265,26 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&backdrop.classList.
 root.querySelector("#" + "registrationForm").addEventListener("submit",e=>{
  e.preventDefault();
  const form=e.currentTarget,fd=new FormData(form);
- const order="HNTN-DEMO-"+new Date().toISOString().slice(2,10).replace(/-/g,"")+"-"+Math.random().toString(36).slice(2,7).toUpperCase();
- const name=String(fd.get("fullName")||"");
- const course=String(fd.get("course")||"");
- const phone=String(fd.get("phone")||"");
- const makePattern=()=>{let cells="";for(let y=0;y<29;y++)for(let x=0;x<29;x++){const finder=(ox,oy)=>x>=ox&&x<ox+7&&y>=oy&&y<oy+7&&(x===ox||x===ox+6||y===oy||y===oy+6||(x>=ox+2&&x<=ox+4&&y>=oy+2&&y<=oy+4));if(finder(1,1)||finder(21,1)||finder(1,21))continue;if(((x*17+y*31+x*y*7)%11)<5)cells+=`<rect x="${x}" y="${y}" width="1" height="1"/>`;}return cells};
- const qr=`<svg viewBox="0 0 31 31" role="img" aria-label="Hình minh họa mã QR demo" xmlns="http://www.w3.org/2000/svg"><rect width="31" height="31" fill="white"/><g fill="#14243a">${makePattern()}<path d="M1 1h7v7H1z M2 2h5v5H2z" fill="#14243a"/><path d="M3 3h3v3H3z" fill="white"/><path d="M21 1h7v7h-7z M22 2h5v5h-5z" fill="#14243a"/><path d="M23 3h3v3h-3z" fill="white"/><path d="M1 21h7v7H1z M2 22h5v5H2z" fill="#14243a"/><path d="M3 23h3v3H3z" fill="white"/></g></svg>`;
- const area=form.closest(".form-area");
- area.innerHTML=`<div class="demo-checkout"><div class="demo-step">BƯỚC 2 / 2 · XEM TRƯỚC THANH TOÁN</div><h3>Đăng ký đã được tạo</h3><p class="demo-intro">Cảm ơn <strong>${name.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}</strong>. Đây là màn hình thanh toán mô phỏng để chị kiểm tra giao diện.</p><div class="demo-alert">THANH TOÁN DEMO – KHÔNG CHUYỂN TIỀN THẬT</div><div class="demo-summary"><div><span>Mã đăng ký</span><strong>${order}</strong></div><div><span>Khóa học</span><strong>${course}</strong></div><div><span>Số điện thoại</span><strong>${phone}</strong></div><div><span>Gói học</span><strong>Gói học mẫu · Chưa áp dụng</strong></div><div><span>Học phí</span><strong>Chưa cấu hình</strong></div><div><span>Trạng thái</span><strong class="demo-status">Chờ thiết lập thanh toán thật</strong></div></div><div class="demo-pay"><div class="demo-qr">${qr}<span>QR MINH HỌA</span></div><div class="demo-bank"><div class="demo-bank-name">NGÂN HÀNG DEMO</div><p><span>Chủ tài khoản</span><strong>HOA NGU TU NHIEN (MAU)</strong></p><p><span>Số tài khoản</span><strong>0000 0000 0000</strong></p><p><span>Số tiền</span><strong>Chưa xác định</strong></p><p><span>Nội dung chuyển khoản</span><strong>${order}</strong></p></div></div><p class="demo-warning">Thông tin ngân hàng, số tài khoản và QR ở trên đều là dữ liệu giả lập. QR không phải mã thanh toán hợp lệ. Chưa có giao dịch hoặc khoản tiền nào được ghi nhận.</p><div class="demo-actions"><button type="button" class="primary" id="demoBack">QUAY LẠI</button><button type="button" class="secondary" id="demoClose">ĐÓNG</button></div></div>`;
- const style=document.createElement("style");style.textContent=`.demo-checkout{color:#25364c}.demo-step{font-size:10px;letter-spacing:1.5px;color:#a17d2d;font-weight:800;margin-bottom:9px}.demo-checkout h3{margin:0 0 8px}.demo-intro{font-size:13px;line-height:1.6}.demo-alert{background:#fff1e9;border:1px solid #e8a17c;color:#9a3f19;border-radius:9px;padding:12px;text-align:center;font-size:12px;font-weight:900;letter-spacing:.5px;margin:15px 0}.demo-summary{border:1px solid #e6e9ee;border-radius:12px;padding:12px 14px;display:grid;gap:10px}.demo-summary div{display:flex;justify-content:space-between;gap:12px;font-size:12px}.demo-summary span,.demo-bank span{color:#788395}.demo-summary strong{text-align:right}.demo-status{color:#a17d2d}.demo-pay{display:grid;grid-template-columns:135px 1fr;gap:15px;align-items:center;margin-top:16px;padding:14px;background:#f7f8fa;border-radius:12px}.demo-qr{display:grid;justify-items:center;gap:6px}.demo-qr svg{width:125px;height:125px;padding:6px;border:1px solid #e1e4e8;border-radius:7px}.demo-qr span{font-size:9px;font-weight:800;letter-spacing:1px;color:#9a3f19}.demo-bank-name{font-weight:900;color:#18314f;margin-bottom:8px}.demo-bank p{margin:7px 0;display:grid;gap:2px;font-size:11px;overflow-wrap:anywhere}.demo-bank strong{font-size:11px}.demo-warning{font-size:11px;line-height:1.55;color:#98502d;margin:12px 0}.demo-actions{display:flex;gap:10px}.demo-actions button{flex:1}.demo-actions .secondary{border:1px solid #d8dde5;background:white;color:#26364c;border-radius:9px;padding:12px;font-weight:800}@media(max-width:480px){.demo-pay{grid-template-columns:1fr}.demo-qr svg{width:145px;height:145px}.demo-summary div{align-items:flex-start}.demo-actions{flex-direction:column}}`;
- root.appendChild(style);
- root.querySelector("#demoBack").addEventListener("click",()=>location.reload());
- root.querySelector("#demoClose").addEventListener("click",()=>{const b=root.querySelector("#modalBackdrop");if(b)b.classList.remove("open");});
+ const lines=[
+  "ĐĂNG KÝ TƯ VẤN - HOA NGỮ TỰ NHIÊN",
+  "Họ tên: "+fd.get("fullName"),
+  "Điện thoại/Zalo: "+fd.get("phone"),
+  "Độ tuổi: "+(fd.get("studentAge")||"Chưa cung cấp"),
+  "Trình độ: "+(fd.get("level")||"Chưa cung cấp"),
+  "Khóa học: "+fd.get("course"),
+  "Hình thức: "+(fd.get("mode")||"Chưa xác định"),
+  "Thời gian: "+(fd.get("schedule")||"Chưa xác định"),
+  "Mục tiêu/khó khăn: "+(fd.get("goal")||"Chưa cung cấp")
+ ];
+ const message=lines.join("\n"),feedback=root.querySelector("#" + "feedback");
+ if(CONFIG.whatsappNumber){
+  const url="https://wa.me/"+CONFIG.whatsappNumber+"?text="+encodeURIComponent(message);
+  window.open(url,"_blank","noopener");
+  feedback.textContent="Thông tin đã được chuẩn bị. Vui lòng nhấn Gửi trong WhatsApp để chuyển đăng ký đến trung tâm.";
+ }else{
+  feedback.textContent="Biểu mẫu đã kiểm tra đầy đủ thông tin. Để nhận đăng ký thực tế, quản trị website cần điền số WhatsApp của trung tâm tại CONFIG.whatsappNumber trong mã nguồn. Hiện tại chưa có dữ liệu nào được gửi đi.";
+ }
+ feedback.classList.add("show");
 });
 
 })();</script>
@@ -3325,18 +3333,18 @@ root.querySelector("#" + "registrationForm").addEventListener("submit",e=>{
     <div class="modalhead"><div><h2 id="modalTitle">Chi tiết khóa học</h2><p id="modalSubtitle">Lộ trình học thực tế theo mục tiêu của bạn</p></div><div class="modalTools"><button class="modalExpand" id="courseModalExpand" type="button" aria-label="Phóng to bảng chi tiết" title="Phóng to bảng chi tiết"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button class="close" id="courseModalClose" type="button" aria-label="Đóng" title="Đóng cửa sổ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg></button></div></div>
     <div class="modalcontent">
       <div class="courseDetail"><h3 id="detailName"></h3><p id="detailIntro"></p><div class="detailLabel">Mục tiêu khóa học</div><ul id="detailGoals"></ul><div class="detailLabel">Nội dung chính</div><ul id="detailContent"></ul><div class="detailLabel">Đối tượng phù hợp</div><p id="detailAudience"></p><div class="detailLabel">Thời lượng dự kiến</div><p id="detailDuration"></p><div class="detailLabel">Học phí</div><p id="detailFee">Sẽ được trung tâm xác nhận theo lộ trình và hình thức học.</p></div>
-      <div class="formArea"><h3>Đăng ký khóa học</h3><p class="hint">Hoàn tất thông tin để chọn gói học, kiểm tra học phí và chuyển sang bước thanh toán.</p>
+      <div class="formArea"><h3>Đăng ký khóa học</h3><p class="hint">Vui lòng điền đầy đủ thông tin để đăng ký chương trình học. Trung tâm sẽ tiếp nhận và liên hệ xác nhận thông tin lớp học.</p>
         <form id="enrollForm"><div class="formgrid">
           <div class="field full"><label for="studentName">Họ và tên *</label><input id="studentName" name="studentName" required autocomplete="name" placeholder="Nhập họ tên của bạn"></div>
           <div class="field"><label for="phone">Số điện thoại / Zalo *</label><input id="phone" name="phone" required autocomplete="tel" type="tel" placeholder="Số điện thoại hoặc Zalo"></div>
           <div class="field"><label for="studentAge">Độ tuổi người học</label><input id="studentAge" name="studentAge" type="text" inputmode="numeric" placeholder="Ví dụ: 25 tuổi"></div>
-          <div class="field"><label for="level">Trình độ tiếng Trung hiện tại</label><select id="level" name="level"><option value="">Chọn trình độ hiện tại</option><option>Chưa từng học</option><option>Đã học nhưng nghe nói kém</option><option>HSK 1–2</option><option>HSK 3–4</option><option>HSK 5–6</option><option>Chưa xác định – Cần tư vấn</option></select></div>
-          <div class="field"><label for="format">Hình thức học mong muốn</label><select id="format" name="format"><option value="">Chọn hình thức học</option><option>Online 1-1</option><option>Online nhóm nhỏ</option><option>Học trực tiếp 1-1</option><option>Học trực tiếp nhóm nhỏ</option><option>Linh hoạt – Cần tư vấn</option></select></div>
+          <div class="field"><label for="level">Trình độ tiếng Trung hiện tại</label><select id="level" name="level"><option value="">Chọn trình độ hiện tại</option><option>Chưa từng học</option><option>Đã học nhưng nghe nói kém</option><option>HSK 1–2</option><option>HSK 3–4</option><option>HSK 5–6</option><option>Chưa xác định</option></select></div>
+          <div class="field"><label for="format">Hình thức học mong muốn</label><select id="format" name="format"><option value="">Chọn hình thức học</option><option>Online 1-1</option><option>Online nhóm nhỏ</option><option>Học trực tiếp 1-1</option><option>Học trực tiếp nhóm nhỏ</option></select></div>
           <div class="field"><label for="schedule">Thời gian có thể học</label><select id="schedule" name="schedule"><option value="">Chọn khung giờ</option><option>Buổi sáng</option><option>Buổi chiều</option><option>Buổi tối</option></select></div>
           <div class="field full"><label for="goal">Mục tiêu hoặc yêu cầu riêng</label><textarea id="goal" name="goal" placeholder="Bạn muốn sử dụng tiếng Trung trong tình huống nào? Bạn đang muốn cải thiện kỹ năng gì?"></textarea></div>
         </div>
-        <div class="notice">Sau khi gửi thông tin, hệ thống sẽ tạo mã đăng ký và hiển thị bước xác nhận gói học, học phí, phương thức thanh toán. Bản hiện tại là giao diện thiết kế; chưa lưu dữ liệu, chưa tạo QR thanh toán và chưa thu tiền.</div>
-        <div class="formActions"><button class="btn" type="submit">Tiếp tục đăng ký</button></div><div class="demoMsg" id="demoMsg" role="status"></div>
+        <div class="notice">Vui lòng kiểm tra lại thông tin trước khi gửi đăng ký. Sau khi tiếp nhận, trung tâm sẽ liên hệ để xác nhận lớp học và hướng dẫn hoàn tất thủ tục nhập học.</div>
+        <div class="formActions"><button class="btn" type="submit">Đăng ký học</button></div><div class="demoMsg" id="demoMsg" role="status"></div>
         </form>
       </div>
     </div>
@@ -3408,15 +3416,15 @@ const languageCopy = {
     modalSubtitle:"Lộ trình học thực tế theo mục tiêu của bạn", detailGoals:"Mục tiêu khóa học",
     detailContent:"Nội dung chính", detailAudience:"Đối tượng phù hợp", detailDuration:"Thời lượng dự kiến",
     detailFee:"Học phí", feeText:"Sẽ được trung tâm xác nhận theo lộ trình và hình thức học.",
-    enrollTitle:"Đăng ký tư vấn khóa học", enrollHint:"Điền thông tin để trung tâm xác nhận trình độ, lịch học và học phí trước khi thanh toán.",
+    enrollTitle:"Đăng ký khóa học", enrollHint:"Vui lòng điền đầy đủ thông tin để đăng ký chương trình học. Trung tâm sẽ tiếp nhận và liên hệ xác nhận thông tin lớp học.",
     studentName:"Họ và tên *", namePlaceholder:"Nhập họ tên của bạn", phone:"Số điện thoại / Zalo *",
     phonePlaceholder:"Số điện thoại liên hệ", age:"Độ tuổi người học", agePlaceholder:"Ví dụ: 25 tuổi", level:"Trình độ tiếng Trung hiện tại",
     format:"Hình thức học mong muốn", schedule:"Thời gian có thể học",
     schedulePlaceholder:"Ví dụ: tối các ngày trong tuần", goal:"Mục tiêu hoặc yêu cầu riêng",
     goalPlaceholder:"Bạn muốn sử dụng tiếng Trung trong tình huống nào? Bạn đang gặp khó khăn gì?",
-    notice:"Bản demo hiện chưa gửi dữ liệu đến trung tâm và chưa thu tiền. Cần kết nối biểu mẫu có lưu dữ liệu, chính sách quyền riêng tư và cổng thanh toán trước khi nhận đăng ký thật.",
-    submit:"Đăng ký", cancel:"Để sau", close:"Đóng",
-    modalTitle:"Chi tiết khóa học", demoMessage:"Thông tin đã được kiểm tra trên giao diện mẫu, nhưng CHƯA được gửi đến trung tâm. Trước khi nhận đăng ký thật, cần kết nối biểu mẫu lưu dữ liệu và quy trình xác nhận học phí/thanh toán.",
+    notice:"Vui lòng kiểm tra lại thông tin trước khi gửi đăng ký. Sau khi tiếp nhận, trung tâm sẽ liên hệ để xác nhận lớp học và hướng dẫn hoàn tất thủ tục nhập học.",
+    submit:"Đăng ký học", close:"Đóng",
+    modalTitle:"Chi tiết khóa học", demoMessage:"Biểu mẫu hiện đang ở chế độ xem trước. Thông tin chưa được gửi đến trung tâm. Vui lòng liên hệ trung tâm để hoàn tất đăng ký học.",
     courseCode:"Mã khóa học:", courseGoal:"Mục tiêu:", courseAudience:"Đối tượng:",
     courseDuration:"Thời lượng:", courseContent:"Nội dung:", cardInfo:"Thông tin lịch học và học phí sẽ được tư vấn theo trình độ, mục tiêu.",
     cardButton:"Xem chi tiết & đăng ký →", durationLabel:"Dự kiến"
@@ -3709,7 +3717,7 @@ const expandIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 
 function closeCourse(){modal.classList.remove('open');modal.querySelector('.modalbox').classList.remove('expanded');modal.classList.remove('is-expanded');const expandBtn=document.getElementById('courseModalExpand');expandBtn.setAttribute('aria-label','Phóng to bảng chi tiết');expandBtn.setAttribute('title','Phóng to bảng chi tiết');expandBtn.innerHTML=expandIcon;document.body.style.overflow='';}
 grid.addEventListener('click',e=>{const b=e.target.closest('[data-course]');if(b)openCourse(b.dataset.course)});
 modal.querySelector('#courseModalClose').addEventListener('click',closeCourse);document.getElementById('courseModalExpand').addEventListener('click',()=>{const box=modal.querySelector('.modalbox');const expanded=box.classList.toggle('expanded');modal.classList.toggle('is-expanded',expanded);const btn=document.getElementById('courseModalExpand');btn.innerHTML=expanded?shrinkIcon:expandIcon;btn.setAttribute('aria-label',expanded?'Thu nhỏ bảng chi tiết':'Phóng to bảng chi tiết');btn.setAttribute('title',expanded?'Thu nhỏ bảng chi tiết':'Phóng to bảng chi tiết');});modal.addEventListener('click',e=>{if(e.target===modal)closeCourse()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCourse()});
-document.getElementById('enrollForm').addEventListener('submit',e=>{e.preventDefault();const msg=document.getElementById('demoMsg');msg.textContent='Đây là bản xem trước giao diện. Khi kết nối hệ thống thật, bước tiếp theo sẽ hiển thị gói học, học phí và QR thanh toán của đơn đăng ký.';msg.classList.add('show');});
+document.getElementById('enrollForm').addEventListener('submit',e=>{e.preventDefault();const msg=document.getElementById('demoMsg');msg.textContent=copy('demoMessage');msg.classList.add('show');});
 document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('navlinks').classList.toggle('show'));document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('show')));document.getElementById('year').textContent=new Date().getFullYear();
 document.querySelectorAll('.langBtn').forEach(button=>button.addEventListener('click',()=>{
   applyLanguage(button.dataset.lang);
