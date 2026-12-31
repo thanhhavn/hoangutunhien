@@ -2438,6 +2438,27 @@ body.self-practice-page-open .navlinks .active:after { display:none !important; 
 }
 </style>
 
+
+<style id="payment-step-styles">
+#paymentStep{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(12,25,55,.68);overflow:auto}
+#paymentStep.open{display:flex}
+#paymentStep .paymentPanel{position:relative;width:min(560px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:22px;padding:28px;box-shadow:0 24px 80px rgba(0,0,0,.25);color:#17233f}
+#paymentStep .paymentClose{position:absolute;right:16px;top:14px;border:0;background:#f0f3f9;border-radius:50%;width:38px;height:38px;font-size:23px;cursor:pointer;color:#26385c}
+#paymentStep h2{margin:4px 44px 8px 0;color:#1745bd;font-size:25px}
+#paymentStep .paymentLead{color:#596579;line-height:1.6;margin:0 0 18px}
+#paymentStep .bankDetails{background:#f5f7fc;border:1px solid #e4e9f4;border-radius:14px;padding:16px;margin:14px 0;line-height:1.8}
+#paymentStep .bankDetails strong{color:#162b57}
+#paymentStep .qrWrap{text-align:center;margin:18px auto}
+#paymentStep .qrWrap img{display:block;width:min(100%,330px);height:auto;margin:auto;border-radius:12px;border:1px solid #edf0f5}
+#paymentStep .paymentNote{font-size:13px;color:#667085;line-height:1.6}
+#paymentStep .paymentActions{display:grid;gap:10px;margin-top:18px}
+#paymentStep .paymentActions a{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;border-radius:12px;padding:14px 18px;font-weight:700}
+#paymentStep .zaloConfirm{background:#0755d9;color:#fff}
+#paymentStep .copyAccount{background:#eef3ff;color:#1745bd;border:1px solid #d9e4ff;cursor:pointer}
+#paymentStep .paymentDone{background:#f0f8f3;color:#23613b;padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.5;margin-top:14px}
+@media(max-width:520px){#paymentStep{padding:10px}#paymentStep .paymentPanel{padding:22px 17px;border-radius:17px}#paymentStep h2{font-size:22px}}
+</style>
+
 </head>
 <body>
 <div class="topline">
@@ -3717,7 +3738,25 @@ const expandIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 
 function closeCourse(){modal.classList.remove('open');modal.querySelector('.modalbox').classList.remove('expanded');modal.classList.remove('is-expanded');const expandBtn=document.getElementById('courseModalExpand');expandBtn.setAttribute('aria-label','Phóng to bảng chi tiết');expandBtn.setAttribute('title','Phóng to bảng chi tiết');expandBtn.innerHTML=expandIcon;document.body.style.overflow='';}
 grid.addEventListener('click',e=>{const b=e.target.closest('[data-course]');if(b)openCourse(b.dataset.course)});
 modal.querySelector('#courseModalClose').addEventListener('click',closeCourse);document.getElementById('courseModalExpand').addEventListener('click',()=>{const box=modal.querySelector('.modalbox');const expanded=box.classList.toggle('expanded');modal.classList.toggle('is-expanded',expanded);const btn=document.getElementById('courseModalExpand');btn.innerHTML=expanded?shrinkIcon:expandIcon;btn.setAttribute('aria-label',expanded?'Thu nhỏ bảng chi tiết':'Phóng to bảng chi tiết');btn.setAttribute('title',expanded?'Thu nhỏ bảng chi tiết':'Phóng to bảng chi tiết');});modal.addEventListener('click',e=>{if(e.target===modal)closeCourse()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCourse()});
-document.getElementById('enrollForm').addEventListener('submit',e=>{e.preventDefault();const msg=document.getElementById('demoMsg');msg.textContent=copy('demoMessage');msg.classList.add('show');});
+document.getElementById('enrollForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const form=e.currentTarget;
+ if(!form.reportValidity()) return;
+ document.getElementById('paymentStep').classList.add('open');
+ document.body.style.overflow='hidden';
+});
+document.getElementById('paymentClose')?.addEventListener('click',()=>{
+ document.getElementById('paymentStep').classList.remove('open');
+ document.body.style.overflow='';
+});
+document.getElementById('paymentStep')?.addEventListener('click',e=>{
+ if(e.target.id==='paymentStep'){e.currentTarget.classList.remove('open');document.body.style.overflow='';}
+});
+document.getElementById('copyPaymentAccount')?.addEventListener('click',async()=>{
+ const button=document.getElementById('copyPaymentAccount');
+ try{await navigator.clipboard.writeText('19033114680016');button.textContent='Đã sao chép số tài khoản';}
+ catch(err){button.textContent='Số tài khoản: 19033114680016';}
+});
 document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('navlinks').classList.toggle('show'));document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('show')));document.getElementById('year').textContent=new Date().getFullYear();
 document.querySelectorAll('.langBtn').forEach(button=>button.addEventListener('click',()=>{
   applyLanguage(button.dataset.lang);
@@ -4300,6 +4339,29 @@ document.addEventListener('click', (event) => {
   .navinner #navlinks > .navDropdown > .navDropToggle { text-transform:uppercase !important; }
 }
 </style>
+
+<div id="paymentStep" role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
+ <div class="paymentPanel">
+  <button class="paymentClose" type="button" id="paymentClose" aria-label="Đóng">×</button>
+  <h2 id="paymentTitle">Hoàn tất đăng ký học phí</h2>
+  <p class="paymentLead">Cảm ơn bạn đã đăng ký. Vui lòng chuyển khoản theo thông tin dưới đây để hoàn tất bước thanh toán.</p>
+  <div class="bankDetails">
+   <div><strong>Ngân hàng:</strong> Techcombank</div>
+   <div><strong>Chủ tài khoản:</strong> CHUNG LE MY</div>
+   <div><strong>Số tài khoản:</strong> <span id="paymentAccount">19033114680016</span></div>
+   <div><strong>Số tiền:</strong> Theo học phí của khóa học đã đăng ký</div>
+   <div><strong>Nội dung chuyển khoản:</strong> Học phí + Họ tên học viên</div>
+  </div>
+  <div class="qrWrap"><img src="payment-qr-techcombank.jpg" alt="Mã QR Techcombank nhận học phí của CHUNG LE MY"></div>
+  <p class="paymentNote">Bạn hãy kiểm tra đúng tên người nhận trước khi xác nhận giao dịch. Sau khi chuyển khoản, nhấn nút bên dưới để gửi ảnh biên lai qua Zalo. Trung tâm sẽ kiểm tra và xác nhận đăng ký.</p>
+  <div class="paymentActions">
+   <a class="zaloConfirm" href="https://zalo.me/0902401886" target="_blank" rel="noopener">Gửi xác nhận thanh toán qua Zalo</a>
+   <button class="copyAccount" type="button" id="copyPaymentAccount">Sao chép số tài khoản</button>
+  </div>
+  <div class="paymentDone">Lưu ý: Đăng ký chỉ được xác nhận hoàn tất sau khi trung tâm kiểm tra giao dịch và xác nhận học phí.</div>
+ </div>
+</div>
+
 </body>
 </html>
 
