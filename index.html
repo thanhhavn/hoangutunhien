@@ -3761,14 +3761,26 @@ document.getElementById('enrollForm').addEventListener('submit',e=>{
  const amount=selectedFormat==='online-1-1'?'3.000.000 VNĐ':(selectedFormat==='online-small'?'2.000.000 VNĐ':'');
  document.getElementById('paymentAmount').textContent=amount+' / 8 buổi / 2 buổi mỗi tuần';
  document.getElementById('paymentStep').classList.add('open');
+ document.getElementById('paymentStep').setAttribute('aria-hidden','false');
  document.body.style.overflow='hidden';
 });
-document.getElementById('paymentClose')?.addEventListener('click',()=>{
- document.getElementById('paymentStep').classList.remove('open');
+function closePaymentStep(){
+ const payment=document.getElementById('paymentStep');
+ if(payment){payment.classList.remove('open');payment.setAttribute('aria-hidden','true');}
  document.body.style.overflow='';
+}
+const paymentCloseButton=document.getElementById('paymentClose');
+paymentCloseButton?.addEventListener('click',function(event){
+ event.preventDefault(); event.stopPropagation(); closePaymentStep();
 });
-document.getElementById('paymentStep')?.addEventListener('click',e=>{
- if(e.target.id==='paymentStep'){e.currentTarget.classList.remove('open');document.body.style.overflow='';}
+paymentCloseButton?.addEventListener('pointerup',function(event){
+ event.preventDefault(); event.stopPropagation(); closePaymentStep();
+});
+document.getElementById('paymentStep')?.addEventListener('click',function(event){
+ if(event.target===this) closePaymentStep();
+});
+document.addEventListener('keydown',function(event){
+ if(event.key==='Escape') closePaymentStep();
 });
 document.getElementById('copyPaymentAccount')?.addEventListener('click',async()=>{
  const button=document.getElementById('copyPaymentAccount');
@@ -4358,9 +4370,9 @@ document.addEventListener('click', (event) => {
 }
 </style>
 
-<div id="paymentStep" role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
+<div id="paymentStep" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
  <div class="paymentPanel">
-  <button class="paymentClose" type="button" id="paymentClose" aria-label="Đóng">×</button>
+  <button class="paymentClose" type="button" id="paymentClose" aria-label="Đóng" onclick="document.getElementById('paymentStep').classList.remove('open');document.body.style.overflow='';">×</button>
   <h2 id="paymentTitle">Hoàn tất đăng ký học phí</h2>
   <p class="paymentLead">Cảm ơn bạn đã đăng ký. Vui lòng chuyển khoản theo thông tin dưới đây để hoàn tất bước thanh toán.</p>
   <div class="bankDetails">
