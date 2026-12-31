@@ -3753,16 +3753,48 @@ const expandIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 
 function closeCourse(){modal.classList.remove('open');modal.querySelector('.modalbox').classList.remove('expanded');modal.classList.remove('is-expanded');const expandBtn=document.getElementById('courseModalExpand');expandBtn.setAttribute('aria-label','Phóng to bảng chi tiết');expandBtn.setAttribute('title','Phóng to bảng chi tiết');expandBtn.innerHTML=expandIcon;document.body.style.overflow='';}
 grid.addEventListener('click',e=>{const b=e.target.closest('[data-course]');if(b)openCourse(b.dataset.course)});
 modal.querySelector('#courseModalClose').addEventListener('click',closeCourse);document.getElementById('courseModalExpand').addEventListener('click',()=>{const box=modal.querySelector('.modalbox');const expanded=box.classList.toggle('expanded');modal.classList.toggle('is-expanded',expanded);const btn=document.getElementById('courseModalExpand');btn.innerHTML=expanded?shrinkIcon:expandIcon;btn.setAttribute('aria-label',expanded?'Thu nhỏ bảng chi tiết':'Phóng to bảng chi tiết');btn.setAttribute('title',expanded?'Thu nhỏ bảng chi tiết':'Phóng to bảng chi tiết');});modal.addEventListener('click',e=>{if(e.target===modal)closeCourse()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCourse()});
-document.getElementById('enrollForm').addEventListener('submit',e=>{
+document.getElementById('enrollForm').addEventListener('submit',async e=>{
  e.preventDefault();
  const form=e.currentTarget;
  if(!form.reportValidity()) return;
+ const submitButton=form.querySelector('button[type="submit"]');
+ const status=document.getElementById('demoMsg');
  const selectedFormat=document.getElementById('format').value;
  const amount=selectedFormat==='online-1-1'?'3.000.000 VNĐ':(selectedFormat==='online-small'?'2.000.000 VNĐ':'');
- document.getElementById('paymentAmount').textContent=amount+' / 8 buổi / 2 buổi mỗi tuần';
- document.getElementById('paymentStep').classList.add('open');
- document.getElementById('paymentStep').setAttribute('aria-hidden','false');
- document.body.style.overflow='hidden';
+ const formatLabel=selectedFormat==='online-1-1'?'Online 1-1':'Online nhóm nhỏ';
+ const payload={
+  _subject:'ĐĂNG KÝ HỌC MỚI - HOA NGỮ TỰ NHIÊN',
+  _template:'table',
+  'Họ và tên':form.elements.studentName.value.trim(),
+  'Số điện thoại / Zalo':form.elements.phone.value.trim(),
+  'Độ tuổi người học':form.elements.studentAge.value.trim()||'Chưa cung cấp',
+  'Trình độ tiếng Trung hiện tại':form.elements.level.value||'Chưa cung cấp',
+  'Khóa học':document.getElementById('detailName').textContent,
+  'Hình thức học':formatLabel,
+  'Học phí':amount+' / 8 buổi / 2 buổi mỗi tuần',
+  'Thời gian có thể học':form.elements.schedule.value||'Chưa chọn',
+  'Mục tiêu hoặc yêu cầu riêng':form.elements.goal.value.trim()||'Chưa cung cấp'
+ };
+ submitButton.disabled=true;
+ submitButton.textContent='ĐANG GỬI ĐĂNG KÝ…';
+ status.textContent='Đang gửi thông tin đăng ký đến trung tâm. Vui lòng chờ trong giây lát.';
+ status.classList.add('show');
+ try{
+  const response=await fetch('https://formsubmit.co/ajax/thanhhavn88@gmail.com',{
+   method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)
+  });
+  const result=await response.json();
+  if(!response.ok||result.success!== 'true' && result.success!==true){throw new Error(result.message||'Không gửi được biểu mẫu');}
+  document.getElementById('paymentAmount').textContent=amount+' / 8 buổi / 2 buổi mỗi tuần';
+  document.getElementById('paymentStep').classList.add('open');
+  document.getElementById('paymentStep').setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+  status.textContent='Thông tin đăng ký đã được gửi đến trung tâm. Bạn có thể tiếp tục thanh toán học phí bên dưới.';
+ }catch(error){
+  status.textContent='Chưa gửi được thông tin. Vui lòng kiểm tra kết nối mạng và thử lại, hoặc liên hệ trung tâm qua Zalo 0902401886.';
+ }
+ submitButton.disabled=false;
+ submitButton.textContent='Đăng ký học';
 });
 function closePaymentStep(){
  const payment=document.getElementById('paymentStep');
@@ -4372,7 +4404,7 @@ document.addEventListener('click', (event) => {
 
 <div id="paymentStep" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
  <div class="paymentPanel">
-  <button class="paymentClose" type="button" id="paymentClose" aria-label="Đóng" onclick="document.getElementById('paymentStep').classList.remove('open');document.body.style.overflow='';">×</button>
+  <button class="paymentClose" type="button" id="paymentClose" aria-label="Đóng" onclick="closePaymentStep()">×</button>
   <h2 id="paymentTitle">Hoàn tất đăng ký học phí</h2>
   <p class="paymentLead">Cảm ơn bạn đã đăng ký. Vui lòng chuyển khoản theo thông tin dưới đây để hoàn tất bước thanh toán.</p>
   <div class="bankDetails">
