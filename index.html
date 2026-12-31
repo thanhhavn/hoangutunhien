@@ -3283,29 +3283,13 @@ root.querySelector("#" + "closeModal").addEventListener("click",closeModal);
 backdrop.addEventListener("click",e=>{if(e.target===backdrop)closeModal()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&backdrop.classList.contains("open"))closeModal()});
 
-root.querySelector("#" + "registrationForm").addEventListener("submit",e=>{
+root.querySelector("#" + "registrationForm").addEventListener("submit",async e=>{
  e.preventDefault();
- const form=e.currentTarget,fd=new FormData(form);
- const lines=[
-  "ĐĂNG KÝ TƯ VẤN - HOA NGỮ TỰ NHIÊN",
-  "Họ tên: "+fd.get("fullName"),
-  "Điện thoại/Zalo: "+fd.get("phone"),
-  "Độ tuổi: "+(fd.get("studentAge")||"Chưa cung cấp"),
-  "Trình độ: "+(fd.get("level")||"Chưa cung cấp"),
-  "Khóa học: "+fd.get("course"),
-  "Hình thức: "+(fd.get("mode")||"Chưa xác định"),
-  "Thời gian: "+(fd.get("schedule")||"Chưa xác định"),
-  "Mục tiêu/khó khăn: "+(fd.get("goal")||"Chưa cung cấp")
- ];
- const message=lines.join("\n"),feedback=root.querySelector("#" + "feedback");
- if(CONFIG.whatsappNumber){
-  const url="https://wa.me/"+CONFIG.whatsappNumber+"?text="+encodeURIComponent(message);
-  window.open(url,"_blank","noopener");
-  feedback.textContent="Thông tin đã được chuẩn bị. Vui lòng nhấn Gửi trong WhatsApp để chuyển đăng ký đến trung tâm.";
- }else{
-  feedback.textContent="Biểu mẫu đã kiểm tra đầy đủ thông tin. Để nhận đăng ký thực tế, quản trị website cần điền số WhatsApp của trung tâm tại CONFIG.whatsappNumber trong mã nguồn. Hiện tại chưa có dữ liệu nào được gửi đi.";
- }
- feedback.classList.add("show");
+ const form=e.currentTarget,fd=new FormData(form),feedback=root.querySelector("#" + "feedback");
+ feedback.textContent="Đang gửi thông tin đăng ký đến email trung tâm…";feedback.classList.add("show");
+ const payload={_subject:"Đăng ký tư vấn - Hoa Ngữ Tự Nhiên",_template:"table",_captcha:"false",name:fd.get("fullName"),phone:fd.get("phone"),age:fd.get("studentAge")||"Chưa cung cấp",level:fd.get("level")||"Chưa cung cấp",course:fd.get("course"),study_mode:fd.get("mode")||"Chưa xác định",schedule:fd.get("schedule")||"Chưa xác định",goal:fd.get("goal")||"Chưa cung cấp"};
+ try{const response=await fetch("https://formsubmit.co/ajax/thanhhavn88@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)});const result=await response.json();if(!response.ok||result.success!=="true")throw new Error(result.message||"Không gửi được");feedback.textContent="Đã chuyển thông tin đăng ký đến dịch vụ email. Nếu đây là lần gửi đầu tiên, chủ email cần xác nhận kích hoạt FormSubmit trong hộp thư.";form.reset();}
+ catch(error){feedback.textContent="Chưa gửi được email. Vui lòng thử lại sau hoặc liên hệ trung tâm qua số Zalo 0778533518.";}
 });
 
 })();</script>
@@ -3753,48 +3737,44 @@ const expandIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 
 function closeCourse(){modal.classList.remove('open');modal.querySelector('.modalbox').classList.remove('expanded');modal.classList.remove('is-expanded');const expandBtn=document.getElementById('courseModalExpand');expandBtn.setAttribute('aria-label','Phóng to bảng chi tiết');expandBtn.setAttribute('title','Phóng to bảng chi tiết');expandBtn.innerHTML=expandIcon;document.body.style.overflow='';}
 grid.addEventListener('click',e=>{const b=e.target.closest('[data-course]');if(b)openCourse(b.dataset.course)});
 modal.querySelector('#courseModalClose').addEventListener('click',closeCourse);document.getElementById('courseModalExpand').addEventListener('click',()=>{const box=modal.querySelector('.modalbox');const expanded=box.classList.toggle('expanded');modal.classList.toggle('is-expanded',expanded);const btn=document.getElementById('courseModalExpand');btn.innerHTML=expanded?shrinkIcon:expandIcon;btn.setAttribute('aria-label',expanded?'Thu nhỏ bảng chi tiết':'Phóng to bảng chi tiết');btn.setAttribute('title',expanded?'Thu nhỏ bảng chi tiết':'Phóng to bảng chi tiết');});modal.addEventListener('click',e=>{if(e.target===modal)closeCourse()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCourse()});
+let currentRegistrationMessage = '';
 document.getElementById('enrollForm').addEventListener('submit',async e=>{
  e.preventDefault();
  const form=e.currentTarget;
  if(!form.reportValidity()) return;
- const submitButton=form.querySelector('button[type="submit"]');
- const status=document.getElementById('demoMsg');
+ const fd=new FormData(form);
  const selectedFormat=document.getElementById('format').value;
  const amount=selectedFormat==='online-1-1'?'3.000.000 VNĐ':(selectedFormat==='online-small'?'2.000.000 VNĐ':'');
  const formatLabel=selectedFormat==='online-1-1'?'Online 1-1':'Online nhóm nhỏ';
+ const courseName=(document.getElementById('detailName')?.textContent||'Khóa học tiếng Trung').trim();
  const payload={
-  _subject:'ĐĂNG KÝ HỌC MỚI - HOA NGỮ TỰ NHIÊN',
-  _template:'table',
-  'Họ và tên':form.elements.studentName.value.trim(),
-  'Số điện thoại / Zalo':form.elements.phone.value.trim(),
-  'Độ tuổi người học':form.elements.studentAge.value.trim()||'Chưa cung cấp',
-  'Trình độ tiếng Trung hiện tại':form.elements.level.value||'Chưa cung cấp',
-  'Khóa học':document.getElementById('detailName').textContent,
-  'Hình thức học':formatLabel,
-  'Học phí':amount+' / 8 buổi / 2 buổi mỗi tuần',
-  'Thời gian có thể học':form.elements.schedule.value||'Chưa chọn',
-  'Mục tiêu hoặc yêu cầu riêng':form.elements.goal.value.trim()||'Chưa cung cấp'
+  _subject:'Đăng ký học - Hoa Ngữ Tự Nhiên',_template:'table',_captcha:'false',
+  student_name:fd.get('studentName')||'',phone:fd.get('phone')||'',age:fd.get('studentAge')||'Chưa cung cấp',
+  chinese_level:fd.get('level')||'Chưa cung cấp',course:courseName,study_format:formatLabel,
+  tuition:amount+' / 8 buổi / 2 buổi mỗi tuần',schedule:fd.get('schedule')||'Chưa xác định',
+  learning_goal:fd.get('goal')||'Chưa cung cấp'
  };
- submitButton.disabled=true;
- submitButton.textContent='ĐANG GỬI ĐĂNG KÝ…';
- status.textContent='Đang gửi thông tin đăng ký đến trung tâm. Vui lòng chờ trong giây lát.';
- status.classList.add('show');
+ const submitButton=form.querySelector('button[type="submit"]'),demo=document.getElementById('demoMsg');
+ if(submitButton){submitButton.disabled=true;submitButton.textContent='ĐANG GỬI…';}
+ if(demo){demo.textContent='Đang gửi thông tin đăng ký đến email trung tâm…';demo.classList.add('show');}
  try{
-  const response=await fetch('https://formsubmit.co/ajax/thanhhavn88@gmail.com',{
-   method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)
-  });
+  const response=await fetch('https://formsubmit.co/ajax/thanhhavn88@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)});
   const result=await response.json();
-  if(!response.ok||result.success!== 'true' && result.success!==true){throw new Error(result.message||'Không gửi được biểu mẫu');}
+  if(!response.ok||result.success!=='true') throw new Error(result.message||'Email service rejected the request');
+  currentRegistrationMessage=Object.entries(payload).filter(([k])=>!k.startsWith('_')).map(([k,v])=>k+': '+v).join('\n');
   document.getElementById('paymentAmount').textContent=amount+' / 8 buổi / 2 buổi mỗi tuần';
-  document.getElementById('paymentStep').classList.add('open');
-  document.getElementById('paymentStep').setAttribute('aria-hidden','false');
-  document.body.style.overflow='hidden';
-  status.textContent='Thông tin đăng ký đã được gửi đến trung tâm. Bạn có thể tiếp tục thanh toán học phí bên dưới.';
+  const payment=document.getElementById('paymentStep');payment.classList.add('open');payment.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+  if(demo)demo.textContent='Thông tin đã được chuyển đến dịch vụ email. Nếu đây là lần gửi đầu tiên, chị cần xác nhận kích hoạt FormSubmit trong hộp thư thanhhavn88@gmail.com để nhận các đăng ký.';
+  const copyButton=document.getElementById('copyRegistrationMessage');if(copyButton)copyButton.textContent='Sao chép thông tin đăng ký';
  }catch(error){
-  status.textContent='Chưa gửi được thông tin. Vui lòng kiểm tra kết nối mạng và thử lại, hoặc liên hệ trung tâm qua Zalo 0902401886.';
- }
- submitButton.disabled=false;
- submitButton.textContent='Đăng ký học';
+  if(demo)demo.textContent='Chưa gửi được email nên đăng ký chưa được xác nhận. Vui lòng thử lại hoặc liên hệ trung tâm qua Zalo 0778533518.';
+ }finally{if(submitButton){submitButton.disabled=false;submitButton.textContent='Đăng ký học';}}
+});
+document.getElementById('copyRegistrationMessage')?.addEventListener('click',async()=>{
+ const button=document.getElementById('copyRegistrationMessage');
+ if(!currentRegistrationMessage){button.textContent='Vui lòng đăng ký trước';return;}
+ try{await navigator.clipboard.writeText(currentRegistrationMessage);button.textContent='Đã sao chép thông tin đăng ký';}
+ catch(err){button.textContent='Không sao chép được — vui lòng thử lại';}
 });
 function closePaymentStep(){
  const payment=document.getElementById('paymentStep');
@@ -4404,7 +4384,7 @@ document.addEventListener('click', (event) => {
 
 <div id="paymentStep" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
  <div class="paymentPanel">
-  <button class="paymentClose" type="button" id="paymentClose" aria-label="Đóng" onclick="closePaymentStep()">×</button>
+  <button class="paymentClose" type="button" id="paymentClose" aria-label="Đóng" onclick="document.getElementById('paymentStep').classList.remove('open');document.body.style.overflow='';">×</button>
   <h2 id="paymentTitle">Hoàn tất đăng ký học phí</h2>
   <p class="paymentLead">Cảm ơn bạn đã đăng ký. Vui lòng chuyển khoản theo thông tin dưới đây để hoàn tất bước thanh toán.</p>
   <div class="bankDetails">
@@ -4415,9 +4395,10 @@ document.addEventListener('click', (event) => {
    <div><strong>Nội dung chuyển khoản:</strong> Học phí + Họ tên học viên</div>
   </div>
   <div class="qrWrap"><img src="payment-qr-techcombank.jpg" alt="Mã QR Techcombank nhận học phí của CHUNG LE MY"></div>
-  <p class="paymentNote">Bạn hãy kiểm tra đúng tên người nhận trước khi xác nhận giao dịch. Sau khi chuyển khoản, nhấn nút bên dưới để gửi ảnh biên lai qua Zalo. Trung tâm sẽ kiểm tra và xác nhận đăng ký.</p>
+  <p class="paymentNote">Thông tin đăng ký đã được gửi đến dịch vụ email của trung tâm. Sau khi chuyển khoản, vui lòng liên hệ trung tâm qua Zalo 0778533518 và gửi ảnh biên lai để xác nhận học phí.</p>
   <div class="paymentActions">
-   <a class="zaloConfirm" href="https://zalo.me/0902401886" target="_blank" rel="noopener">Gửi xác nhận thanh toán qua Zalo</a>
+   <a class="zaloConfirm" id="zaloRegistrationLink" href="https://zalo.me/0778533518" target="_blank" rel="noopener">Mở Zalo để gửi biên lai thanh toán</a>
+   <button class="copyAccount" type="button" id="copyRegistrationMessage">Sao chép lại thông tin đăng ký</button>
    <button class="copyAccount" type="button" id="copyPaymentAccount">Sao chép số tài khoản</button>
   </div>
   <div class="paymentDone">Lưu ý: Đăng ký chỉ được xác nhận hoàn tất sau khi trung tâm kiểm tra giao dịch và xác nhận học phí.</div>
