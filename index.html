@@ -3287,9 +3287,9 @@ root.querySelector("#" + "registrationForm").addEventListener("submit",async e=>
  e.preventDefault();
  const form=e.currentTarget,fd=new FormData(form),feedback=root.querySelector("#" + "feedback");
  feedback.textContent="Đang gửi thông tin đăng ký đến email trung tâm…";feedback.classList.add("show");
- const payload={_subject:"Đăng ký tư vấn - Hoa Ngữ Tự Nhiên",_template:"table",_captcha:"false",name:fd.get("fullName"),phone:fd.get("phone"),age:fd.get("studentAge")||"Chưa cung cấp",level:fd.get("level")||"Chưa cung cấp",course:fd.get("course"),study_mode:fd.get("mode")||"Chưa xác định",schedule:fd.get("schedule")||"Chưa xác định",goal:fd.get("goal")||"Chưa cung cấp"};
- try{const response=await fetch("https://formsubmit.co/ajax/thanhhavn88@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)});const result=await response.json();if(!response.ok||result.success!=="true")throw new Error(result.message||"Không gửi được");feedback.textContent="Đã chuyển thông tin đăng ký đến dịch vụ email. Nếu đây là lần gửi đầu tiên, chủ email cần xác nhận kích hoạt FormSubmit trong hộp thư.";form.reset();}
- catch(error){feedback.textContent="Chưa gửi được email. Vui lòng thử lại sau hoặc liên hệ trung tâm qua số Zalo 0778533518.";}
+ const payload={_subject:"Đăng ký tư vấn - Hoa Ngữ Tự Nhiên",_template:"table",_captcha:"false",student_name:fd.get("fullName"),phone:fd.get("phone"),age:fd.get("studentAge")||"Chưa cung cấp",level:fd.get("level")||"Chưa cung cấp",course:fd.get("course"),study_mode:fd.get("mode")||"Chưa xác định",schedule:fd.get("schedule")||"Chưa xác định",goal:fd.get("goal")||"Chưa cung cấp"};
+ try{const body=new URLSearchParams();Object.entries(payload).forEach(([key,value])=>body.append(key,String(value??"")));await fetch("https://script.google.com/macros/s/AKfycbzvgy9dttqNv4r1Ri_oENlca2cox8EmEjBbmRfC7mNTl8TR6A_h44y0nfAOSTmz9RQNVA/exec",{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},body});feedback.textContent="Đã gửi yêu cầu đăng ký. Trung tâm sẽ kiểm tra email và liên hệ xác nhận với bạn.";form.reset();}
+ catch(error){feedback.textContent="Chưa gửi được yêu cầu. Vui lòng thử lại hoặc liên hệ trung tâm qua Zalo 0778533518.";}
 });
 
 })();</script>
@@ -3758,13 +3758,13 @@ document.getElementById('enrollForm').addEventListener('submit',async e=>{
  if(submitButton){submitButton.disabled=true;submitButton.textContent='ĐANG GỬI…';}
  if(demo){demo.textContent='Đang gửi thông tin đăng ký đến email trung tâm…';demo.classList.add('show');}
  try{
-  const response=await fetch('https://formsubmit.co/ajax/thanhhavn88@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)});
-  const result=await response.json();
-  if(!response.ok||result.success!=='true') throw new Error(result.message||'Email service rejected the request');
+  const body=new URLSearchParams();
+  Object.entries(payload).forEach(([key,value])=>body.append(key,String(value??'')));
+  await fetch('https://script.google.com/macros/s/AKfycbzvgy9dttqNv4r1Ri_oENlca2cox8EmEjBbmRfC7mNTl8TR6A_h44y0nfAOSTmz9RQNVA/exec',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body});
   currentRegistrationMessage=Object.entries(payload).filter(([k])=>!k.startsWith('_')).map(([k,v])=>k+': '+v).join('\n');
   document.getElementById('paymentAmount').textContent=amount+' / 8 buổi / 2 buổi mỗi tuần';
   const payment=document.getElementById('paymentStep');payment.classList.add('open');payment.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
-  if(demo)demo.textContent='Thông tin đã được chuyển đến dịch vụ email. Nếu đây là lần gửi đầu tiên, chị cần xác nhận kích hoạt FormSubmit trong hộp thư thanhhavn88@gmail.com để nhận các đăng ký.';
+  if(demo)demo.textContent='Yêu cầu đăng ký đã được gửi. Trung tâm sẽ kiểm tra email và liên hệ xác nhận với bạn.';
   const copyButton=document.getElementById('copyRegistrationMessage');if(copyButton)copyButton.textContent='Sao chép thông tin đăng ký';
  }catch(error){
   if(demo)demo.textContent='Chưa gửi được email nên đăng ký chưa được xác nhận. Vui lòng thử lại hoặc liên hệ trung tâm qua Zalo 0778533518.';
