@@ -3774,29 +3774,38 @@ async function copyTextCompat(text){
  try{
   if(navigator.clipboard && window.isSecureContext){
    await navigator.clipboard.writeText(text);
-   return true;
+   return 'copied';
   }
  }catch(err){}
  const area=document.createElement('textarea');
  area.value=text;
  area.setAttribute('readonly','');
- area.style.position='fixed';
- area.style.left='-9999px';
- area.style.top='0';
+ area.style.position='fixed'; area.style.left='8px'; area.style.top='8px';
+ area.style.width='92vw'; area.style.height='120px'; area.style.zIndex='999999';
+ area.style.background='#fff'; area.style.color='#111'; area.style.padding='12px';
  document.body.appendChild(area);
- area.focus();
- area.select();
- area.setSelectionRange(0,area.value.length);
+ area.focus(); area.select(); area.setSelectionRange(0,area.value.length);
  let copied=false;
  try{copied=document.execCommand('copy');}catch(err){copied=false;}
- document.body.removeChild(area);
- return copied;
+ if(copied){document.body.removeChild(area);return 'copied';}
+ area.removeAttribute('readonly'); area.focus(); area.select();
+ alert('Trình duyệt đã chặn sao chép tự động. Nội dung đã được chọn trong ô hiển thị. Nhấn Ctrl+C (Windows) hoặc ⌘+C (Mac) để sao chép, sau đó đóng ô này.');
+ return 'manual';
+}
+function buildRegistrationCopyText(){
+ if(currentRegistrationMessage) return currentRegistrationMessage;
+ const form=document.getElementById('enrollForm');
+ if(!form) return '';
+ const fd=new FormData(form);
+ const fields=[['Họ và tên',fd.get('studentName')],['Số điện thoại/Zalo',fd.get('phone')],['Độ tuổi',fd.get('studentAge')],['Trình độ tiếng Trung',fd.get('chineseLevel')],['Hình thức học',document.getElementById('format')?.selectedOptions?.[0]?.textContent],['Khóa học',document.getElementById('detailName')?.textContent]];
+ return fields.filter(([k,v])=>String(v||'').trim()).map(([k,v])=>k+': '+String(v).trim()).join('\n');
 }
 document.getElementById('copyRegistrationMessage')?.addEventListener('click',async()=>{
  const button=document.getElementById('copyRegistrationMessage');
- if(!currentRegistrationMessage){button.textContent='Chưa có thông tin đăng ký';return;}
- const copied=await copyTextCompat(currentRegistrationMessage);
- button.textContent=copied?'Đã sao chép thông tin đăng ký':'Không sao chép được — hãy thử lại';
+ const message=buildRegistrationCopyText();
+ if(!message){alert('Chưa có thông tin đăng ký để sao chép. Vui lòng điền biểu mẫu trước.');return;}
+ const result=await copyTextCompat(message);
+ button.textContent=result==='copied'?'Đã sao chép thông tin đăng ký':'Đã hiển thị nội dung để sao chép';
 });
 
 function closePaymentStep(){
@@ -3819,8 +3828,8 @@ document.addEventListener('keydown',function(event){
 });
 document.getElementById('copyPaymentAccount')?.addEventListener('click',async()=>{
  const button=document.getElementById('copyPaymentAccount');
- const copied=await copyTextCompat('19033114680016');
- button.textContent=copied?'Đã sao chép số tài khoản':'Số tài khoản: 19033114680016';
+ const result=await copyTextCompat('19033114680016');
+ button.textContent=result==='copied'?'Đã sao chép số tài khoản':'Đã hiển thị số tài khoản để sao chép';
 });
 document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('navlinks').classList.toggle('show'));document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('show')));document.getElementById('year').textContent=new Date().getFullYear();
 document.querySelectorAll('.langBtn').forEach(button=>button.addEventListener('click',()=>{
