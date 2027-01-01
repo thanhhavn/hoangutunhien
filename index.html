@@ -3770,12 +3770,35 @@ document.getElementById('enrollForm').addEventListener('submit',async e=>{
   if(demo)demo.textContent='Chưa gửi được email nên đăng ký chưa được xác nhận. Vui lòng thử lại hoặc liên hệ trung tâm qua Zalo 0778533518.';
  }finally{if(submitButton){submitButton.disabled=false;submitButton.textContent='Đăng ký học';}}
 });
+async function copyTextCompat(text){
+ try{
+  if(navigator.clipboard && window.isSecureContext){
+   await navigator.clipboard.writeText(text);
+   return true;
+  }
+ }catch(err){}
+ const area=document.createElement('textarea');
+ area.value=text;
+ area.setAttribute('readonly','');
+ area.style.position='fixed';
+ area.style.left='-9999px';
+ area.style.top='0';
+ document.body.appendChild(area);
+ area.focus();
+ area.select();
+ area.setSelectionRange(0,area.value.length);
+ let copied=false;
+ try{copied=document.execCommand('copy');}catch(err){copied=false;}
+ document.body.removeChild(area);
+ return copied;
+}
 document.getElementById('copyRegistrationMessage')?.addEventListener('click',async()=>{
  const button=document.getElementById('copyRegistrationMessage');
- if(!currentRegistrationMessage){button.textContent='Vui lòng đăng ký trước';return;}
- try{await navigator.clipboard.writeText(currentRegistrationMessage);button.textContent='Đã sao chép thông tin đăng ký';}
- catch(err){button.textContent='Không sao chép được — vui lòng thử lại';}
+ if(!currentRegistrationMessage){button.textContent='Chưa có thông tin đăng ký';return;}
+ const copied=await copyTextCompat(currentRegistrationMessage);
+ button.textContent=copied?'Đã sao chép thông tin đăng ký':'Không sao chép được — hãy thử lại';
 });
+
 function closePaymentStep(){
  const payment=document.getElementById('paymentStep');
  if(payment){payment.classList.remove('open');payment.setAttribute('aria-hidden','true');}
@@ -3796,8 +3819,8 @@ document.addEventListener('keydown',function(event){
 });
 document.getElementById('copyPaymentAccount')?.addEventListener('click',async()=>{
  const button=document.getElementById('copyPaymentAccount');
- try{await navigator.clipboard.writeText('19033114680016');button.textContent='Đã sao chép số tài khoản';}
- catch(err){button.textContent='Số tài khoản: 19033114680016';}
+ const copied=await copyTextCompat('19033114680016');
+ button.textContent=copied?'Đã sao chép số tài khoản':'Số tài khoản: 19033114680016';
 });
 document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('navlinks').classList.toggle('show'));document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('show')));document.getElementById('year').textContent=new Date().getFullYear();
 document.querySelectorAll('.langBtn').forEach(button=>button.addEventListener('click',()=>{
