@@ -3771,25 +3771,36 @@ document.getElementById('enrollForm').addEventListener('submit',async e=>{
  }finally{if(submitButton){submitButton.disabled=false;submitButton.textContent='Đăng ký học';}}
 });
 async function copyTextCompat(text){
- try{
-  if(navigator.clipboard && window.isSecureContext){
-   await navigator.clipboard.writeText(text);
-   return 'copied';
-  }
- }catch(err){}
+ // Try the legacy synchronous copy first while the user's click is still active.
  const area=document.createElement('textarea');
- area.value=text;
+ area.value=String(text||'');
  area.setAttribute('readonly','');
- area.style.position='fixed'; area.style.left='8px'; area.style.top='8px';
- area.style.width='92vw'; area.style.height='120px'; area.style.zIndex='999999';
- area.style.background='#fff'; area.style.color='#111'; area.style.padding='12px';
+ area.style.position='fixed'; area.style.left='0'; area.style.top='0';
+ area.style.width='1px'; area.style.height='1px'; area.style.opacity='0';
+ area.style.zIndex='2147483647';
  document.body.appendChild(area);
  area.focus(); area.select(); area.setSelectionRange(0,area.value.length);
  let copied=false;
- try{copied=document.execCommand('copy');}catch(err){copied=false;}
- if(copied){document.body.removeChild(area);return 'copied';}
- area.removeAttribute('readonly'); area.focus(); area.select();
- alert('Trình duyệt đã chặn sao chép tự động. Nội dung đã được chọn trong ô hiển thị. Nhấn Ctrl+C (Windows) hoặc ⌘+C (Mac) để sao chép, sau đó đóng ô này.');
+ try{copied=!!document.execCommand('copy');}catch(err){copied=false;}
+ area.remove();
+ if(copied) return 'copied';
+ try{
+  if(navigator.clipboard && window.isSecureContext){
+   await navigator.clipboard.writeText(String(text||''));
+   return 'copied';
+  }
+ }catch(err){}
+ // Last-resort visible text selection for browsers that block clipboard access.
+ const box=document.createElement('div');
+ box.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:18px;';
+ const panel=document.createElement('div');
+ panel.style.cssText='width:min(520px,100%);background:#fff;border-radius:14px;padding:18px;color:#17233f;font:16px/1.5 Arial,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.3)';
+ const note=document.createElement('p'); note.textContent='Trình duyệt chưa cho phép sao chép tự động. Nội dung đã được chọn; chị nhấn ⌘ + C (Mac) hoặc Ctrl + C (Windows), sau đó bấm Đóng.';
+ const field=document.createElement('textarea'); field.value=String(text||''); field.style.cssText='width:100%;min-height:120px;padding:10px;box-sizing:border-box;font:14px Arial,sans-serif;';
+ const close=document.createElement('button'); close.type='button'; close.textContent='Đóng'; close.style.cssText='margin-top:12px;padding:9px 20px;border:0;border-radius:8px;background:#1745bd;color:white;cursor:pointer;';
+ panel.append(note,field,close); box.append(panel); document.body.append(box);
+ field.focus(); field.select(); field.setSelectionRange(0,field.value.length);
+ close.addEventListener('click',()=>box.remove());
  return 'manual';
 }
 function buildRegistrationCopyText(){
@@ -4536,3 +4547,26 @@ document.addEventListener('click', (event) => {
   #selfNavMenu .selfPracticeArrow{display:none!important}
 }
 </style>
+
+<script id="payment-copy-buttons-delegated-fix">
+(function(){
+ document.addEventListener('click', async function(event){
+  const button=event.target && event.target.closest ? event.target.closest('#copyRegistrationMessage, #copyPaymentAccount') : null;
+  if(!button) return;
+  event.preventDefault(); event.stopPropagation();
+  if(button.dataset.copyBusy==='1') return;
+  button.dataset.copyBusy='1';
+  const original=button.textContent;
+  try{
+   let value='';
+   if(button.id==='copyPaymentAccount') value='19033114680016';
+   else value=(typeof buildRegistrationCopyText==='function')?buildRegistrationCopyText():'';
+   if(!String(value).trim()){alert('Chưa có thông tin đăng ký để sao chép. Vui lòng điền biểu mẫu trước.');return;}
+   const result=await copyTextCompat(value);
+   button.textContent=result==='copied'?(button.id==='copyPaymentAccount'?'Đã sao chép số tài khoản':'Đã sao chép thông tin đăng ký'):'Đã mở nội dung để sao chép thủ công';
+   if(result==='copied') setTimeout(()=>{if(button.isConnected)button.textContent=original;},2500);
+  }catch(error){alert('Chưa sao chép được. Chị vui lòng thử lại hoặc chọn nội dung trong ô hiện ra để sao chép.');}
+  finally{delete button.dataset.copyBusy;}
+ }, true);
+})();
+</script>
