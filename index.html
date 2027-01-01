@@ -2343,7 +2343,7 @@ a{text-decoration-color:#075BC8}
 
 <style id="all-submenus-sentence-case">
 /* Keep submenu labels in natural Vietnamese sentence case, consistent across dropdowns. */
-#courseMegaMenu .megaGroups.megaSevenList .megaParent.megaDirectItem{
+#courseMegaMenu .megaGroups.megaNineList .megaParent.megaDirectItem{
   text-transform:none !important;
   font-weight:700 !important;
   letter-spacing:0 !important;
@@ -2353,7 +2353,7 @@ a{text-decoration-color:#075BC8}
   text-transform:none !important;
 }
 @media(max-width:760px){
-  #courseMegaMenu .megaGroups.megaSevenList .megaParent.megaDirectItem{
+  #courseMegaMenu .megaGroups.megaNineList .megaParent.megaDirectItem{
     text-transform:none !important;
   }
 }
@@ -2534,13 +2534,15 @@ body.self-practice-page-open .navlinks .active:after { display:none !important; 
         <button class="navDropToggle" id="courseNavToggle" type="button" aria-expanded="false" aria-controls="courseMegaMenu"><span class="courseLabel">Khóa học</span><span class="chevron" aria-hidden="true">⌄</span></button>
         <div class="courseMegaMenu" id="courseMegaMenu">
           
-          <div class="megaGroups megaSevenList">
+          <div class="megaGroups megaNineList">
 <div class="megaGroup"><button class="megaParent megaDirectItem" type="button" data-open-course="daily">Tiếng Trung giao tiếp hằng ngày</button></div>
 <div class="megaGroup"><button class="megaParent megaDirectItem" type="button" data-open-course="work">Tiếng Trung giao tiếp công việc</button></div>
 <div class="megaGroup"><button class="megaParent megaDirectItem" type="button" data-open-course="beginner">Tiếng Trung sơ cấp – Người mới bắt đầu</button></div>
 <div class="megaGroup"><button class="megaParent megaDirectItem" type="button" data-open-course="intermediate">Tiếng Trung trung cấp – Người đã có nền tảng</button></div>
 <div class="megaGroup"><button class="megaParent megaDirectItem" type="button" data-open-course="advanced">Tiếng Trung cao cấp – Nâng cao chuyên sâu</button></div>
-<div class="megaGroup"><button class="megaParent megaDirectItem" type="button" data-open-course="hsk">Luyện thi HSK 1–6</button></div>
+<div class="megaGroup"><button class="megaParent megaDirectItem" type="button" data-open-course="hsk">Luyện thi HSK 1–2–3</button></div>
+<div class="megaGroup"><button class="megaParent megaDirectItem" type="button" data-open-course="hsk">Luyện thi HSK 4–5–6</button></div>
+<div class="megaGroup"><button class="megaParent megaDirectItem" type="button" data-open-course="hsk">Luyện thi HSK 7–8–9</button></div>
 <div class="megaGroup"><button class="megaParent megaDirectItem" type="button" data-open-course="kids">Tiếng Trung trẻ em</button></div>
 </div>
         </div>
@@ -4280,13 +4282,13 @@ document.addEventListener('click', (event) => {
 </style>
 
 <style id="course-menu-plain-seven-final">
-#courseMegaMenu .megaSevenList{display:flex!important;flex-direction:column!important;gap:0!important}
-#courseMegaMenu .megaSevenList .megaGroup{display:block!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
-#courseMegaMenu .megaSevenList .megaParent{display:block!important;width:100%!important;min-height:0!important;margin:0!important;padding:10px 14px!important;border:0!important;border-left:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#222!important;text-align:left!important;text-transform:none!important;font-size:13px!important;font-weight:500!important;line-height:1.5!important;letter-spacing:normal!important;cursor:pointer}
-#courseMegaMenu .megaSevenList .megaParent:hover,#courseMegaMenu .megaSevenList .megaParent:focus,#courseMegaMenu .megaSevenList .megaParent:active{color:#222!important;background:transparent!important;box-shadow:none!important;outline:none!important;border:0!important;border-left:0!important}
-#courseMegaMenu .megaSevenList .megaParent:before,#courseMegaMenu .megaSevenList .megaParent:after,#courseMegaMenu .megaSevenList .megaGroup:before,#courseMegaMenu .megaSevenList .megaGroup:after{display:none!important;content:none!important}
-#courseMegaMenu .megaSevenList .megaChildren,#courseMegaMenu .megaSevenList .megaArrow,#courseMegaMenu .megaSevenList .megaIcon,#courseMegaMenu .megaSevenList small{display:none!important}
-@media(max-width:680px){#courseMegaMenu .megaSevenList .megaParent{padding:9px 10px!important;font-size:12.5px!important}}
+#courseMegaMenu .megaNineList{display:flex!important;flex-direction:column!important;gap:0!important}
+#courseMegaMenu .megaNineList .megaGroup{display:block!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+#courseMegaMenu .megaNineList .megaParent{display:block!important;width:100%!important;min-height:0!important;margin:0!important;padding:10px 14px!important;border:0!important;border-left:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#222!important;text-align:left!important;text-transform:none!important;font-size:13px!important;font-weight:500!important;line-height:1.5!important;letter-spacing:normal!important;cursor:pointer}
+#courseMegaMenu .megaNineList .megaParent:hover,#courseMegaMenu .megaNineList .megaParent:focus,#courseMegaMenu .megaNineList .megaParent:active{color:#222!important;background:transparent!important;box-shadow:none!important;outline:none!important;border:0!important;border-left:0!important}
+#courseMegaMenu .megaNineList .megaParent:before,#courseMegaMenu .megaNineList .megaParent:after,#courseMegaMenu .megaNineList .megaGroup:before,#courseMegaMenu .megaNineList .megaGroup:after{display:none!important;content:none!important}
+#courseMegaMenu .megaNineList .megaChildren,#courseMegaMenu .megaNineList .megaArrow,#courseMegaMenu .megaNineList .megaIcon,#courseMegaMenu .megaNineList small{display:none!important}
+@media(max-width:680px){#courseMegaMenu .megaNineList .megaParent{padding:9px 10px!important;font-size:12.5px!important}}
 </style>
 
 <style id="course-menu-content-fit">
@@ -4310,14 +4312,14 @@ document.addEventListener('click', (event) => {
     #courseMegaMenu.courseMegaMenu.open {
       display: grid !important;
     }
-    #courseMegaMenu .megaSevenList {
+    #courseMegaMenu .megaNineList {
       width: max-content !important;
       min-width: 0 !important;
       max-width: calc(100vw - 390px) !important;
       justify-self: start !important;
     }
-    #courseMegaMenu .megaSevenList .megaGroup,
-    #courseMegaMenu .megaSevenList .megaParent {
+    #courseMegaMenu .megaNineList .megaGroup,
+    #courseMegaMenu .megaNineList .megaParent {
       width: max-content !important;
       max-width: 100% !important;
     }
