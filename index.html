@@ -3337,7 +3337,7 @@ root.querySelector("#" + "registrationForm").addEventListener("submit",async e=>
           <div class="field"><label for="phone">Số điện thoại / Zalo *</label><input id="phone" name="phone" required autocomplete="tel" type="tel" placeholder="Số điện thoại hoặc Zalo"></div>
           <div class="field"><label for="studentAge">Độ tuổi người học</label><input id="studentAge" name="studentAge" type="text" inputmode="numeric" placeholder="Ví dụ: 25 tuổi"></div>
           <div class="field"><label for="level">Trình độ tiếng Trung hiện tại</label><select id="level" name="level"><option value="">Chọn trình độ hiện tại</option><option>Chưa từng học</option><option>Đã học nhưng nghe nói kém</option><option>HSK 1–2</option><option>HSK 3–4</option><option>HSK 5–6</option><option>Chưa xác định</option></select></div>
-          <div class="field"><label for="format">Hình thức học mong muốn</label><select id="format" name="format" required><option value="">Chọn hình thức học</option><option value="online-1-1">Online 1-1</option><option value="online-small">Online nhóm nhỏ</option></select><div id="selectedFee" class="selectedFee" aria-live="polite" style="display:none;margin-top:10px;padding:13px 15px;border:1px solid #dce6ff;border-radius:12px;background:#f5f8ff;color:#183b8f;line-height:1.65"><strong>Học phí khóa học</strong><div id="selectedFeeAmount" style="font-size:20px;font-weight:800"></div><div>8 buổi học · 2 buổi/tuần</div></div></div>
+          <div class="field"><label for="format">Hình thức học mong muốn</label><select id="format" name="format" required><option value="">Chọn hình thức học</option><option value="online-1-1">Online 1-1</option><option value="online-small">Online nhóm nhỏ</option><option value="offline-1-1">Offline 1-1</option><option value="offline-small">Offline nhóm nhỏ</option></select><div id="selectedFee" class="selectedFee" aria-live="polite" style="display:none;margin-top:10px;padding:13px 15px;border:1px solid #dce6ff;border-radius:12px;background:#f5f8ff;color:#183b8f;line-height:1.65"><strong>Học phí khóa học</strong><div id="selectedFeeAmount" style="font-size:20px;font-weight:800"></div><div>8 buổi học · 2 buổi/tuần</div></div></div>
           <div class="field"><label for="schedule">Thời gian có thể học</label><select id="schedule" name="schedule"><option value="">Chọn khung giờ</option><option>Buổi sáng</option><option>Buổi chiều</option><option>Buổi tối</option></select></div>
           <div class="field full"><label for="goal">Mục tiêu hoặc yêu cầu riêng</label><textarea id="goal" name="goal" placeholder="Bạn muốn sử dụng tiếng Trung trong tình huống nào? Bạn đang muốn cải thiện kỹ năng gì?"></textarea></div>
         </div>
@@ -3612,20 +3612,27 @@ function applyLanguage(lang){
   const formLabels=document.querySelectorAll("#enrollForm label");const labelKeys=["studentName","phone","age","level","format","schedule","goal"];formLabels.forEach((el,i)=>{if(labelKeys[i])el.textContent=copy(labelKeys[i])});
   const placeholders={studentName:"namePlaceholder",phone:"phonePlaceholder",studentAge:"agePlaceholder",goal:"goalPlaceholder"};Object.entries(placeholders).forEach(([id,k])=>{const el=document.getElementById(id);if(el)el.placeholder=copy(k)});
   const levelOptions=document.querySelectorAll("#level option");const levelEN=["Choose current level","Never studied Chinese","Have studied, but weak in listening and speaking","HSK 1–2","HSK 3–4","HSK 5–6","Not sure – I need advice"];const levelVI=["Chọn trình độ hiện tại","Chưa từng học","Đã học nhưng nghe nói kém","HSK 1–2","HSK 3–4","HSK 5–6","Chưa xác định – Cần tư vấn"];levelOptions.forEach((o,i)=>o.textContent=(currentLanguage==="en"?levelEN:levelVI)[i]||o.textContent);
-  const formatOptions=document.querySelectorAll("#format option");const formatEN=["Choose learning format","Online 1-to-1","Online small group"];const formatVI=["Chọn hình thức học","Online 1-1","Online nhóm nhỏ"];formatOptions.forEach((o,i)=>o.textContent=(currentLanguage==="en"?formatEN:formatVI)[i]||o.textContent);
+  const formatOptions=document.querySelectorAll("#format option");const formatEN=["Choose learning format","Online 1-to-1","Online small group","Offline 1-to-1","Offline small group"];const formatVI=["Chọn hình thức học","Online 1-1","Online nhóm nhỏ","Offline 1-1","Offline nhóm nhỏ"];formatOptions.forEach((o,i)=>o.textContent=(currentLanguage==="en"?formatEN:formatVI)[i]||o.textContent);
   const scheduleOptions=document.querySelectorAll("#schedule option");const scheduleEN=["Choose a time slot","Morning","Afternoon","Evening"];const scheduleVI=["Chọn khung giờ","Buổi sáng","Buổi chiều","Buổi tối"];scheduleOptions.forEach((o,i)=>o.textContent=(currentLanguage==="en"?scheduleEN:scheduleVI)[i]||o.textContent);
   const formatSelect=document.getElementById("format");
   const feeBox=document.getElementById("selectedFee");
   const feeAmount=document.getElementById("selectedFeeAmount");
   function updateSelectedFee(){
-    const oneToOne=formatSelect.value==="online-1-1";
-    const smallGroup=formatSelect.value==="online-small";
+    const selected=formatSelect.value;
+    const oneToOne=selected==="online-1-1"||selected==="offline-1-1";
+    const smallGroup=selected==="online-small"||selected==="offline-small";
     if(!oneToOne&&!smallGroup){feeBox.style.display="none";return;}
     const amount=oneToOne?"3.000.000 VNĐ":"2.000.000 VNĐ";
+    const formatName={
+      "online-1-1":"Online 1-1",
+      "online-small":"Online nhóm nhỏ",
+      "offline-1-1":"Offline 1-1",
+      "offline-small":"Offline nhóm nhỏ"
+    }[selected];
     feeAmount.textContent=amount;
     feeBox.style.display="block";
     const detail=document.getElementById("detailFee");
-    if(detail) detail.textContent=(oneToOne?"Online 1-1: ":"Online nhóm nhỏ: ")+amount+" / 8 buổi / 2 buổi mỗi tuần.";
+    if(detail) detail.textContent=formatName+": "+amount+" / 8 buổi / 2 buổi mỗi tuần.";
   }
   formatSelect.addEventListener("change",updateSelectedFee);
   updateSelectedFee();
@@ -3737,8 +3744,11 @@ document.getElementById('enrollForm').addEventListener('submit',async e=>{
  if(!form.reportValidity()) return;
  const fd=new FormData(form);
  const selectedFormat=document.getElementById('format').value;
- const amount=selectedFormat==='online-1-1'?'3.000.000 VNĐ':(selectedFormat==='online-small'?'2.000.000 VNĐ':'');
- const formatLabel=selectedFormat==='online-1-1'?'Online 1-1':'Online nhóm nhỏ';
+ const isOneToOne=selectedFormat==='online-1-1'||selectedFormat==='offline-1-1';
+ const isSmallGroup=selectedFormat==='online-small'||selectedFormat==='offline-small';
+ const amount=isOneToOne?'3.000.000 VNĐ':(isSmallGroup?'2.000.000 VNĐ':'');
+ const formatLabels={'online-1-1':'Online 1-1','online-small':'Online nhóm nhỏ','offline-1-1':'Offline 1-1','offline-small':'Offline nhóm nhỏ'};
+ const formatLabel=formatLabels[selectedFormat]||'Chưa xác định';
  const courseName=(document.getElementById('detailName')?.textContent||'Khóa học tiếng Trung').trim();
  const payload={
   _subject:'Đăng ký học - Hoa Ngữ Tự Nhiên',_template:'table',_captcha:'false',
