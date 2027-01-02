@@ -2540,9 +2540,9 @@ body.self-practice-page-open .navlinks .active:after { display:none !important; 
 <div class="megaGroup"><button class="megaParent megaDirectItem" type="button" data-open-course="beginner">Tiếng Trung sơ cấp – Người mới bắt đầu</button></div>
 <div class="megaGroup"><button class="megaParent megaDirectItem" type="button" data-open-course="intermediate">Tiếng Trung trung cấp – Người đã có nền tảng</button></div>
 <div class="megaGroup"><button class="megaParent megaDirectItem" type="button" data-open-course="advanced">Tiếng Trung cao cấp – Nâng cao chuyên sâu</button></div>
-<div class="megaGroup"><button class="megaParent megaDirectItem" type="button" data-open-course="hsk">Luyện thi HSK 1–2–3</button></div>
-<div class="megaGroup"><button class="megaParent megaDirectItem" type="button" data-open-course="hsk">Luyện thi HSK 4–5–6</button></div>
-<div class="megaGroup"><button class="megaParent megaDirectItem" type="button" data-open-course="hsk">Luyện thi HSK 7–8–9</button></div>
+<div class="megaGroup"><button class="megaParent megaDirectItem" type="button" data-open-course="hsk" data-fee-tier="hsk123">Luyện thi HSK 1–2–3</button></div>
+<div class="megaGroup"><button class="megaParent megaDirectItem" type="button" data-open-course="hsk" data-fee-tier="hsk456">Luyện thi HSK 4–5–6</button></div>
+<div class="megaGroup"><button class="megaParent megaDirectItem" type="button" data-open-course="hsk" data-fee-tier="hsk789">Luyện thi HSK 7–8–9</button></div>
 <div class="megaGroup"><button class="megaParent megaDirectItem" type="button" data-open-course="kids">Tiếng Trung trẻ em</button></div>
 </div>
         </div>
@@ -3622,7 +3622,7 @@ function applyLanguage(lang){
     const oneToOne=selected==="online-1-1"||selected==="offline-1-1";
     const smallGroup=selected==="online-small"||selected==="offline-small";
     if(!oneToOne&&!smallGroup){feeBox.style.display="none";return;}
-    const amount=oneToOne?"3.000.000 VNĐ":"2.000.000 VNĐ";
+    const tuition=getSelectedCourseTuition();const amount=formatVnd(oneToOne?tuition.one:tuition.group);
     const formatName={
       "online-1-1":"Online 1-1",
       "online-small":"Online nhóm nhỏ",
@@ -3632,7 +3632,7 @@ function applyLanguage(lang){
     feeAmount.textContent=amount;
     feeBox.style.display="block";
     const detail=document.getElementById("detailFee");
-    if(detail) detail.textContent=formatName+": "+amount+" / 8 buổi / 2 buổi mỗi tuần.";
+    if(detail){const tuition=getSelectedCourseTuition();detail.textContent="Nhóm nhỏ: "+formatVnd(tuition.group)+" · 1 kèm 1: "+formatVnd(tuition.one)+" / 8 buổi / 2 buổi mỗi tuần. Hình thức đã chọn: "+formatName+" ("+amount+").";}
   }
   formatSelect.addEventListener("change",updateSelectedFee);
   updateSelectedFee();
@@ -3731,8 +3731,25 @@ function renderCourses(filter='all'){
 }
 renderCourses();
 document.getElementById('courseTabs').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t===b));renderCourses(b.dataset.filter)});
+const courseTuition = {
+  daily:       {group:2000000, one:3000000},
+  work:        {group:2500000, one:3500000},
+  beginner:    {group:2000000, one:3000000},
+  intermediate:{group:2500000, one:3500000},
+  advanced:    {group:3000000, one:4000000},
+  hsk123:      {group:2000000, one:3000000},
+  hsk456:      {group:2500000, one:3500000},
+  hsk789:      {group:3000000, one:4000000},
+  kids:        {group:2000000, one:3000000}
+};
+let selectedCourseFeeTier = null;
+function formatVnd(amount){return amount.toLocaleString('vi-VN')+' VNĐ';}
+function getSelectedCourseTuition(){
+  const key = selectedCourse?.id === 'hsk' ? (selectedCourseFeeTier || 'hsk123') : selectedCourse?.id;
+  return courseTuition[key] || courseTuition.daily;
+}
 const modal=document.getElementById('courseModal');let selectedCourse=null;
-function openCourse(id){selectedCourse=courses.find(c=>c.id===id);if(!selectedCourse)return;const displayCourse=currentCourse(selectedCourse);document.getElementById('modalTitle').textContent=displayCourse.title;document.getElementById('modalSubtitle').textContent='Chi tiết chương trình · Hoa Ngữ Tự Nhiên';document.getElementById('detailName').textContent=displayCourse.title;document.getElementById('detailIntro').textContent=displayCourse.intro;document.querySelectorAll('.detailLabel')[0].textContent=copy('detailGoals');document.querySelectorAll('.detailLabel')[1].textContent=copy('detailContent');document.querySelectorAll('.detailLabel')[2].textContent=copy('detailAudience');document.querySelectorAll('.detailLabel')[3].textContent=copy('detailDuration');document.querySelectorAll('.detailLabel')[4].textContent=copy('detailFee');document.querySelector('.formArea h3').textContent=copy('enrollTitle');document.querySelector('.formArea .hint').textContent=copy('enrollHint');document.getElementById('detailGoals').innerHTML=displayCourse.goals.map(x=>`<li>${x}</li>`).join('');document.getElementById('detailContent').innerHTML=displayCourse.content.map(x=>`<li>${x}</li>`).join('');document.getElementById('detailAudience').textContent=displayCourse.audience;document.getElementById('detailDuration').textContent=displayCourse.duration;document.getElementById('demoMsg').classList.remove('show');modal.classList.add('open');document.body.style.overflow='hidden';}
+function openCourse(id,feeTier=null){selectedCourse=courses.find(c=>c.id===id);if(!selectedCourse)return;selectedCourseFeeTier=feeTier;const displayCourse=currentCourse(selectedCourse);document.getElementById('modalTitle').textContent=displayCourse.title;document.getElementById('modalSubtitle').textContent='Chi tiết chương trình · Hoa Ngữ Tự Nhiên';document.getElementById('detailName').textContent=displayCourse.title;document.getElementById('detailIntro').textContent=displayCourse.intro;document.querySelectorAll('.detailLabel')[0].textContent=copy('detailGoals');document.querySelectorAll('.detailLabel')[1].textContent=copy('detailContent');document.querySelectorAll('.detailLabel')[2].textContent=copy('detailAudience');document.querySelectorAll('.detailLabel')[3].textContent=copy('detailDuration');document.querySelectorAll('.detailLabel')[4].textContent=copy('detailFee');document.querySelector('.formArea h3').textContent=copy('enrollTitle');document.querySelector('.formArea .hint').textContent=copy('enrollHint');document.getElementById('detailGoals').innerHTML=displayCourse.goals.map(x=>`<li>${x}</li>`).join('');document.getElementById('detailContent').innerHTML=displayCourse.content.map(x=>`<li>${x}</li>`).join('');document.getElementById('detailAudience').textContent=displayCourse.audience;document.getElementById('detailDuration').textContent=displayCourse.duration;const tuition=getSelectedCourseTuition();document.getElementById('detailFee').textContent='Nhóm nhỏ: '+formatVnd(tuition.group)+' · 1 kèm 1: '+formatVnd(tuition.one)+' / 8 buổi / 2 buổi mỗi tuần.';document.getElementById('demoMsg').classList.remove('show');modal.classList.add('open');document.body.style.overflow='hidden';}
 const expandIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>';const shrinkIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v4a2 2 0 0 1-2 2H3M21 9h-4a2 2 0 0 1-2-2V3M15 21v-4a2 2 0 0 1 2-2h4M3 15h4a2 2 0 0 1 2 2v4"/></svg>';
 function closeCourse(){modal.classList.remove('open');modal.querySelector('.modalbox').classList.remove('expanded');modal.classList.remove('is-expanded');const expandBtn=document.getElementById('courseModalExpand');expandBtn.setAttribute('aria-label','Phóng to bảng chi tiết');expandBtn.setAttribute('title','Phóng to bảng chi tiết');expandBtn.innerHTML=expandIcon;document.body.style.overflow='';}
 grid.addEventListener('click',e=>{const b=e.target.closest('[data-course]');if(b)openCourse(b.dataset.course)});
@@ -3746,7 +3763,7 @@ document.getElementById('enrollForm').addEventListener('submit',async e=>{
  const selectedFormat=document.getElementById('format').value;
  const isOneToOne=selectedFormat==='online-1-1'||selectedFormat==='offline-1-1';
  const isSmallGroup=selectedFormat==='online-small'||selectedFormat==='offline-small';
- const amount=isOneToOne?'3.000.000 VNĐ':(isSmallGroup?'2.000.000 VNĐ':'');
+ const tuition=getSelectedCourseTuition(); const amount=isOneToOne?formatVnd(tuition.one):(isSmallGroup?formatVnd(tuition.group):'');
  const formatLabels={'online-1-1':'Online 1-1','online-small':'Online nhóm nhỏ','offline-1-1':'Offline 1-1','offline-small':'Offline nhóm nhỏ'};
  const formatLabel=formatLabels[selectedFormat]||'Chưa xác định';
  const courseName=(document.getElementById('detailName')?.textContent||'Khóa học tiếng Trung').trim();
@@ -3984,7 +4001,7 @@ document.querySelectorAll('[data-open-course]').forEach(button => {
     courseMegaMenu.classList.remove('open');
     courseNavToggle.setAttribute('aria-expanded', 'false');
     document.getElementById('navlinks').classList.remove('show');
-    openCourse(courseId);
+    openCourse(courseId, button.getAttribute('data-fee-tier'));
   });
 });
 document.addEventListener('click', (event) => {
